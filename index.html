@@ -22,7 +22,7 @@ h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #2fa52a;outline-offset:3px}
 input::placeholder,textarea::placeholder{color:var(--muted)}
-.in{max-width:1200px;margin:0 auto;padding:0 24px}
+.in{padding:0 clamp(24px,3vw,64px)}
 .ph{display:none!important}
 .top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:16px;padding-bottom:16px}
 .logo{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;font-weight:700;font-size:22px;color:var(--deep)}.logo svg{width:46px;height:46px;display:block}
@@ -127,6 +127,13 @@ textarea{resize:vertical;line-height:1.9}
 .fig.run .leg1,.fig.run .arm2,.fig.run .leg2,.fig.run .arm1{transform-box:fill-box;transform-origin:top;animation:sw .35s ease-in-out infinite alternate}
 .fig.run .leg2,.fig.run .arm1{animation-direction:alternate-reverse}
 @keyframes sw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@media (min-width:861px){.ctl{padding-bottom:14px}.go2{position:sticky;bottom:0;z-index:2;background:#fff;padding:10px 0 14px}}
+@media (min-width:1400px){
+.say{padding:48px 64px}.say h1{font-size:clamp(54px,4.2vw,84px)}.say p{max-width:620px;font-size:20px}.feat{flex:0 1 min(42%,calc(48vh + 60px))}
+.nav{flex-basis:320px}.grid{grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
+.vis svg{max-height:36vh}.scene.sp svg{max-width:min(100%,calc(36vh*.91))}.ctl{padding-top:18px;gap:12px}.xh h1{margin-bottom:12px}.scene.sp.wd svg{max-width:100%}
+.about{max-width:90ch}.q{font-size:19px}.tw{max-height:46vh}
+}
 @media (max-width:860px){
 .ph{display:grid!important}.dk{display:none!important}
 .in{padding:0 20px}
