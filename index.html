@@ -44,7 +44,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .feat .b{padding:14px 22px 18px;line-height:1.65}.feat small{display:block;font-size:14px;color:var(--muted)}.feat strong{font-size:19px;font-weight:600}
 .pic{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:320/220}.pic.sq{aspect-ratio:162/178}.pic svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .shelf{padding-top:44px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-start}
-.nav{flex:0 0 290px;display:flex;flex-direction:column;gap:4px}.nav div{font-size:14px;color:var(--muted);padding:14px 16px 2px}
+.nav{flex:0 0 290px;display:flex;flex-direction:column;gap:4px}.nav .fold{background:#fff;color:var(--deep);font-weight:700;padding:8px 14px;min-height:52px}.nav .fold.has[aria-expanded=false]{background:#dcf5c4}.nav .fold svg{flex:none}.nav .fold span:first-of-type{flex:1}.nav .fold .chev{transition:transform .18s}.nav .fold[aria-expanded=true] .chev{transform:rotate(90deg)}.nav .kids{display:flex;flex-direction:column;gap:4px;margin:2px 0 10px 26px;padding-left:8px;border-left:2px solid #cfe0c9}
 .nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 16px;border:0;border-radius:14px;background:none;text-align:left;line-height:1.6;font-weight:500}
 .nav button:hover{background:#e2eedd}.nav button[aria-pressed=true]{background:var(--deep);color:#fff;font-weight:600}.nav button span+span{font-size:14px;font-weight:500}
 .shelf>section{flex:1 1 480px;min-width:0}
@@ -734,7 +734,13 @@ function cards() {
     $('#cta').dataset.k = f.key;
     $('#feat').innerHTML = `<button data-a="open" data-k="${f.key}">${thumb(f)}<span class="b"><small>${esc(f.lesson)}</small><strong>${esc(f.title)}</strong></span></button>`;
   }
-  $('#nav').innerHTML = all.map((c, i) => `${i && all[i - 1].grade === c.grade ? '' : `<div>${gradeName(c.grade)}</div>`}<button data-a="chap" data-k="${esc(ck(c))}" aria-pressed="${!q && ck(c) === F.c}"><span>${esc(c.topic)}</span><span>${kn(size(c))}</span></button>`).join('');
+  const here = (all.find(c => ck(c) === F.c) || {}).grade;
+  if (!F.open) F.open = { [here]: true };   // ថតថ្នាក់ដែលបើក
+  $('#nav').innerHTML = [...new Set(all.map(c => c.grade))].map((g, i) => {
+    const kids = all.filter(c => c.grade === g), on = !!F.open[g];
+    return `<button class="fold${g === here && !q ? ' has' : ''}" data-a="fold" data-k="${esc(g)}" aria-expanded="${on}" aria-controls="fd${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${on ? '#b6f36a' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h4.5l2.5 3h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5z"/></svg><span>${gradeName(g)}</span><span>${kn(kids.reduce((n, c) => n + size(c), 0))}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="kids" id="fd${i}"${on ? '' : ' hidden'}>${kids.map(c => `<button data-a="chap" data-k="${esc(ck(c))}" aria-pressed="${!q && ck(c) === F.c}"><span>${esc(c.topic)}</span><span>${kn(size(c))}</span></button>`).join('')}</div>`;
+  }).join('');
   $('#chips').innerHTML = [['', 'ទាំងអស់'], ['៧', 'ថ្នាក់ទី៧'], ['១២', 'ថ្នាក់ទី១២']].map(([k, n]) => `<button data-a="grade" data-k="${k}" aria-pressed="${F.g === k}">${n}</button>`).join('');
   const block = (name, tests) => `<div class="ttl"><h2>${esc(name)}</h2><span>${kn(tests.length)} ពិសោធន៍</span></div><div class="grid">${tests.map(card).join('')}</div>`;
   const flat = c => [].concat(...c.lessons.map(l => l.tests));
@@ -937,6 +943,7 @@ document.addEventListener('click', e => {
   else if (a === 'open') go(el.dataset.k);
   else if (a === 'share') share(el.dataset.k || cur.key);
   else if (a === 'chap') { F.c = el.dataset.k; F.q = $('#fq').value = ''; cards(); $('#nav [aria-pressed=true]').focus(); }
+  else if (a === 'fold') { F.open[el.dataset.k] = !F.open[el.dataset.k]; cards(); $(`#nav .fold[data-k="${el.dataset.k}"]`).focus(); }
   else if (a === 'grade') { F.g = el.dataset.k; cards(); $('#chips [aria-pressed=true]').focus(); }
   else if (a === 'find') { const on = document.body.classList.toggle('finding'); el.setAttribute('aria-expanded', on); if (on) $('#fq').focus(); else { F.q = $('#fq').value = ''; cards(); } }
   else if (a === 'tab') setTab(el.dataset.k);
