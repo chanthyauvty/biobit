@@ -39,16 +39,12 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .say h1{font-size:clamp(34px,4.4vw,54px);font-weight:700;line-height:1.5}.say h1 span{color:var(--lime)}
 .say p{max-width:480px;font-size:18px;color:#d9ebdc}
 .cta{min-height:52px;padding:0 28px;margin-top:6px;border:0;border-radius:999px;background:var(--lime);color:var(--deep);font-weight:700;font-size:17px}.cta:hover{background:#c8f98a}
-.feat{flex:1 1 380px;min-width:0;padding:24px;display:flex}
-.feat button{flex:1;min-width:0;display:flex;flex-direction:column;border:0;padding:0;border-radius:22px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}
-.feat .b{padding:14px 22px 18px;line-height:1.65}.feat small{display:block;font-size:14px;color:var(--muted)}.feat strong{font-size:19px;font-weight:600}
 .pic{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:320/220}.pic.sq{aspect-ratio:162/178}.pic svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .shelf{padding-top:44px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-start}
 .nav{flex:0 0 290px;display:flex;flex-direction:column;gap:4px}.nav .fold{background:#fff;color:var(--deep);font-weight:700;padding:8px 14px;min-height:52px}.nav .fold.has[aria-expanded=false]{background:#dcf5c4}.nav .fold svg{flex:none}.nav .fold span:first-of-type{flex:1}.nav .fold .chev{transition:transform .18s}.nav .fold[aria-expanded=true] .chev{transform:rotate(90deg)}.nav .kids{display:flex;flex-direction:column;gap:4px;margin:2px 0 10px 26px;padding-left:8px;border-left:2px solid #cfe0c9}
 .nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 16px;border:0;border-radius:14px;background:none;text-align:left;line-height:1.6;font-weight:500}
 .nav button:hover{background:#e2eedd}.nav button[aria-pressed=true]{background:var(--deep);color:#fff;font-weight:600}.nav button span+span{font-size:14px;font-weight:500}
 .shelf>section{flex:1 1 480px;min-width:0}
-.ttl{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-bottom:18px;color:var(--muted)}.ttl h2{font-size:28px;font-weight:700;line-height:1.6;color:var(--deep)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:20px}
 .card{display:flex;flex-direction:column;border:0;padding:0;background:#fff;border-radius:20px;overflow:hidden;text-align:left;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(7,64,44,.45)}
@@ -126,7 +122,7 @@ textarea{resize:vertical;line-height:1.9}
 .fig.run{animation:bob .3s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(2px)}to{transform:translateY(-6px) rotate(.6deg)}}
 @media (min-width:861px){.ctl{padding-bottom:14px}.go2{position:sticky;bottom:0;z-index:2;background:#fff;padding:10px 0 14px}}
 @media (min-width:1400px){
-.say{padding:48px 64px}.say h1{font-size:clamp(54px,4.2vw,84px)}.say p{max-width:620px;font-size:20px}.feat{flex:0 1 min(42%,calc(48vh + 60px))}
+.say{padding:48px 64px}.say h1{font-size:clamp(54px,4.2vw,84px)}.say p{max-width:620px;font-size:20px}
 .nav{flex-basis:320px}.grid{grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
 .vis svg{max-height:36vh}.scene.sp svg{max-width:min(100%,calc(36vh*.91))}.ctl{padding-top:18px;gap:12px}.xh h1{margin-bottom:12px}.scene.sp.wd svg{max-width:100%}
 .about{max-width:90ch}.q{font-size:19px}.tw{max-height:46vh}
@@ -138,10 +134,7 @@ textarea{resize:vertical;line-height:1.9}
 .is-home .find{display:none}.is-home.finding .find{display:flex;flex:1 1 100%}
 .hin{padding:0}.hero{margin:0;border-radius:0 0 28px 28px;display:block;padding:14px 20px 24px}
 .say{padding:0 0 14px}.say h1{font-size:27px;line-height:1.55}
-.feat{padding:0}.feat button{flex-direction:row;align-items:center;border-radius:20px}.feat .pic{flex:none;width:138px;height:95px;aspect-ratio:auto}.feat .b{padding:8px 14px}.feat strong{font-size:16px}
 .shelf{display:block;padding-top:18px;padding-bottom:32px}
-.chips{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;font-weight:600}.chips button[aria-pressed=true]{background:var(--deep);color:#fff}
-.ttl{flex-wrap:nowrap;padding:6px 0 10px;margin:0;font-size:14px}.ttl h2{font-size:19px}.ttl span{flex:none}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}.card{border-radius:18px}.card .b{padding:8px 14px 12px}.card strong{font-size:15px;line-height:1.7}
 .is-exp{background:#fff}.is-exp .top,.crumb{display:none}
 .xp{padding:0}.xh{display:flex;align-items:center;gap:10px;padding:16px 16px 6px;background:#f3f8f5}.xh h1{flex:1;min-width:0;margin:0;font-size:18px}.xh .round{background:#fff;color:var(--deep)}
@@ -198,9 +191,22 @@ textarea{resize:vertical;line-height:1.9}
 .tcard .ex{flex:1 1 340px;background:#fff;color:var(--ink);border-radius:24px;padding:22px 24px}.ex b{font-size:18px}.ex div{display:flex;align-items:center;gap:14px;padding:8px 0;font-weight:500}.ex .mini{width:64px;height:58px;border-radius:12px}
 .faq{display:flex;flex-wrap:wrap;gap:20px 56px;padding-bottom:96px}.faq .sech{flex:1 1 280px}.faq>div{flex:2 1 520px;min-width:0}
 summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bottom:1px solid #c4d7be}.faq summary{padding:14px 0;font-size:18px;font-weight:600}.faq p{padding-bottom:18px;color:#3b5247;max-width:80ch}
+/* ប៊ូតុងសំខាន់ៗ និងថត */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding-top:28px}.tiles button{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:18px 8px 14px;border:0;border-radius:22px;background:#fff;color:var(--deep);font-weight:600;line-height:1.6;text-align:center}.tiles button:hover{background:#fbfff6;box-shadow:0 14px 28px -18px rgba(7,64,44,.5)}.tiles i{display:grid;place-items:center;width:54px;height:54px;border-radius:17px}
+.grp{scroll-margin-top:16px}.grp+.grp{margin-top:36px}.grp h3{display:flex;align-items:baseline;gap:12px;font-size:21px;line-height:1.6;color:var(--deep);margin-bottom:12px}.grp h3 span{font-size:15px;font-weight:500;color:var(--muted)}
+.fds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}@media(min-width:1700px){.fds{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.fd{--a:#dcf5c4;--b:#a5d67f;position:relative;display:flex;flex-direction:column;min-width:0;padding:14px 0 0;border:0;background:none;color:var(--deep);text-align:left}.fd.b12{--a:#cfe6fb;--b:#8fbde6}
+.fd::before{content:'';position:absolute;top:0;left:0;width:42%;height:34px;border-radius:14px 14px 0 0;background:var(--b)}
+.fp{position:relative;display:flex;gap:8px;padding:12px 14px 0;border-radius:0 20px 0 0;background:var(--b)}.fp .mini{flex:1 1 0;width:auto;min-width:0;height:122px;border-radius:10px 10px 0 0;transition:transform .18s}.fd:hover .mini{transform:translateY(-5px)}
+.ft{position:relative;flex:1;display:flex;flex-direction:column;gap:1px;margin-top:-16px;padding:12px 18px 15px;border-radius:16px 16px 20px 20px;background:var(--a)}.ft strong{font-size:18px;font-weight:700;line-height:1.6}.ft small{font-size:14px;color:#3b5247}.ft small:last-child{margin-top:auto}
+.crumb2 button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--green);font-weight:600}.crumb2 button:hover{text-decoration:underline}.fsub{color:var(--muted);margin-bottom:18px}.in-f .shelf{padding:32px 0 88px}
+@media (max-width:1100px) and (min-width:861px){.tiles{gap:10px}}
+@media (max-width:860px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:16px}.tiles button{gap:6px;padding:12px 4px 10px;border-radius:18px;font-size:15px}.tiles i{width:46px;height:46px;border-radius:15px}
+.fds{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.grp h3{font-size:18px;margin-bottom:8px}.grp+.grp{margin-top:24px}.fp{gap:5px;padding:9px 9px 0}.fp .mini{height:76px;border-radius:8px 8px 0 0}.fp .mini svg{transform:scale(1.28);transform-origin:50% 72%}.ft{margin-top:-12px;padding:9px 12px 12px}.ft strong{font-size:15px}
+.in-f .top{border-radius:0 0 28px 28px}.in-f .top .in{padding-bottom:18px}.in-f .shelf{padding:10px 0 28px}.in-f .sech{font-size:22px}.in-f .seg3 button{padding:0 14px}#labs .sech{font-size:22px;margin-bottom:10px}}
 /* បាតទំព័រ */
 /* សាកល្បងភ្លាម */.try{padding-top:56px;scroll-margin-top:8px}.try>p{color:#3b5247;font-size:17px;margin:4px 0 22px}.tryg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tryg button{display:flex;flex-direction:column;border:0;padding:0;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}.tryg .pic{aspect-ratio:16/9}.tryg .b{display:flex;flex-direction:column;flex:1;gap:4px;padding:20px 24px 24px;color:#3b5247}.tryg strong{font-size:19px;font-weight:600;line-height:1.6;color:var(--ink)}.tryg em{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:auto;border-radius:16px;background:var(--green);color:#fff;font-style:normal;font-weight:700}.tryg .b>span{padding-bottom:12px}.tryg button:hover em{background:var(--green-h)}
-@media(max-width:860px){#feat:has(button){display:none}.try{padding-top:20px}.try .sech{font-size:22px}.try>p{font-size:15px;margin:0 0 12px}.tryg{grid-template-columns:1fr;gap:12px}.tryg button{flex-direction:row;border-radius:20px}.tryg .pic{flex:0 0 36%;width:36%;aspect-ratio:auto;min-height:124px}.tryg .b{padding:12px 16px 14px;font-size:14px;line-height:1.65;gap:2px}.tryg strong{font-size:16px}.tryg .b>span{padding-bottom:8px}.tryg em{min-height:44px;align-self:flex-start;padding:0 20px;border-radius:14px;font-size:15px}/* ពង្រីកចំតួសំខាន់ក្នុងរូប */.tryg .pic svg{inset:0 auto auto 0;width:auto;aspect-ratio:360/202;left:50%;transform:translateX(var(--f,-45%))}.tryg [data-k=photo]{--f:-72%}.tryg [data-k=heat]{--f:-58%}}
+@media(max-width:860px){.try{padding-top:20px}.try .sech{font-size:22px}.try>p{font-size:15px;margin:0 0 12px}.tryg{grid-template-columns:1fr;gap:12px}.tryg button{flex-direction:row;border-radius:20px}.tryg .pic{flex:0 0 36%;width:36%;aspect-ratio:auto;min-height:124px}.tryg .b{padding:12px 16px 14px;font-size:14px;line-height:1.65;gap:2px}.tryg strong{font-size:16px}.tryg .b>span{padding-bottom:8px}.tryg em{min-height:44px;align-self:flex-start;padding:0 20px;border-radius:14px;font-size:15px}/* ពង្រីកចំតួសំខាន់ក្នុងរូប */.tryg .pic svg{inset:0 auto auto 0;width:auto;aspect-ratio:360/202;left:50%;transform:translateX(var(--f,-45%))}.tryg [data-k=photo]{--f:-72%}.tryg [data-k=heat]{--f:-58%}}
 /* ទំព័រខ្លី៖ footer នៅបាតអេក្រង់ជានិច្ច */body{min-height:100vh;min-height:100dvh}.foot{position:sticky;top:100vh;background:var(--deep);color:#d9ebdc}.foot .in{padding-top:44px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 56px;color:inherit;font-size:15px}.foot p{border:0;padding:0;max-width:460px}.foot nav{display:flex;flex-wrap:wrap;gap:4px 28px}.foot button{min-height:44px;padding:0;border:0;background:none;color:#fff}.foot button:hover{text-decoration:underline}body:not([class]) .foot nav{display:none}
 /* ទំព័រពិសោធន៍ */
 .crumb button{min-height:44px;padding:0;border:0;background:none;color:var(--green);font-weight:600}.crumb button:hover{text-decoration:underline}
@@ -1446,7 +1452,7 @@ const TERMS = {
 };
 
 /* ---- ទំព័រដើម ---- */
-const F = { q: '', g: '៧', c: '', f: 'all', n: 12, rand: '', open: { '៧': true }, y: 0 };   // g = ថ្នាក់ (ទូរស័ព្ទ), c = ជំពូក ('' = ទាំងអស់)
+const F = { q: '', c: '', f: 'all', n: 12, rand: '', open: {}, at: '', y: {} };   // c = ថត (ជំពូក) ដែលកំពុងបើក, at = ទំព័របញ្ជីចុងក្រោយ, y = កន្លែងរំកិលតាមទំព័រ
 const PHONE = matchMedia('(max-width:860px)');
 let counts = null, cur = null, loc = '';
 mem.s = mem.s || {};
@@ -1492,9 +1498,9 @@ function refresh() {
     if (!cur) { if ($('#list')) cards(); } else if (!isA() && r.off.indexOf(cur.key) >= 0) { go(''); toast('ពិសោធន៍នេះបិទ'); }
   }).catch(() => {});
 }
-/** ប្តូរទំព័រ៖ '' · x=ពិសោធន៍ · p=notes|saved|teacher · set=កិច្ចការ។ លើ GitHub Pages ប៊ូតុង Back ដំណើរការ */
+/** ប្តូរទំព័រ៖ '' · f=ថត (លេខរៀងជំពូក) · x=ពិសោធន៍ · p=notes|saved|teacher · set=កិច្ចការ។ លើ GitHub Pages ប៊ូតុង Back ដំណើរការ */
 function go(q, back) {
-  if (!cur && !loc) F.y = scrollY;
+  if (!cur && $('#list')) F.y[loc] = scrollY;
   loc = q;
   if (BOOT.site) history.pushState(null, '', q ? '?' + q : location.pathname);
   draw(back);
@@ -1525,11 +1531,12 @@ function draw(back) {
   else if (p === 'teacher') teacher();
   else if (p === 'new') builder();
   else if (p === 'results' && u.get('w')) results(u.get('w'));
+  else if (folder(u.get('f'))) { home(folder(u.get('f'))); if (back) scrollTo({ top: F.y[loc] || 0, behavior: 'instant' }); }
   else {
     loc = ''; home();
     if (p === 'try' && $('#try')) $('#try').scrollIntoView({ behavior: 'instant' });
     if (x) toast('ពិសោធន៍ក្នុងតំណនេះបិទ ឬរកមិនឃើញ'); else if (u.get('set')) toast('តំណកិច្ចការចាស់លែងប្រើហើយ។ សូមសុំតំណថ្មីពីគ្រូ');
-    if (back) scrollTo({ top: F.y, behavior: 'instant' });
+    if (back) scrollTo({ top: F.y[''] || 0, behavior: 'instant' });
   }
 }
 const mini = t => thumb(t).replace('class="pic', 'class="mini pic');
@@ -1573,8 +1580,20 @@ function demo() {
   $('#dv').innerHTML = s.svg(i, o, false); $('#db').textContent = kn(o.bubbles); $('#dl').textContent = kn(L) + '%';
   $('#dn').textContent = L >= 60 ? 'ពន្លឺច្រើនជាងនេះ ពពុះលែងកើនទៀត។ ហេតុអ្វី?' : 'ពន្លឺកាន់តែច្រើន ពពុះកាន់តែច្រើន។';
 }
-function home() {
-  cur = null; page('is-home');
+const FD = '<path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h4.5l2.5 3h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5z"/>';
+/** ប៊ូតុងសំខាន់ៗ ក្រោមក្បាលទំព័រដើម */
+function tiles() {
+  const b = (at, name, svg, c) => `<button ${at}><i style="background:${c}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></i><span>${name}</span></button>`;
+  return `<nav class="in tiles" aria-label="ប៊ូតុងសំខាន់ៗ">${b('data-a="try"', 'សាកល្បងភ្លាម', '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/>', 'var(--lime)')}${
+    grades().map(g => b(`data-a="jump" data-k="${esc(g)}"`, gradeName(g), FD, tint(g))).join('')}${
+    b('data-a="go" data-k="p=notes"', 'កំណត់ត្រា', '<path d="M5 20V11M12 20V4M19 20v-6"/>', '#ffe9a8')}${
+    b('data-a="go" data-k="p=saved"', 'រក្សាទុក', '<path d="M6 3.5h12v17l-6-4.5-6 4.5z"/>', '#fbdccb')}${
+    b('data-a="go" data-k="p=teacher"', 'សម្រាប់គ្រូ', '<circle cx="12" cy="7.5" r="4"/><path d="M4 21c.6-4.6 3.8-7 8-7s7.4 2.4 8 7"/>', '#e2dcf6')}</nav>`;
+}
+function home(c) {
+  cur = null; page('is-home'); F.at = loc;
+  const k = c ? ck(c) : ''; if (k !== F.c) { F.c = k; F.f = 'all'; } F.n = 12;
+  if (c) return openFolder(c);
   const ex = BANK.filter(t => t.grade === '៧').slice(0, 3), faq = [
     ['តើត្រូវចុះឈ្មោះទេ?', 'សិស្ស និងអ្នកទូទៅមិនបាច់ទេ។ ពិសោធន៍មូលដ្ឋានធ្វើបានភ្លាម។ ពិសោធន៍តាមមេរៀនធ្វើបានតាមតំណដែលគ្រូផ្ញើ។ មានតែគ្រូទេដែលចុះឈ្មោះដោយ email។'],
     ['តើលទ្ធផលពិសោធជាទិន្នន័យពិតឬ?', 'ទេ។ វាជាគំរូក្លែងធ្វើសម្រាប់ហាត់រៀន មិនមែនទិន្នន័យវាស់ពិតទេ។'],
@@ -1582,16 +1601,16 @@ function home() {
     ['តើនរណាអាចមើលឃើញចម្លើយរបស់ខ្ញុំ?', 'ក្នុងកិច្ចការ៖ មិត្តរួមថ្នាក់ដែលបានឆ្លើយដែរ គ្រូ និងអ្នកគ្រប់គ្រង BioBit។ ក្នុងពិសោធន៍មូលដ្ឋាន៖ អ្នកណាដែលបានឆ្លើយដែរ ក្រោយ Admin ពិនិត្យរួច។ កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។']];
   app.innerHTML = `<section class="hero2 dk"><div class="in"><div class="say2"><h1>រៀនជីវវិទ្យា<br>ដោយ<span>ពិសោធខ្លួនឯង</span></h1>
     <p class="big">សាកល្បងពិសោធន៍លើអេក្រង់ ប្រមូលទិន្នន័យ បកស្រាយលទ្ធផល ហើយពិភាក្សាជាមួយមិត្តភក្តិ។ សម្រាប់សិស្សថ្នាក់ទី៧ និងថ្នាក់ទី១២។</p>
-    <div class="two2"><button class="pill" data-a="try">សាកល្បងភ្លាម</button><button class="pill dim" data-a="labs">ពិសោធន៍ទាំងអស់</button><button class="pill dim" data-a="go" data-k="p=teacher">ខ្ញុំជាគ្រូ</button></div>
+    <div class="two2"><button class="pill" data-a="try">សាកល្បងភ្លាម</button><button class="pill dim" data-a="labs">បើកថតពិសោធន៍</button></div>
     <p>${kn(BANK.length)} ពិសោធន៍ ក្នុង ${kn(groups(BANK).length)} ជំពូក · ឥតគិតថ្លៃ<br>ពិសោធន៍មូលដ្ឋាន ${kn(BANK.filter(free).length)} ធ្វើបានភ្លាម មិនបាច់ចុះឈ្មោះ</p></div>
     <div class="demo"><div class="scene"><div id="dv"></div><div class="out" aria-live="polite"><b id="db"></b> ពពុះ/នាទី</div></div><div class="low"><label><span><b>អូសដើម្បីប្តូរពន្លឺ</b><b id="dl"></b></span><input id="lt" type="range" min="0" max="100" step="5" value="60"></label>
     <div class="two2"><span id="dn"></span>${bankOf('photo') ? '<button class="link" data-a="open" data-k="photo">ពិសោធពេញលេញ</button>' : ''}</div></div></div></div></section>
-    <div class="in hin pb"><section class="hero"><div class="say"><h1>ពិសោធ ពន្យល់ <span>ពិភាក្សា</span></h1></div><div class="feat" id="feat"></div></section></div>
+    <div class="in hin pb"><section class="hero"><div class="say"><h1>ពិសោធ ពន្យល់ <span>ពិភាក្សា</span></h1></div></section></div>
+    ${tiles()}
+    <section class="in" id="labs" aria-label="ពិសោធន៍"><div class="labh"><h2 class="sech">ថតពិសោធន៍តាមមេរៀន</h2><div><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="fq" value="${esc(F.q)}" type="search" placeholder="ស្វែងរកពិសោធន៍ ឬមេរៀន" aria-label="ស្វែងរកពិសោធន៍"></label><button class="rand dk" data-a="rand">ជ្រើសចៃដន្យ</button></div></div>
+    <div id="list"></div></section>
     ${tryBox()}
     <section class="in today dk" aria-label="ថ្ងៃនេះ"><div class="duo">${doing() ? contBox('បន្តពីលើកមុន') : ''}<div class="quiz" id="quiz"></div></div></section>
-    <section class="in" id="labs" aria-label="ពិសោធន៍"><div class="labh"><h2 class="sech dk">ពិសោធន៍តាមមេរៀន</h2><div><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="fq" value="${esc(F.q)}" type="search" placeholder="ស្វែងរកពិសោធន៍ ឬមេរៀន" aria-label="ស្វែងរកពិសោធន៍"></label><button class="rand dk" data-a="rand">ជ្រើសចៃដន្យ</button></div></div>
-    <div class="shelf"><nav class="nav dk" id="nav" aria-label="ជំពូក"></nav><section><nav class="chips ph" id="chips" aria-label="កម្រិតថ្នាក់"></nav>
-      <div class="bar4 dk"><div class="seg3" role="group" aria-label="ស្ថានភាព" id="stat"></div><span id="cnt" aria-live="polite"></span></div><div id="list"></div></section></div></section>
     <section class="in gap dk" aria-label="របៀបរៀន"><h2 class="sech">រៀនជាបីជំហាន</h2><div class="three">
       <div><div class="pic3 p1" aria-hidden="true"><div><i></i><i class="on"></i><i></i></div><i></i></div><div class="t"><h3>១. ពិសោធ</h3><p>ប្តូរលក្ខខណ្ឌម្តងមួយ ដំណើរការពិសោធន៍ ហើយសង្កេតអ្វីដែលប្រែប្រួល។</p></div></div>
       <div><div class="pic3 p2" aria-hidden="true"><i style="height:44px"></i><i style="height:78px"></i><i style="height:126px;background:var(--deep)"></i><i style="height:92px"></i></div><div class="t"><h3>២. ពន្យល់</h3><p>យកលេខក្នុងតារាងធ្វើជាភស្តុតាង ហើយពន្យល់មូលហេតុដោយពាក្យរបស់ខ្លួន។</p></div></div>
@@ -1600,11 +1619,11 @@ function home() {
       <div class="ex">${ex.length ? `<b>កិច្ចការ៖ ${esc(ex[0].topic.replace(/^.*៖\s*/, ''))}</b>${ex.map(t => `<div>${mini(t)}<span>${esc(t.title)}</span></div>`).join('')}` : ''}</div></div></section>
     <section class="in gap faq dk" aria-label="សំណួរញឹកញាប់"><h2 class="sech">សំណួរញឹកញាប់</h2><div>${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
   $('#lt').oninput = demo; demo(); quiz();
-  $('#fq').oninput = e => { F.q = e.target.value; F.rand = ''; F.n = 12; if (F.q) F.g = ''; cards(); };
+  $('#fq').oninput = e => { F.q = e.target.value; F.rand = ''; F.n = 12; cards(); };
+  if (F.q) { document.body.classList.add('finding'); $('#fb').setAttribute('aria-expanded', 'true'); } else $('#fb').setAttribute('aria-expanded', 'false');
   cards(); scrollTo({ top: 0, behavior: 'instant' });
   refresh();
 }
-PHONE.addEventListener('change', () => { if (!cur && $('#list')) cards(); });
 const lk = t => t.grade + '|' + t.topic + '|' + t.lesson;
 /** ថ្នាក់ + ជំពូក → មេរៀន → ពិសោធន៍ */
 function groups(list) {
@@ -1625,29 +1644,50 @@ function card(t) {
 const rowCard = t => `<button class="card" data-a="open" data-k="${t.key}">${mini(t)}<span><small>${esc(t.lesson)}</small><strong>${esc(t.title)}</strong></span></button>`;
 const ck = c => c.grade + '|' + c.topic;
 const flat = c => [].concat(...c.lessons.map(l => l.tests));
-const block = (name, tests) => `<div class="ttl"><h2>${esc(name)}</h2><span>${kn(tests.length)} ពិសោធន៍</span></div><div class="grid">${tests.map(card).join('')}</div>`;
+const grades = () => [...new Set(BANK.map(t => t.grade).filter(Boolean))];
+const tint = g => g === '១២' ? '#cfe6fb' : g ? '#dcf5c4' : '#ffe9a8';
+/** ថត = ជំពូក។ លេខក្នុងតំណ (?f=) រាប់តាមបណ្ដុំពេញ ដើម្បីកុំឱ្យប្តូរពេល Admin បិទពិសោធន៍ */
+const folder = n => { const a = n && groups(BOOT.bank)[+n - 1]; return a && groups(BANK).find(c => ck(c) === ck(a)); };
+const fpath = c => 'f=' + (groups(BOOT.bank).findIndex(x => ck(x) === ck(c)) + 1);
+const fname = c => { const a = c.topic.split(/\s*៖\s*/); return a.length > 1 ? a : ['', c.topic]; };
+function folderCard(c) {
+  const a = flat(c), n = a.filter(done).length, [no, name] = fname(c);
+  return `<button class="fd${c.grade === '១២' ? ' b12' : ''}" data-a="go" data-k="${fpath(c)}"><span class="fp">${a.slice(0, 2).map(mini).join('')}</span><span class="ft">${no ? `<small>${esc(no)}</small>` : ''}<strong>${esc(name)}</strong><small>${kn(a.length)} ពិសោធន៍${n ? ` · ឆ្លើយបាន ${kn(n)}` : ''}</small></span></button>`;
+}
+function unfind() { F.q = F.rand = ''; if ($('#fq')) $('#fq').value = ''; document.body.classList.remove('finding'); $('#fb').setAttribute('aria-expanded', 'false'); cards(); }
+/** ទំព័រថតមួយ៖ ពិសោធន៍ក្នុងជំពូក ហើយលើកុំព្យូទ័រមានបញ្ជីថតនៅខាងឆ្វេង */
+function openFolder(c) {
+  const [no, name] = fname(c);
+  document.body.classList.add('in-f'); $('#fb').hidden = true; F.q = F.rand = ''; F.open = { [c.grade]: true };
+  app.innerHTML = `<div class="in"><div class="shelf"><nav class="nav dk" id="nav" aria-label="ថតពិសោធន៍"></nav><section>
+    <p class="crumb2"><button data-a="labs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>ថតទាំងអស់</button></p>
+    <h1 class="sech">${esc(name)}</h1><p class="fsub">${gradeName(c.grade)}${no ? ' · ' + esc(no) : ''}</p>
+    <div class="bar4"><div class="seg3" role="group" aria-label="ស្ថានភាព" id="stat"></div><span id="cnt" aria-live="polite"></span></div><div id="list"></div></section></div></div>`;
+  cards(); scrollTo({ top: 0, behavior: 'instant' });
+  refresh();
+}
 function cards() {
-  const q = F.q.trim().toLowerCase(), all = groups(BANK), size = c => flat(c).length;
-  if (F.c && !all.some(c => ck(c) === F.c)) F.c = '';
-  const has = t => !q || (t.title + ' ' + t.topic + ' ' + t.lesson).toLowerCase().includes(q);
-  const f = BANK[0];
-  if (f && $('#feat').dataset.k !== f.key) {
-    $('#feat').dataset.k = f.key;
-    $('#feat').innerHTML = `<button data-a="open" data-k="${f.key}">${thumb(f)}<span class="b"><small>${esc(f.lesson)}</small><strong>${esc(f.title)}</strong></span></button>`;
+  const all = groups(BANK), none = '<p class="empty">រកមិនឃើញពិសោធន៍ទេ។</p>';
+  if (F.c) {
+    const c = all.find(x => ck(x) === F.c), list = (c ? flat(c) : []).filter(t => F.f === 'all' || (F.f === 'todo' ? !done(t) : mem.s[t.key]));
+    $('#nav').innerHTML = '<button class="all" data-a="labs"><span>ថតទាំងអស់</span></button>' + [...new Set(all.map(x => x.grade))].map((g, i) => {
+      const kids = all.filter(x => x.grade === g), on = !!F.open[g];
+      return `<button class="fold${F.c.split('|')[0] === g ? ' has' : ''}" data-a="fold" data-k="${esc(g)}" aria-expanded="${on}" aria-controls="fd${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${on ? '#b6f36a' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${FD}</svg><span>${gradeName(g)}</span><span>${kn(kids.reduce((n, x) => n + flat(x).length, 0))}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="kids" id="fd${i}"${on ? '' : ' hidden'}>${kids.map(x => `<button data-a="go" data-k="${fpath(x)}" aria-pressed="${ck(x) === F.c}"><span>${esc(x.topic)}</span><span>${kn(flat(x).length)}</span></button>`).join('')}</div>`;
+    }).join('');
+    $('#stat').innerHTML = [['all', 'ទាំងអស់'], ['todo', 'មិនទាន់ធ្វើ'], ['saved', 'បានរក្សាទុក']].map(([k, n]) => `<button data-a="stat" data-k="${k}" aria-pressed="${F.f === k}">${n}</button>`).join('');
+    $('#cnt').textContent = 'មាន ' + kn(list.length) + ' ពិសោធន៍';
+    $('#list').innerHTML = list.length ? `<div class="grid">${list.map(card).join('')}</div>` : none;
+    return;
   }
-  const free = !q && !F.rand, here = free && F.c ? F.c.split('|')[0] : null;
-  $('#nav').innerHTML = `<button class="all" data-a="chap" data-k="" aria-pressed="${free && !F.c}"><span>ទាំងអស់</span><span>${kn(BANK.length)}</span></button>` + [...new Set(all.map(c => c.grade))].map((g, i) => {
-    const kids = all.filter(c => c.grade === g), on = !!F.open[g];
-    return `<button class="fold${g === here ? ' has' : ''}" data-a="fold" data-k="${esc(g)}" aria-expanded="${on}" aria-controls="fd${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${on ? '#b6f36a' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h4.5l2.5 3h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5z"/></svg><span>${gradeName(g)}</span><span>${kn(kids.reduce((n, c) => n + size(c), 0))}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="kids" id="fd${i}"${on ? '' : ' hidden'}>${kids.map(c => `<button data-a="chap" data-k="${esc(ck(c))}" aria-pressed="${free && ck(c) === F.c}"><span>${esc(c.topic)}</span><span>${kn(size(c))}</span></button>`).join('')}</div>`;
-  }).join('');
-  $('#chips').innerHTML = [['', 'ទាំងអស់'], ['៧', 'ថ្នាក់ទី៧'], ['១២', 'ថ្នាក់ទី១២']].map(([k, n]) => `<button data-a="grade" data-k="${k}" aria-pressed="${F.g === k}">${n}</button>`).join('');
-  $('#stat').innerHTML = [['all', 'ទាំងអស់'], ['todo', 'មិនទាន់ធ្វើ'], ['saved', 'បានរក្សាទុក']].map(([k, n]) => `<button data-a="stat" data-k="${k}" aria-pressed="${F.f === k}">${n}</button>`).join('');
-  const none = '<p class="empty">រកមិនឃើញពិសោធន៍ទេ។ សូមសាកពាក្យផ្សេង ឬជ្រើស «ទាំងអស់»។</p>';
-  if (PHONE.matches) { $('#list').innerHTML = groups(BANK.filter(has)).filter(c => !F.g || c.grade === F.g).map(c => block(c.topic, flat(c))).join('') || none; return; }
-  const list = BANK.filter(t => F.rand ? t.key === F.rand : has(t) && (q || !F.c || ck(t) === F.c) && (F.f === 'all' || (F.f === 'todo' ? !done(t) : mem.s[t.key])));
-  $('#cnt').textContent = F.rand ? 'ពិសោធន៍ចៃដន្យ' : 'មាន ' + kn(list.length) + ' ពិសោធន៍';
-  $('#list').innerHTML = list.length ? `<div class="grid">${list.slice(0, F.n).map(card).join('')}</div>${list.length > F.n ? '<button class="more2" data-a="more2">បង្ហាញបន្ថែម</button>' : ''}` : none;
+  const q = F.q.trim().toLowerCase();
+  if (!q && !F.rand) {   // ទំព័រដើម៖ ថតតាមថ្នាក់។ ពិសោធន៍មូលដ្ឋានមានផ្នែក «សាកល្បងភ្លាម» រួចហើយ
+    $('#list').innerHTML = grades().map(g => { const a = all.filter(c => c.grade === g); return `<div class="grp" id="gr${esc(g)}"><h3>${gradeName(g)}<span>${kn(a.length)} ថត</span></h3><div class="fds">${a.map(folderCard).join('')}</div></div>`; }).join('') || none;
+    return;
+  }
+  const list = BANK.filter(t => F.rand ? t.key === F.rand : (t.title + ' ' + t.topic + ' ' + t.lesson).toLowerCase().includes(q));
+  $('#list').innerHTML = `<div class="bar4"><span aria-live="polite">${F.rand ? 'ពិសោធន៍ចៃដន្យ' : 'រកឃើញ ' + kn(list.length) + ' ពិសោធន៍'}</span><button class="link" data-a="unfind">ត្រឡប់ទៅថត</button></div>`
+    + (list.length ? `<div class="grid">${list.slice(0, F.n).map(card).join('')}</div>${list.length > F.n ? '<button class="more2" data-a="more2">បង្ហាញបន្ថែម</button>' : ''}` : none);
 }
 
 /* ---- កំណត់ត្រារបស់ខ្ញុំ (រក្សាទុកតែក្នុងឧបករណ៍នេះ) ---- */
@@ -2174,18 +2214,22 @@ document.addEventListener('click', e => {
     mem.adm = 1; save(); document.body.classList.add('adm1');
     if (BOOT.admin) go('p=admin'); else open(BOOT.exec + '?view=admin', '_blank');
   }
-  else if (a === 'back') go(W ? 'c=' + W.id : '', true);
+  else if (a === 'back') go(W ? 'c=' + W.id : F.at, true);
   else if (a === 'start') { const t = doing() || bankOf('photo') || BANK[0]; if (t) go(path(t)); }
   else if (a === 'try') $('#try') && $('#try').scrollIntoView();
-  else if (a === 'labs' || a === 'find2') { if (loc) go(''); $('#labs').scrollIntoView(); }
+  else if (a === 'labs' || a === 'jump') {   // jump៖ ទៅថតរបស់ថ្នាក់មួយ
+    if (loc) go(''); if (F.q || F.rand) unfind();
+    (a === 'jump' && document.getElementById('gr' + el.dataset.k) || $('#labs')).scrollIntoView();
+  }
+  else if (a === 'unfind') { unfind(); $('#labs').scrollIntoView(); }
   else if (a === 'quiz') { const z = daily(); mem.quiz = { d: z.day, k: z.t.key, i: +el.dataset.k }; save(); quiz(); }
   else if (a === 'stat') { F.f = el.dataset.k; F.n = 12; F.rand = ''; cards(); $('#stat [aria-pressed=true]').focus(); }
-  else if (a === 'rand') { F.rand = BANK[Math.floor(Math.random() * BANK.length)].key; F.q = $('#fq').value = ''; cards(); }
+  else if (a === 'rand') { F.rand = BANK[Math.floor(Math.random() * BANK.length)].key; F.q = $('#fq').value = ''; F.n = 12; cards(); }
   else if (a === 'more2') { const n = F.n; F.n += 12; cards(); const b = document.querySelectorAll('#list .go')[n]; if (b) b.focus({ preventScroll: true }); }
   else if (a === 'save') {
     const k = el.dataset.k, on = !mem.s[k]; if (on) mem.s[k] = 1; else delete mem.s[k]; save();
     if ($('#mine2')) return noteItems(noteTab);
-    if ($('#list') && F.f === 'saved' && !PHONE.matches) return cards();
+    if ($('#list') && F.f === 'saved') return cards();
     document.querySelectorAll(`[data-a=save][data-k="${k}"]`).forEach(b => { b.setAttribute('aria-pressed', on); const s = b.querySelector('span'); if (s) s.textContent = on ? 'បានរក្សាទុក' : 'រក្សាទុក'; });
   }
   else if (a === 'ntab') { noteItems(el.dataset.k); $('#mine2 [aria-pressed=true]').focus(); }
@@ -2233,9 +2277,7 @@ document.addEventListener('click', e => {
   else if (a === 'view') { setView(el.dataset.k); }
   else if (a === 'tsv') tsv();
   else if (a === 'share') share(el.dataset.k || cur.key);
-  else if (a === 'chap') { F.c = el.dataset.k; F.rand = ''; F.n = 12; F.q = $('#fq').value = ''; cards(); $('#nav [aria-pressed=true]').focus(); }
   else if (a === 'fold') { F.open[el.dataset.k] = !F.open[el.dataset.k]; cards(); $(`#nav .fold[data-k="${el.dataset.k}"]`).focus(); }
-  else if (a === 'grade') { F.g = el.dataset.k; cards(); $('#chips [aria-pressed=true]').focus(); }
   else if (a === 'find') { const on = document.body.classList.toggle('finding'); el.setAttribute('aria-expanded', on); if (on) $('#fq').focus(); else { F.q = $('#fq').value = ''; cards(); } }
   else if (a === 'tab') setTab(el.dataset.k);
   else if (a === 'sheet') sheet(true, el.dataset.k);
