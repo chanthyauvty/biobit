@@ -245,7 +245,7 @@ summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bo
 .wkb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.wkb .solid{width:auto;margin:0;padding:0 22px;min-height:48px}.low2{border-top:1px solid var(--line);padding-top:6px;margin-top:auto}.link.bad,.btn.del{color:var(--bad)}.link:disabled{color:#66776c;text-decoration:none}
 .sure{background:#fdf0ec;border-radius:18px;padding:16px}.sure p{margin-bottom:12px}
 .rtabs{align-self:flex-start}.rtabs button{text-align:left;line-height:1.5;padding:6px 16px}.rq{display:block;flex:none}.rq h2{font-size:clamp(20px,2.2vw,28px);line-height:1.65;color:#fff}.nums{display:flex;flex-wrap:wrap;gap:6px 28px;margin:14px 0}.nums b{color:var(--lime);font-size:26px}.rkey{background:var(--deep2);border-radius:16px;padding:14px 18px;margin-bottom:14px;max-width:none!important}
-.pg>.box{flex:none}.rdata{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}.rdata>*{min-width:0}.rdata .tw{max-height:380px;overflow:auto}
+.pg>.box{flex:none}.rdata{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}.rdata>*{min-width:0}.rdata .tw{max-height:600px;overflow:auto}
 .ansg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:16px;align-items:start}.an .body,.bgb .body{white-space:pre-wrap;overflow-wrap:anywhere}.an .phv{margin-top:10px}.an .help{margin-top:12px}.post .phv,.rep .phv{margin:6px 12px 6px 0}
 .phv,.phb label{display:inline-flex;align-items:center;gap:10px;cursor:pointer}.phb{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.phb input{position:absolute;width:1px;height:1px;opacity:0}.phb label:focus-within{outline:3px solid #2fa52a;outline-offset:3px}.phd{display:flex;align-items:center;gap:12px}.phd button:first-child{border:0;padding:0;background:none}.phd img{display:block;max-width:170px;max-height:130px;border-radius:14px}
 dialog{border:0;padding:0;max-width:none;max-height:none;color:inherit}dialog::backdrop{background:#04241af2}
@@ -291,6 +291,7 @@ dialog[open]{animation:fadein .2s ease-out}
 .glink{background:var(--soft);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere;user-select:all}#gold h3{font-size:16px;margin:18px 0 4px;color:var(--deep)}.gr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.gr span{flex:1;min-width:0;overflow-wrap:anywhere}.gr small{display:block;color:var(--muted)}#asg>.link{margin-top:14px}
 .acts2 .gv{background:var(--green);color:#fff}.acts2 .gv:hover{background:var(--green-h)}.gvm{margin:10px 0 0 16px}
 #live[popover]{border:0;padding:0;margin:0;background:none;overflow:visible;inset:auto;width:auto;height:auto}
+.own{min-width:190px}.own>b{margin-right:4px;white-space:nowrap}.own button{margin:2px 4px 2px 0;min-height:32px;padding:2px 12px;border:0;border-radius:999px;background:var(--soft);color:var(--green);font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}.own button:hover{background:#dcf5c4}.own details{margin-top:2px}.own summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:32px;padding:4px 0}
 </style>
 </head>
 <body>
@@ -1352,9 +1353,9 @@ async function loadResults(k) {
 /** លក្ខខណ្ឌទាំងអស់ដែលសិស្សបានសាក រួមគ្នា និងចំនួនសិស្សក្នុងលក្ខខណ្ឌនីមួយៗ */
 function pool(t, posts) {
   const s = SIMS[t.sim], m = new Map();
-  posts.forEach(p => new Set((p.d || '').split(';').filter(Boolean)).forEach(c => {
+  posts.forEach((p, i) => new Set((p.d || '').split(';').filter(Boolean)).forEach(c => {
     const ix = c.split(',').map(Number); if (ix.length !== s.inputs.length || !s.inputs.every((x, i) => ix[i] in x.values)) return;
-    const o = m.get(c) || { ix, n: 0, w: Object.fromEntries(s.inputs.map((x, i) => [x.key, x.values[ix[i]]])) }; o.n++; m.set(c, o);
+    const o = m.get(c) || { ix, own: [], w: Object.fromEntries(s.inputs.map((x, i) => [x.key, x.values[ix[i]]])) }; o.own.push(i); m.set(c, o);
   }));
   return [...m.values()].sort((a, b) => { for (let i = 0; i < a.ix.length; i++) if (a.ix[i] !== b.ix[i]) return a.ix[i] - b.ix[i]; return 0; });
 }
@@ -1381,11 +1382,14 @@ function drawData() {
   const box = $('#rd'), D = RS.d; if (!box) return;
   const t = bankOf(D.key) || BOOT.bank.find(x => x.key === D.key), s = SIMS[t.sim], P = D.thread.posts, one = RS.one && P.length > 0;
   const i = Math.max(0, P.findIndex(p => p.id === RS.st)), p = P[i]; if (one) RS.st = p.id;
+  const tag = k => `<button data-a="rone" data-k="${P[k].id}" title="មើលទិន្នន័យរបស់សិស្សនេះ">${esc(who(P[k], k))}</button>`;
+  const owners = a => `<b>${kn(a.length)} នាក់</b> ${a.slice(0, 3).map(tag).join('')}${a.length > 3 ? `<details><summary>${kn(a.length - 3)} នាក់ទៀត</summary>${a.slice(3).map(tag).join('')}</details>` : ''}`;
   const pl = pool(t, one ? [p] : P), f = (x, v) => s.custom ? x.fmt(v) : esc(x.fmt(v));
   box.innerHTML = `<div class="tophd"><h2>${one ? 'ទិន្នន័យតាមសិស្ស' : 'ទិន្នន័យរួមរបស់ថ្នាក់'}</h2>${P.length ? `<div class="seg3" role="group" aria-label="របៀបបង្ហាញទិន្នន័យ"><button data-a="rmode" data-k="" aria-pressed="${!one}">រួមទាំងថ្នាក់</button><button data-a="rmode" data-k="1" aria-pressed="${one}">តាមសិស្ស</button></div>` : ''}</div>
     ${one ? `<div class="rst"><button class="btn" data-a="rstep" data-k="-1">មុន</button><select id="rsel" aria-label="ជ្រើសសិស្ស">${P.map((x, k) => `<option value="${x.id}"${k === i ? ' selected' : ''}>${kn(k + 1)}. ${esc(who(x, k))}</option>`).join('')}</select><button class="btn" data-a="rstep" data-k="1">បន្ទាប់</button><button class="link" data-a="big" data-i="${i}">មើលចម្លើយ</button></div>` : ''}
-    ${pl.length ? `<div class="rdata"><div id="rchart"></div><div class="tw" tabindex="0" role="region" aria-label="តារាងទិន្នន័យ"><table><thead><tr>${s.inputs.concat(s.outputs).map(x => `<th scope="col">${esc(x.label)}</th>`).join('')}${one ? '' : '<th scope="col">សិស្ស</th>'}</tr></thead><tbody>${pl.map(o => { const r = s.run(o.w); return `<tr>${s.inputs.map(x => `<td>${f(x, o.w[x.key])}</td>`).join('')}${s.outputs.map(x => `<td><b>${esc(x.fmt(r[x.key]))}</b></td>`).join('')}${one ? '' : `<td>${kn(o.n)}</td>`}</tr>`; }).join('')}</tbody></table></div></div>` : `<p class="empty">${one ? 'សិស្សនេះមិនមានទិន្នន័យពិសោធន៍ទេ។' : 'ទិន្នន័យនឹងបង្ហាញ ពេលសិស្សផ្ញើចម្លើយ។'}</p>`}`;
-  if (pl.length) chart($('#rchart'), s, pl.map(o => o.w));
+    ${pl.length ? `<div class="rdata"><div id="rchart"></div><div class="tw" tabindex="0" role="region" aria-label="តារាងទិន្នន័យ"><table><thead><tr>${s.inputs.concat(s.outputs).map(x => `<th scope="col">${esc(x.label)}</th>`).join('')}${one ? '' : '<th scope="col">ម្ចាស់ទិន្នន័យ</th>'}</tr></thead><tbody>${pl.map(o => { const r = s.run(o.w); return `<tr>${s.inputs.map(x => `<td>${f(x, o.w[x.key])}</td>`).join('')}${s.outputs.map(x => `<td><b>${esc(x.fmt(r[x.key]))}</b></td>`).join('')}${one ? '' : `<td class="own">${owners(o.own)}</td>`}</tr>`; }).join('')}</tbody></table></div></div>` : `<p class="empty">${one ? 'សិស្សនេះមិនមានទិន្នន័យពិសោធន៍ទេ។' : 'ទិន្នន័យនឹងបង្ហាញ ពេលសិស្សផ្ញើចម្លើយ។'}</p>`}`;
+  const own = new Map(pl.map(o => [o.w, o.own.slice(0, 6).map(k => who(P[k], k)).join(', ') + (o.own.length > 6 ? ` និង ${kn(o.own.length - 6)} នាក់ទៀត` : '')]));
+  if (pl.length) chart($('#rchart'), s, pl.map(o => o.w), one ? null : w => own.get(w));
   if (one) $('#rsel').onchange = e => { RS.st = e.target.value; drawData(); $('#rsel').focus({ preventScroll: true }); };
 }
 let rw = innerWidth, rz;
@@ -1565,7 +1569,7 @@ function rows() {
 }
 /** ក្រាបពីតារាងទិន្នន័យរបស់សិស្ស៖ អថេរជាលេខ = បន្ទាត់, អថេរជាឈ្មោះ = សសរ */
 const HUES = ['#257de0', '#f47230', '#00b894', '#f2a600'];
-function chart(box, s, r) {
+function chart(box, s, r, own) {
   const ys = s.outputs.filter(o => r.length && r.every(w => typeof s.run(w)[o.key] === 'number'));
   const distinct = x => new Set(r.map(w => String(w[x.key]))).size;
   const xs = s.inputs.filter(x => distinct(x) > 1);
@@ -1575,8 +1579,8 @@ function chart(box, s, r) {
   const series = [];
   r.forEach(w => {
     const n = rest.map(i => String(i.fmt(w[i.key]))).join(' · ');
-    let g = series.find(z => z.n === n); if (!g) series.push(g = { n, p: {} });
-    g.p[x.values.findIndex(v => String(v) === String(w[x.key]))] = s.run(w)[y.key];
+    let g = series.find(z => z.n === n); if (!g) series.push(g = { n, p: {}, w: {} });
+    const at = x.values.findIndex(v => String(v) === String(w[x.key])); g.p[at] = s.run(w)[y.key]; g.w[at] = w;
   });
   const show = series.slice(0, HUES.length);
   const used = x.values.map((v, i) => i).filter(i => show.some(g => i in g.p));
@@ -1586,7 +1590,7 @@ function chart(box, s, r) {
   const X = i => num && used.length > 1 ? L + 26 + (W - L - 52) * (x.values[i] - lo) / (hi - lo) : L + slot * (used.indexOf(i) + .5);
   let g = '';
   for (let v = 0; v <= max + step / 2; v += step) g += `<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? '#e6ece2' : '#9fb09a'}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${kn(+v.toFixed(2))}</text>`;
-  const tip = (z, i) => esc(`${z.n ? plain(z.n) + ' · ' : ''}${x.label} ${plain(String(x.fmt(x.values[i])))}៖ ${y.label} ${plain(String(y.fmt(z.p[i])))}`), many = show.length * used.length > 12;
+  const tip = (z, i) => esc(`${z.n ? plain(z.n) + ' · ' : ''}${x.label} ${plain(String(x.fmt(x.values[i])))}៖ ${y.label} ${plain(String(y.fmt(z.p[i])))}${own ? ' — ម្ចាស់ទិន្នន័យ៖ ' + own(z.w[i]) : ''}`), many = show.length * used.length > 12;
   let last = -99;
   const xl = used.map(i => {
     if (!num) return `<foreignObject x="${X(i) - slot / 2 + 2}" y="${H + 5}" width="${slot - 4}" height="54"><div class="xl" xmlns="http://www.w3.org/1999/xhtml">${x.fmt(x.values[i])}</div></foreignObject>`;
@@ -1607,8 +1611,8 @@ function chart(box, s, r) {
     <svg viewBox="0 0 ${W} ${H + (num ? 28 : 62)}" height="${H + (num ? 28 : 62)}" role="img" aria-label="${esc('ក្រាប ' + y.label + ' តាម ' + x.label)}">${g}${xl}</svg>
     ${show.length > 1 ? `<div class="lg">${show.map((z, k) => `<span><i style="background:${HUES[k]}"></i>${z.n}</span>`).join('')}</div>` : show[0].n ? `<div class="lg"><span>${show[0].n}</span></div>` : ''}
     ${series.length > show.length ? '<p class="hint">បង្ហាញតែ ៤ ក្រុមដំបូង។ លុបជួរខ្លះក្នុងតារាង ដើម្បីមើលក្រុមផ្សេង។</p>' : ''}<p class="tip" id="tip"><span class="hint">ចុចលើចំណុច ឬសសរ ដើម្បីមើលតម្លៃ</span></p></div>`;
-  $('#cy').onchange = e => { ax.y = e.target.value; chart(box, s, r); $('#cy').focus(); };
-  $('#cx').onchange = e => { ax.x = e.target.value; chart(box, s, r); $('#cx').focus(); };
+  $('#cy').onchange = e => { ax.y = e.target.value; chart(box, s, r, own); $('#cy').focus(); };
+  $('#cx').onchange = e => { ax.x = e.target.value; chart(box, s, r, own); $('#cx').focus(); };
 }
 ['pointerover', 'click'].forEach(n => document.addEventListener(n, e => { const m = e.target.closest && e.target.closest('[data-tip]'); if (m && $('#tip')) $('#tip').textContent = m.dataset.tip; }));
 function run() {
@@ -1738,6 +1742,7 @@ document.addEventListener('click', e => {
   else if (a === 'rload') { RS.j = ''; RS.n = 0; el.disabled = true; loadResults(); }
   else if (a === 'rtest') { ax = {}; RS.key = false; RS.del = ''; document.querySelectorAll('.rtabs button').forEach(b => b.setAttribute('aria-pressed', b === el)); loadResults(el.dataset.k); }
   else if (a === 'rmode') { RS.one = !!el.dataset.k; drawData(); $('#rd [aria-pressed=true]').focus({ preventScroll: true }); }
+  else if (a === 'rone') { RS.one = true; RS.st = el.dataset.k; drawData(); $('#rsel').focus({ preventScroll: true }); }
   else if (a === 'rstep') { const P = RS.d.thread.posts, n = P.length, k = P.findIndex(p => p.id === RS.st); RS.st = P[(k + +el.dataset.k + n) % n].id; drawData(); $(`#rd [data-a=rstep][data-k="${el.dataset.k}"]`).focus({ preventScroll: true }); }
   else if (a === 'rkey') { RS.key = !RS.key; drawResults(); }
   else if (a === 'rhide') { mem.hide = !mem.hide; save(); drawResults(); }
