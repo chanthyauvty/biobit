@@ -239,6 +239,21 @@ summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bo
 }
 #mine2{flex:none}.only .duo{display:none!important}#fb[hidden]{display:none!important}
 @media (min-width:861px){.is-home .find{flex:1 1 260px}}
+/* ---- គ្រូ · លទ្ធផលថ្នាក់ · រូបថត ---- */
+.narrow{width:100%;max-width:520px;margin:0 auto;flex:none!important;display:flex;flex-direction:column;gap:14px}.narrow h1{font-size:28px;line-height:1.5;color:var(--deep)}.narrow .field{margin:0}.narrow .field input{width:100%}.narrow .err{margin:0}.narrow .err:empty{display:none}.narrow .link{align-self:flex-start}
+.tophd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.tophd h1{font-size:clamp(26px,3.2vw,38px);line-height:1.5;color:var(--deep)}.tophd .lead2{margin:0}
+.wks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:20px}.wk{display:flex;flex-direction:column;gap:14px}.wk h2{line-height:1.5;overflow-wrap:anywhere}.minis{display:flex;gap:8px;overflow:hidden}.minis .mini{width:72px;height:60px;border-radius:12px}
+.wkb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.wkb .solid{width:auto;margin:0;padding:0 22px;min-height:48px}.low2{border-top:1px solid var(--line);padding-top:6px;margin-top:auto}.link.bad,.btn.del{color:var(--bad)}.link:disabled{color:#66776c;text-decoration:none}
+.sure{background:#fdf0ec;border-radius:18px;padding:16px}.sure p{margin-bottom:12px}
+.rtabs{align-self:flex-start}.rtabs button{text-align:left;line-height:1.5;padding:6px 16px}.rq{display:block;flex:none}.rq h2{font-size:clamp(20px,2.2vw,28px);line-height:1.65;color:#fff}.nums{display:flex;flex-wrap:wrap;gap:6px 28px;margin:14px 0}.nums b{color:var(--lime);font-size:26px}.rkey{background:var(--deep2);border-radius:16px;padding:14px 18px;margin-bottom:14px;max-width:none!important}
+.pg>.box{flex:none}.rdata{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}.rdata>*{min-width:0}.rdata .tw{max-height:380px;overflow:auto}
+.ansg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:16px;align-items:start}.an .body,.bgb .body{white-space:pre-wrap;overflow-wrap:anywhere}.an .phv{margin-top:10px}.an .help{margin-top:12px}.post .phv,.rep .phv{margin:6px 12px 6px 0}
+.phv,.phb label{display:inline-flex;align-items:center;gap:10px;cursor:pointer}.phb{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.phb input{position:absolute;width:1px;height:1px;opacity:0}.phb label:focus-within{outline:3px solid #2fa52a;outline-offset:3px}.phd{display:flex;align-items:center;gap:12px}.phd button:first-child{border:0;padding:0;background:none}.phd img{display:block;max-width:170px;max-height:130px;border-radius:14px}
+dialog{border:0;padding:0;max-width:none;max-height:none;color:inherit}dialog::backdrop{background:#04241af2}
+#pv[open]{position:fixed;inset:0;width:100%;height:100%;display:flex;flex-direction:column;background:#04241a;color:#fff}.pvs{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:grab}.pvs img{max-width:100%;max-height:100%;user-select:none;-webkit-user-select:none;will-change:transform}.pvb{display:flex;justify-content:center;gap:8px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}.pvb button{min-width:52px;min-height:50px;padding:0 12px;border:0;border-radius:14px;background:var(--deep2);color:#fff;font-weight:600;font-size:17px}
+#big[open]{width:min(1300px,96vw);height:94vh;margin:auto;border-radius:28px;background:#fff;display:flex;flex-direction:column}.bgh{display:flex;align-items:center;gap:16px;padding:18px 28px;color:var(--deep);font-size:22px}.bgh strong{flex:1;min-width:0;overflow-wrap:anywhere}.bgb{flex:1;min-height:0;overflow:auto;padding:6px 28px 24px;font-size:clamp(20px,2.4vw,32px);line-height:1.8}.bgb .rep{font-size:.75em;margin-top:18px}.bgp{display:block;width:100%;border:0;background:var(--soft);border-radius:18px;padding:8px;margin-top:14px;font-size:17px;cursor:zoom-in}.bgp img{display:block;margin:0 auto;max-width:100%;max-height:62vh}.bgf{display:flex;justify-content:flex-end;gap:12px;padding:14px 28px;border-top:1px solid var(--line)}
+.lk{display:inline-flex;align-items:center;gap:6px;color:#4d5f54;font-size:14px;font-weight:600}.lockb{background:var(--soft);border-radius:18px;padding:18px 20px;margin-top:6px}.lockb h2{font-size:19px;color:var(--deep);line-height:1.6}.lockb .ph{margin-bottom:10px}.locked .work{display:none}.locked .seg:disabled{cursor:not-allowed}.job .by{color:#3b5247;font-weight:600}
+@media (max-width:860px){.bgh,.bgb,.bgf{padding-left:18px;padding-right:18px}.wkb .btn{padding:8px 14px}}
 </style>
 </head>
 <body>
@@ -248,6 +263,7 @@ summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bo
 <main id="app"></main>
 <footer class="foot"><div class="in"><p>BioBit ជាកន្លែងហាត់រៀនជីវវិទ្យា។ លទ្ធផលពិសោធជាគំរូក្លែងធ្វើ មិនមែនទិន្នន័យវាស់ពិតទេ។</p><nav aria-label="តំណខាងក្រោម"><button data-a="go" data-k="">ពិសោធន៍</button><button data-a="go" data-k="p=notes">កំណត់ត្រារបស់ខ្ញុំ</button><button data-a="go" data-k="p=teacher">សម្រាប់គ្រូ</button></nav></div></footer>
 <nav class="tabs2" aria-label="ម៉ឺនុយទូរស័ព្ទ"><button data-a="go" data-k=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/></svg>ពិសោធន៍</button><button data-a="go" data-k="p=saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>រក្សាទុក</button><button data-a="go" data-k="p=notes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>វឌ្ឍនភាព</button></nav>
+<dialog id="big" aria-label="ចម្លើយសិស្ស"></dialog><dialog id="pv" aria-label="រូបថត"></dialog>
 <div id="live" role="status" aria-live="polite"></div>
 <script>
 const KHD = '០១២៣៤៥៦៧៨៩';
@@ -726,7 +742,10 @@ try { mem = JSON.parse(localStorage.getItem('biobit_web') || '{}') || {}; } catc
 mem.t = mem.t || {};
 if (!mem.dev) mem.dev = Math.random().toString(36).slice(2) + Date.now().toString(36);
 function save() { try { localStorage.setItem('biobit_web', JSON.stringify(mem)); } catch (e) {} }
-function st(key) { return mem.t[key] = mem.t[key] || { rows: [], draft: '', id: '', sent: '' }; }
+/** W = កិច្ចការដែលកំពុងបើក។ ទិន្នន័យទុកដាច់តាមកិច្ចការ និងជុំ ដើម្បីឱ្យថ្នាក់ថ្មីចាប់ផ្តើមពីទទេ */
+let W = null; const WK = {};
+const sk = key => W ? W.id + '.' + W.round + ':' + key : key;
+function st(key) { key = sk(key); return mem.t[key] = mem.t[key] || { rows: [], draft: '', id: '', sent: '' }; }
 
 function call(a, p) {
   if (BOOT.api) {
@@ -745,6 +764,14 @@ function call(a, p) {
     .withFailureHandler(() => rej(new Error('មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបាន សូមពិនិត្យអ៊ីនធឺណិត')))
     .api(a, p || {}, TOKEN));
 }
+/** ផ្ញើសារ៖ សាកម្តងទៀតដោយខ្លួនឯង បើម៉ាស៊ីនមេរវល់ ឬអ៊ីនធឺណិតដាច់។ n ធ្វើឱ្យសារមិនស្ទួន */
+async function post(a, p) {
+  for (let i = 0; ; i++) {
+    try { return await call(a, p); }
+    catch (e) { if (i >= 3 || !/មិនអាចភ្ជាប់|រវល់/.test(e.message)) throw e; await new Promise(ok => setTimeout(ok, 1500 + i * 2000 + Math.random() * 2500)); }
+  }
+}
+const nonce = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
 let tt;
 function toast(m) { $('#live').innerHTML = `<div class="toast">${esc(m)}</div>`; clearTimeout(tt); tt = setTimeout(() => { $('#live').innerHTML = ''; }, 3200); }
 const para = s => String(s).split(/\n\s*\n/).map(x => `<p>${esc(x).replace(/[*]{2}(.+?)[*]{2}/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
@@ -928,11 +955,20 @@ const TERMS = {
 /* ---- ទំព័រដើម ---- */
 const F = { q: '', g: '៧', c: '', f: 'all', n: 12, rand: '', open: { '៧': true }, y: 0 };   // g = ថ្នាក់ (ទូរស័ព្ទ), c = ជំពូក ('' = ទាំងអស់)
 const PHONE = matchMedia('(max-width:860px)');
-let counts = null, cur = null, loc = '', job = '';
+let counts = null, cur = null, loc = '';
 mem.s = mem.s || {};
 const bankOf = k => BANK.find(t => t.key === k);
-const done = t => !!(mem.t[t.key] && mem.t[t.key].id);
-const trials = t => ((mem.t[t.key] || {}).rows || []).length;
+/** កំណត់ត្រារបស់សិស្សលើពិសោធន៍មួយ៖ ក្នុងកិច្ចការដែលកំពុងបើក ឬ (ទំព័រផ្សេង) កន្លែងដែលបានធ្វើ */
+function ent(t) {
+  if (W) return [sk(t.key), mem.t[sk(t.key)]];
+  const a = Object.keys(mem.t).filter(k => (k === t.key ? free(t) : k.endsWith(':' + t.key)) && (mem.t[k].id || (mem.t[k].rows || []).length));
+  const k = a.find(x => mem.t[x].id) || a[a.length - 1]; return [k || '', mem.t[k]];
+}
+/** អ្នកទូទៅធ្វើបានតែពិសោធន៍មូលដ្ឋាន។ គ្រូសាកបានទាំងអស់ សិស្សធ្វើតាមកិច្ចការ */
+const free = t => !t.grade, shut = t => !free(t) && !W && !isT();
+const path = t => { const k = ent(t)[0], i = k.indexOf('.'); return W ? 'c=' + W.id + '&x=' + t.key : i > 0 ? 'c=' + k.slice(0, i) + '&x=' + t.key : 'x=' + t.key; };
+const done = t => !!(ent(t)[1] || {}).id;
+const trials = t => ((ent(t)[1] || {}).rows || []).length;
 /** ពិសោធន៍ដែលកំពុងធ្វើ៖ មានទិន្នន័យ តែមិនទាន់ផ្ញើចម្លើយ */
 const doing = () => [bankOf(mem.last)].concat(BANK).find(t => t && trials(t) && !done(t));
 function page(name) {
@@ -959,7 +995,7 @@ function thumb(t) {
 function refresh() {
   call('webCounts').then(r => {
     counts = r.n; BANK = BOOT.bank.filter(t => r.off.indexOf(t.key) < 0);
-    if (!cur) { if ($('#list')) cards(); else if (loc.startsWith('set=')) assign(); } else if (r.off.indexOf(cur.key) >= 0) { go(''); toast('ពិសោធន៍នេះបិទ'); }
+    if (!cur) { if ($('#list')) cards(); } else if (r.off.indexOf(cur.key) >= 0) { go(''); toast('ពិសោធន៍នេះបិទ'); }
   }).catch(() => {});
 }
 /** ប្តូរទំព័រ៖ '' · x=ពិសោធន៍ · p=notes|saved|teacher · set=កិច្ចការ។ លើ GitHub Pages ប៊ូតុង Back ដំណើរការ */
@@ -971,14 +1007,19 @@ function go(q, back) {
 }
 function draw(back) {
   if (BOOT.admin) return home();
-  const u = new URLSearchParams(loc), x = u.get('x'), p = u.get('p');
-  if (u.get('set')) { job = loc; assign(); }
+  const u = new URLSearchParams(loc), x = u.get('x'), p = u.get('p'), c = u.get('c');
+  if (!c) W = null;
+  sureT = ''; RS.del = '';
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  if (c) { if (W && W.id !== c) W = null; openWork(c, x); }
   else if (x && bankOf(x)) openTest(x);
-  else if (p === 'notes' || p === 'saved') { job = ''; notes(p); }
-  else if (p === 'teacher') { job = ''; teacher(); }
+  else if (p === 'notes' || p === 'saved') notes(p);
+  else if (p === 'teacher') teacher();
+  else if (p === 'new') builder();
+  else if (p === 'results' && u.get('w')) results(u.get('w'));
   else {
-    loc = ''; job = ''; home();
-    if (x) toast('ពិសោធន៍ក្នុងតំណនេះបិទ ឬរកមិនឃើញ');
+    loc = ''; home();
+    if (x) toast('ពិសោធន៍ក្នុងតំណនេះបិទ ឬរកមិនឃើញ'); else if (u.get('set')) toast('តំណកិច្ចការចាស់លែងប្រើហើយ។ សូមសុំតំណថ្មីពីគ្រូ');
     if (back) scrollTo({ top: F.y, behavior: 'instant' });
   }
 }
@@ -1002,11 +1043,11 @@ function quiz() {
   const z = daily(), box = $('#quiz'); if (!box) return; if (!z) { box.hidden = true; return; }
   const me = mem.quiz && mem.quiz.d === z.day && mem.quiz.k === z.t.key ? mem.quiz.i : -1, name = ['កើនឡើង', 'នៅដដែល', 'ថយចុះ'];
   box.innerHTML = `<h2>សំណួរប្រចាំថ្ងៃ</h2><p><b>${esc(z.t.title)}</b> (${gradeName(z.t.grade)})<br>${esc(z.q)}</p><div class="opts">${name.map((n, i) => `<button data-a="quiz" data-k="${i}" aria-pressed="${me === i}" class="${me < 0 ? '' : i === z.ok ? 'yes' : i === me ? 'no' : ''}"${me < 0 ? '' : ' disabled'}>${n}</button>`).join('')}</div>
-    <div class="msg" aria-live="polite">${me < 0 ? 'ជ្រើសចម្លើយមួយ។' : `${me === z.ok ? '<b>ត្រឹមត្រូវ!</b>' : `<b>មិនទាន់ត្រូវទេ។</b> ចម្លើយត្រឹមត្រូវគឺ «${name[z.ok]}»។`} ${esc(z.why)} <button class="link" data-a="open" data-k="${z.t.key}">សាកពិសោធន៍នេះ</button>`}</div>`;
+    <div class="msg" aria-live="polite">${me < 0 ? 'ជ្រើសចម្លើយមួយ។' : `${me === z.ok ? '<b>ត្រឹមត្រូវ!</b>' : `<b>មិនទាន់ត្រូវទេ។</b> ចម្លើយត្រឹមត្រូវគឺ «${name[z.ok]}»។`} ${esc(z.why)} <button class="link" data-a="open" data-k="${z.t.key}">មើលពិសោធន៍</button>`}</div>`;
 }
 /** ប្រអប់ «បន្តពីលើកមុន» */
 function contBox(title) {
-  const t = doing(), n = t && t.key, next = t || BANK.find(x => x.grade === '៧' && !done(x)) || BANK[0];
+  const t = doing(), n = t && t.key, next = t || BANK.find(x => !shut(x) && !done(x)) || BANK[0];
   if (!next) return '';
   return `<div class="box cont"><h2>${t ? title : 'សាកពិសោធន៍នេះ'}</h2><div class="r2">${mini(next)}<div><strong>${esc(next.title)}</strong><span class="hint">${n ? `ពិសោធបាន ${kn(trials(t))} ដង មិនទាន់ផ្ញើចម្លើយ` : gradeName(next.grade) + ' · ' + esc(next.lesson)}</span></div></div>
     ${n ? '<div class="bar3" role="img" aria-label="ជំហានទី ២ ក្នុងចំណោម ៣"><i class="a"></i><i class="b"></i><i></i></div>' : ''}<button class="solid" data-a="open" data-k="${next.key}">${n ? 'សរសេរចម្លើយបន្ត' : 'ចាប់ផ្តើម'}</button></div>`;
@@ -1019,14 +1060,14 @@ function demo() {
 function home() {
   cur = null; page('is-home');
   const ex = BANK.filter(t => t.grade === '៧').slice(0, 3), faq = [
-    ['តើត្រូវចុះឈ្មោះទេ?', 'មិនបាច់ទេ។ បើកពិសោធន៍ណាមួយ ហើយចាប់ផ្តើមបានភ្លាម។ ឈ្មោះហៅក្រៅក៏មិនបង្ខំដែរ។'],
+    ['តើត្រូវចុះឈ្មោះទេ?', 'សិស្ស និងអ្នកទូទៅមិនបាច់ទេ។ ពិសោធន៍មូលដ្ឋានធ្វើបានភ្លាម។ ពិសោធន៍តាមមេរៀនធ្វើបានតាមតំណដែលគ្រូផ្ញើ។ មានតែគ្រូទេដែលចុះឈ្មោះដោយ email។'],
     ['តើលទ្ធផលពិសោធជាទិន្នន័យពិតឬ?', 'ទេ។ វាជាគំរូក្លែងធ្វើសម្រាប់ហាត់រៀន មិនមែនទិន្នន័យវាស់ពិតទេ។'],
     ['តើតារាងទិន្នន័យរបស់ខ្ញុំរក្សាទុកនៅឯណា?', 'នៅក្នុងឧបករណ៍ដែលអ្នកកំពុងប្រើ។ បើប្តូរទូរស័ព្ទ ឬកុំព្យូទ័រ តារាងនោះមិនទៅតាមទេ។'],
-    ['តើនរណាអាចមើលឃើញចម្លើយរបស់ខ្ញុំ?', 'អ្នកដែលបានឆ្លើយពិសោធន៍នោះដែរ និងអ្នកគ្រប់គ្រង BioBit។ កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។']];
+    ['តើនរណាអាចមើលឃើញចម្លើយរបស់ខ្ញុំ?', 'ក្នុងកិច្ចការ៖ មិត្តរួមថ្នាក់ដែលបានឆ្លើយដែរ គ្រូ និងអ្នកគ្រប់គ្រង BioBit។ ក្នុងពិសោធន៍មូលដ្ឋាន៖ អ្នកណាដែលបានឆ្លើយដែរ។ កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។']];
   app.innerHTML = `<section class="hero2 dk"><div class="in"><div class="say2"><h1>រៀនជីវវិទ្យា<br>ដោយ<span>ពិសោធខ្លួនឯង</span></h1>
     <p class="big">សាកល្បងពិសោធន៍លើអេក្រង់ ប្រមូលទិន្នន័យ បកស្រាយលទ្ធផល ហើយពិភាក្សាជាមួយមិត្តភក្តិ។ សម្រាប់សិស្សថ្នាក់ទី៧ និងថ្នាក់ទី១២។</p>
     <div class="two2"><button class="pill" data-a="labs">ជ្រើសពិសោធន៍</button><button class="pill dim" data-a="go" data-k="p=teacher">ខ្ញុំជាគ្រូ</button></div>
-    <p>${kn(BANK.length)} ពិសោធន៍ ក្នុង ${kn(groups(BANK).length)} ជំពូក · ឥតគិតថ្លៃ · មិនបាច់ចុះឈ្មោះ</p></div>
+    <p>${kn(BANK.length)} ពិសោធន៍ ក្នុង ${kn(groups(BANK).length)} ជំពូក · ឥតគិតថ្លៃ<br>ពិសោធន៍មូលដ្ឋាន ${kn(BANK.filter(free).length)} ធ្វើបានភ្លាម មិនបាច់ចុះឈ្មោះ</p></div>
     <div class="demo"><div class="scene"><div id="dv"></div><div class="out" aria-live="polite"><b id="db"></b> ពពុះ/នាទី</div></div><div class="low"><label><span><b>អូសដើម្បីប្តូរពន្លឺ</b><b id="dl"></b></span><input id="lt" type="range" min="0" max="100" step="5" value="60"></label>
     <div class="two2"><span id="dn"></span>${bankOf('photo') ? '<button class="link" data-a="open" data-k="photo">ពិសោធពេញលេញ</button>' : ''}</div></div></div></div></section>
     <div class="in hin pb"><section class="hero"><div class="say"><h1>ពិសោធ ពន្យល់ <span>ពិភាក្សា</span></h1></div><div class="feat" id="feat"></div></section></div>
@@ -1060,8 +1101,8 @@ function groups(list) {
 }
 const mark = (t, cls) => `<button class="${cls || 'mark'}" data-a="save" data-k="${t.key}" aria-pressed="${!!mem.s[t.key]}" aria-label="រក្សាទុក ${esc(t.title)}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></button>`;
 function card(t) {
-  const n = counts && counts[t.key];
-  return `<div class="card"><button class="go" data-a="open" data-k="${t.key}">${thumb(t)}<span class="b"><small class="dk">${esc(t.lesson)}</small><strong>${esc(t.title)}</strong>${n ? `<small>${kn(n)} ចម្លើយ</small>` : ''}
+  const n = !W && counts && counts[t.key];
+  return `<div class="card"><button class="go" data-a="open" data-k="${t.key}">${thumb(t)}<span class="b"><small class="dk">${esc(t.lesson)}</small><strong>${esc(t.title)}</strong>${shut(t) ? '<span class="lk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>តាមតំណគ្រូ</span>' : ''}${n ? `<small>${kn(n)} ចម្លើយ</small>` : ''}
     ${done(t) ? '<span class="done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 10 18 20 6"/></svg>បានឆ្លើយ</span>' : ''}</span></button>${mark(t)}</div>`;
 }
 const rowCard = t => `<button class="card" data-a="open" data-k="${t.key}">${mini(t)}<span><small>${esc(t.lesson)}</small><strong>${esc(t.title)}</strong></span></button>`;
@@ -1115,40 +1156,231 @@ function noteItems(k) {
       : `<p class="empty" style="margin-top:16px">${sv ? 'មិនទាន់មានពិសោធន៍ដែលបានរក្សាទុកទេ។ ចុចសញ្ញាចំណាំលើកាតពិសោធន៍ ដើម្បីរក្សាទុក។' : 'មិនទាន់មានចម្លើយទេ។ ធ្វើពិសោធន៍មួយ រួចផ្ញើចម្លើយ។'}</p>`}`;
 }
 
-/* ---- សម្រាប់គ្រូ៖ បង្កើតតំណកិច្ចការ។ មិនផ្ញើអ្វីទៅម៉ាស៊ីនមេទេ ---- */
+/* ---- សម្រាប់គ្រូ៖ ចូលដោយ email + លេខកូដ · កិច្ចការ · លទ្ធផលថ្នាក់ ---- */
 const T0 = 'ធ្វើពិសោធន៍នីមួយៗយ៉ាងតិច ៣ ដង ហើយលើកលេខពីតារាងមកពន្យល់ចម្លើយ។';
-function teacher() {
+const isT = () => !!(mem.tk && mem.me && mem.me.status === 'ok');
+let TW = null, LG = {}, sureT = '';
+/** ហៅម៉ាស៊ីនមេក្នុងនាមគ្រូ។ បើសិទ្ធិអស់សុពលភាព ត្រឡប់ទៅទំព័រចូល */
+async function tcall(a, p) {
+  try { return await call(a, Object.assign({ tk: mem.tk }, p)); }
+  catch (e) {
+    if (e.message !== 'TEACHER') throw e;
+    try { mem.me = await call('tMe', { tk: mem.tk }); } catch (x) { if (x.message === 'TEACHER') { mem.tk = ''; mem.me = null; } }
+    save(); if (loc.startsWith('p=')) teacher(); throw new Error('សូមចូលជាគ្រូម្តងទៀត');
+  }
+}
+const wait = m => { app.innerHTML = `<div class="in pg"><p class="empty" role="status">${m || 'កំពុងផ្ទុក…'}</p></div>`; };
+const oops = (m, q) => { app.innerHTML = `<div class="in pg"><div class="box narrow"><h2>បើកមិនបាន</h2><p>${esc(m)}</p><button class="solid" data-a="again">ព្យាយាមម្តងទៀត</button></div></div>`; };
+async function teacher() {
   cur = null; page('is-page');
+  if (!mem.tk) return login();
+  if (!isT()) return waiting();
+  if (TW) works(); else wait();
+  const q = loc;
+  try { TW = await tcall('tWorks'); mem.me = TW.me; save(); if (loc === q && !sureT) works(); }
+  catch (e) { if (loc === q && isT()) TW ? toast(e.message) : oops(e.message); }
+}
+function login() {
+  const s = LG.step || 1;
+  app.innerHTML = `<div class="in pg"><form class="box narrow" id="lgf"><h1>ចូលជាគ្រូ</h1>
+    ${s === 1 ? '<p>បញ្ចូល email របស់លោកគ្រូ អ្នកគ្រូ។ BioBit នឹងផ្ញើលេខកូដ ៦ ខ្ទង់ទៅ email នោះ។ មិនបាច់មានលេខសម្ងាត់ទេ។</p>' : `<p>លេខកូដបានផ្ញើទៅ <b>${esc(LG.email)}</b>។ បើរកមិនឃើញ សូមមើលក្នុងថត Spam។</p>`}
+    ${s === 1 ? `<label class="field"><span>Email</span><input id="le" type="email" autocomplete="email" required maxlength="100" value="${esc(LG.email || '')}"></label>` : `<label class="field"><span>លេខកូដ ៦ ខ្ទង់</span><input id="lc" inputmode="numeric" autocomplete="one-time-code" required maxlength="8" value="${esc(LG.code || '')}"${s === 3 ? ' readonly' : ''}></label>`}
+    ${s === 3 ? '<p>Email នេះមិនទាន់បានចុះឈ្មោះទេ។ សូមបំពេញព័ត៌មានខាងក្រោម។</p><label class="field"><span>ឈ្មោះគ្រូ (សិស្សនឹងឃើញ)</span><input id="ln" required maxlength="60" autocomplete="name"></label><label class="field"><span>សាលា (មិនបង្ខំ)</span><input id="ls" maxlength="100" autocomplete="organization"></label>' : ''}
+    <button class="solid">${['', 'ផ្ញើលេខកូដ', 'ចូល', 'ចុះឈ្មោះ'][s]}</button><p class="err" role="alert">${esc(LG.err || '')}</p>${s > 1 ? '<button type="button" class="link" data-a="relog">ប្តូរ email ឬស្នើលេខកូដថ្មី</button>' : '<p class="hint">សិស្សមិនបាច់ចុះឈ្មោះទេ។ សិស្សគ្រាន់តែបើកតំណដែលគ្រូផ្ញើ។</p>'}</form></div>`;
+  $('#lgf').onsubmit = async e => {
+    e.preventDefault(); const b = $('#lgf .solid'); b.disabled = true; b.textContent = 'សូមរង់ចាំ…'; LG.err = '';
+    try {
+      if (s === 1) { LG.email = $('#le').value.trim(); await call('tCode', { email: LG.email }); LG.step = 2; }
+      else {
+        LG.code = $('#lc').value.trim();
+        const r = await call('tLogin', { email: LG.email, code: LG.code, name: s === 3 ? $('#ln').value.trim() : '', school: s === 3 ? $('#ls').value.trim() : '' });
+        if (r.need) LG.step = 3; else { mem.tk = r.tk; mem.me = r.me; save(); LG = {}; TW = null; if (loc.startsWith('p=')) return teacher(); return; }
+      }
+    } catch (x) { LG.err = x.message; }
+    if ($('#lgf')) { login(); const f = $('#lgf input:not([readonly])'); if (f) f.focus(); }
+  };
+}
+function waiting() {
+  const no = mem.me && mem.me.status === 'no';
+  app.innerHTML = `<div class="in pg"><div class="box narrow"><h1>${no ? 'គណនីមិនត្រូវបានអនុញ្ញាត' : 'កំពុងរង់ចាំការអនុញ្ញាត'}</h1><p><b>${esc((mem.me || {}).email || '')}</b></p><p>${no ? 'សូមទាក់ទងអ្នកគ្រប់គ្រង BioBit។' : 'អ្នកគ្រប់គ្រង BioBit ត្រូវអនុញ្ញាតគណនីនេះសិន។ ក្រោយអនុញ្ញាត លោកគ្រូ អ្នកគ្រូអាចបង្កើតកិច្ចការបានភ្លាម។'}</p><button class="solid" data-a="tcheck">ពិនិត្យម្តងទៀត</button><button class="link" data-a="tout">ចាកចេញ</button></div></div>`;
+}
+const wtitle = w => w.tests.map(bankOf).filter(Boolean);
+function works() {
+  const a = TW.works;
+  app.innerHTML = `<div class="in pg"><div class="tophd"><div><h1>កិច្ចការរបស់ខ្ញុំ</h1><p class="lead2">${esc(mem.me.name)} · ${esc(mem.me.email)} <button class="link" data-a="tout">ចាកចេញ</button></p></div><button class="pill" data-a="wnew">បង្កើតកិច្ចការថ្មី</button></div>
+    ${a.length ? `<div class="wks">${a.map(w => `<section class="box wk" aria-label="${esc(w.title)}"><div class="wkh"><div><h2>${esc(w.title)}</h2><p class="hint">${when(w.at)} · ${kn(w.tests.length)} ពិសោធន៍ · ${kn(w.answers)} ចម្លើយ · ${kn(w.replies)} ការឆ្លើយតប</p></div></div>
+      <div class="minis">${wtitle(w).slice(0, 5).map(mini).join('')}</div>
+      <div class="wkb"><button class="solid" data-a="results" data-k="${w.id}">លទ្ធផលថ្នាក់</button><button class="btn" data-a="wcopy" data-k="${w.id}">ចម្លងតំណ</button><button class="btn" data-a="go" data-k="c=${w.id}">មើលជាសិស្ស</button><button class="btn" data-a="wedit" data-k="${w.id}">កែ</button></div>
+      ${sureT === 'clear' + w.id || sureT === 'del' + w.id ? `<div class="sure" role="alert"><p>${sureT[0] === 'c' ? `លុបចម្លើយ ${kn(w.answers)} ការឆ្លើយតប ${kn(w.replies)} និងរូបថតទាំងអស់ជារៀងរហូត? តំណ និងពិសោធន៍នៅដដែល ដើម្បីប្រើជាមួយថ្នាក់បន្ទាប់។` : `លុបកិច្ចការនេះ ព្រមទាំងចម្លើយ ${kn(w.answers)} និងរូបថតទាំងអស់ជារៀងរហូត? តំណនឹងលែងដំណើរការ។`}</p><div class="wkb"><button class="btn del" data-a="wyes" data-k="${w.id}">បាទ/ចាស លុប</button><button class="btn" data-a="wno">ទេ រក្សាទុក</button></div></div>`
+      : `<div class="wkb low2"><button class="link" data-a="wsure" data-k="clear${w.id}"${w.answers ? '' : ' disabled'}>សម្អាតសម្រាប់ថ្នាក់ថ្មី</button><button class="link bad" data-a="wsure" data-k="del${w.id}">លុបកិច្ចការ</button></div>`}</section>`).join('')}</div>`
+      : '<div class="box"><h2>មិនទាន់មានកិច្ចការទេ</h2><p>ជ្រើសពិសោធន៍តាមមេរៀន រួចផ្ញើតំណតែមួយទៅសិស្សទាំងថ្នាក់។</p></div>'}</div>`;
+}
+const wlink = id => BOOT.url + '?c=' + id;
+function builder() {
+  cur = null; page('is-page'); if (!isT()) return teacher();
   const gs = groups(BANK), M = mem.job = mem.job || { c: '', p: [], t: '', n: T0 };
   if (!gs.some(c => ck(c) === M.c)) M.c = ck(gs.find(c => c.grade === '៧') || gs[0] || {});
-  app.innerHTML = `<div class="in pg"><h1>រៀបចំកិច្ចការសម្រាប់ថ្នាក់</h1><p class="lead2">ជ្រើសពិសោធន៍ដែលត្រូវនឹងមេរៀន ដាក់ចំណងជើង រួចផ្ញើតំណទៅសិស្ស។</p>
+  app.innerHTML = `<div class="in pg"><p class="crumb"><button data-a="go" data-k="p=teacher">កិច្ចការរបស់ខ្ញុំ</button> / ${M.id ? 'កែកិច្ចការ' : 'កិច្ចការថ្មី'}</p><h1>${M.id ? 'កែកិច្ចការ' : 'រៀបចំកិច្ចការសម្រាប់ថ្នាក់'}</h1><p class="lead2">ជ្រើសពិសោធន៍ដែលត្រូវនឹងមេរៀន ដាក់ចំណងជើង រួចផ្ញើតំណទៅសិស្ស។</p>
     <div class="teach"><section class="box" aria-label="ជ្រើសពិសោធន៍"><label><b>ជំពូក</b><select id="tc">${[...new Set(gs.map(c => c.grade))].map(g => `<optgroup label="${gradeName(g)}">${gs.filter(c => c.grade === g).map(c => `<option value="${esc(ck(c))}"${ck(c) === M.c ? ' selected' : ''}>${esc(c.topic)}</option>`).join('')}</optgroup>`).join('')}</select></label><div class="pickl" id="tl"></div></section>
-    <section class="work2" aria-label="កិច្ចការ"><label>ចំណងជើងកិច្ចការ<input id="tt" maxlength="80" placeholder="ឧ. កិច្ចការផ្ទះ មេរៀនទី១" value="${esc(M.t)}"></label><label>ការណែនាំដល់សិស្ស<textarea id="tn" rows="3" maxlength="300">${esc(M.n)}</textarea></label>
-      <div class="hd"><b>ពិសោធន៍ក្នុងកិច្ចការ</b><span id="tk"></span></div><div id="tp"></div><button class="limeb" id="tcopy" data-a="jobcopy">ចម្លងតំណកិច្ចការ</button><button class="dark" id="tview" data-a="jobview" aria-expanded="false">មើលជាសិស្ស</button>
-      <div class="qr"><svg viewBox="0 0 29 29" role="img" aria-label="កូដ QR បើក BioBit" shape-rendering="crispEdges"><path stroke="#07402c" d="M0 0.5h7m2 0h4m2 0h1m1 0h3m2 0h7m-29 1h1m5 0h1m2 0h1m4 0h2m1 0h1m2 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m5 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m6 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h3m5 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m5 0h1m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m4 0h1m1 0h2m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h1m7 0h1m2 0h1m1 0h1m1 0h1m-24 1h2m1 0h3m3 0h3m1 0h1m2 0h1m5 0h1m2 0h1m2 0h1m-28 1h3m1 0h2m2 0h1m3 0h2m1 0h1m1 0h2m1 0h1m3 0h3m-25 1h1m3 0h1m1 0h1m1 0h4m1 0h1m2 0h3m1 0h2m1 0h2m-28 1h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h4m1 0h1m1 0h2m2 0h1m1 0h2m-29 1h2m1 0h1m1 0h1m1 0h1m2 0h4m3 0h5m-22 1h1m1 0h2m1 0h5m3 0h2m2 0h1m6 0h5m-28 1h1m1 0h1m3 0h1m1 0h1m1 0h1m3 0h1m1 0h5m1 0h1m1 0h1m1 0h1m-28 1h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-26 1h4m1 0h1m5 0h2m1 0h1m5 0h2m1 0h1m2 0h1m-29 1h1m4 0h2m3 0h3m1 0h1m1 0h3m1 0h1m3 0h1m2 0h2m-27 1h1m4 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m2 0h2m-29 1h1m2 0h6m1 0h1m5 0h1m1 0h1m1 0h5m1 0h1m-19 1h5m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m-29 1h7m2 0h1m6 0h2m2 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h1m3 0h3m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h1m2 0h1m2 0h6m-28 1h1m1 0h3m1 0h1m3 0h1m1 0h2m3 0h3m4 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m1 0h2m1 0h3m1 0h2m2 0h1m2 0h1m-28 1h7m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1"/></svg><p>បង្ហាញកូដនេះលើអេក្រង់ថ្នាក់ ឱ្យសិស្សស្កេនបើកទំព័រដើម BioBit។ កូដនេះមិនបើកកិច្ចការទេ។ សម្រាប់កិច្ចការ សូមផ្ញើតំណ។</p></div></section></div>
-    <div id="tv"></div></div>`;
+    <section class="work2" aria-label="កិច្ចការ"><label>ចំណងជើងកិច្ចការ<input id="tt" maxlength="80" placeholder="ឧ. ថ្នាក់ទី៧ក មេរៀនទី១" value="${esc(M.t)}"></label><label>ការណែនាំដល់សិស្ស<textarea id="tn" rows="3" maxlength="300">${esc(M.n)}</textarea></label>
+      <div class="hd"><b>ពិសោធន៍ក្នុងកិច្ចការ</b><span id="tk"></span></div><div id="tp"></div><button class="limeb" id="tsave" data-a="wsave">${M.id ? 'រក្សាទុកការកែ' : 'បង្កើតកិច្ចការ'}</button><p class="err" id="terr" role="alert"></p></section></div></div>`;
   $('#tc').onchange = e => { M.c = e.target.value; save(); jobList(); };
-  $('#tt').oninput = e => { M.t = e.target.value; save(); jobView(); };
-  $('#tn').oninput = e => { M.n = e.target.value; save(); jobView(); };
+  $('#tt').oninput = e => { M.t = e.target.value; save(); };
+  $('#tn').oninput = e => { M.n = e.target.value; save(); };
   jobList(); scrollTo({ top: 0, behavior: 'instant' });
 }
-const jobHtml = (h, t, n, a) => `<section class="job"><${h}>${esc(t || 'កិច្ចការពិសោធន៍')}</${h}><p>${esc(n)}</p><div class="grid">${a.map(card).join('')}</div></section>`;
-function jobView() { const on = $('#tview').getAttribute('aria-expanded') === 'true', M = mem.job, a = M.p.map(bankOf).filter(Boolean); $('#tv').innerHTML = on && a.length ? jobHtml('h2', M.t, M.n, a) : ''; $('#tview').textContent = on ? 'បិទទិដ្ឋភាពសិស្ស' : 'មើលជាសិស្ស'; }
 function jobList() {
   const M = mem.job; M.p = M.p.filter(bankOf);
   $('#tl').innerHTML = BANK.filter(t => ck(t) === M.c).map(t => `<button class="pk" data-a="pick" data-k="${t.key}" aria-pressed="${M.p.includes(t.key)}">${mini(t)}<span><small>${esc(t.lesson)}</small><b>${esc(t.title)}</b></span><i class="dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 10 18 20 6"/></svg></i></button>`).join('');
   $('#tk').textContent = kn(M.p.length);
-  $('#tp').innerHTML = M.p.map(k => `<div class="pl"><span>${esc(bankOf(k).title)}</span><button class="x" data-a="pick" data-k="${k}" aria-label="ដក ${esc(bankOf(k).title)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>`).join('') || '<p>សូមជ្រើសពិសោធន៍យ៉ាងតិចមួយ។</p>';
-  $('#tcopy').disabled = $('#tview').disabled = !M.p.length;
-  jobView();
+  $('#tp').innerHTML = M.p.map(k => `<div class="pl"><span>${esc(bankOf(k).title)}</span><button class="x" data-a="pick" data-k="${k}" aria-label="ដក ${esc(bankOf(k).title)}">${XI}</button></div>`).join('') || '<p>សូមជ្រើសពិសោធន៍យ៉ាងតិចមួយ។</p>';
+  $('#tsave').disabled = !M.p.length;
 }
-/** អ្វីដែលសិស្សឃើញ ពេលបើកតំណកិច្ចការ */
-const jobKeys = s => [...new Set((new URLSearchParams(s).get('set') || '').split(','))].map(bankOf).filter(Boolean);
-function assign() {
-  cur = null; page('is-page');
-  const u = new URLSearchParams(loc), a = jobKeys(loc);
-  if (!a.length) { loc = ''; job = ''; home(); return toast('កិច្ចការក្នុងតំណនេះបិទ ឬរកមិនឃើញ'); }
-  app.innerHTML = `<div class="in pg">${jobHtml('h1', (u.get('t') || '').slice(0, 80), (u.has('n') ? u.get('n') : T0).slice(0, 300), a)}</div>`;
+async function saveWork() {
+  const M = mem.job, b = $('#tsave'), q = loc, was = M.id; b.disabled = true; b.textContent = 'កំពុងរក្សាទុក…';
+  try {
+    TW = await tcall('tSave', { work: M.id || '', title: M.t, note: M.n, tests: M.p }); mem.job = null; save();
+    toast(was ? 'បានរក្សាទុកការកែ' : 'បានបង្កើតកិច្ចការ។ ចុច «ចម្លងតំណ» ដើម្បីផ្ញើសិស្ស'); if (loc === q) go('p=teacher');
+  } catch (e) { if ($('#terr')) { $('#terr').textContent = e.message; b.disabled = false; b.textContent = 'ព្យាយាមម្តងទៀត'; } }
+}
+async function wipeWork(id) {
+  const c = sureT[0] === 'c'; document.querySelectorAll('.sure button').forEach(b => { b.disabled = true; });
+  try { TW = await tcall(c ? 'tClear' : 'tRemove', { work: id }); toast(c ? 'បានសម្អាត។ តំណដដែលប្រើជាមួយថ្នាក់ថ្មីបាន' : 'បានលុបកិច្ចការ'); } catch (e) { toast(e.message); }
+  sureT = ''; if (loc === 'p=teacher' && TW) works();
+}
+
+/* ---- ផ្ទាំងលទ្ធផលរួមរបស់ថ្នាក់ ---- */
+const RS = { w: '', k: '', d: null, j: '', timer: 0, n: 0, i: 0, key: false };
+function results(id) {
+  cur = null; page('is-page'); if (!isT()) return teacher();
+  if (RS.w !== id) Object.assign(RS, { w: id, k: '', d: null, j: '', key: false });
+  RS.n = 0; if (RS.d) drawResults(); else wait('កំពុងផ្ទុកលទ្ធផល…');
+  loadResults();
+  clearInterval(RS.timer);
+  // ផ្ទុកស្វ័យប្រវត្តិរៀងរាល់ ៣០ វិនាទី តែពេលទំព័រកំពុងបង្ហាញ ហើយឈប់ក្រោយ ៣០ នាទី
+  RS.timer = setInterval(() => { if (!loc.startsWith('p=results')) return clearInterval(RS.timer); if (document.hidden || document.querySelector('dialog[open]') || RS.del) return; if (++RS.n > 60) { clearInterval(RS.timer); return toast('ឈប់ផ្ទុកស្វ័យប្រវត្តិ។ ចុច «ផ្ទុកថ្មី»'); } loadResults(); }, 30000);
+}
+async function loadResults(k) {
+  const id = RS.w, q = loc, want = k === undefined ? RS.k : k; RS.k = want;
+  try {
+    const d = await tcall('tResults', { work: id, key: want }); if (loc !== q || RS.w !== id || RS.k !== want) return;
+    const j = JSON.stringify(d); RS.k = d.key; if (j === RS.j && $('#rs')) return; RS.j = j; RS.d = d; drawResults();
+  } catch (e) { if (loc === q && isT()) RS.d ? toast(e.message) : oops(e.message); }
+}
+/** លក្ខខណ្ឌទាំងអស់ដែលសិស្សបានសាក រួមគ្នា និងចំនួនសិស្សក្នុងលក្ខខណ្ឌនីមួយៗ */
+function pool(t, posts) {
+  const s = SIMS[t.sim], m = new Map();
+  posts.forEach(p => new Set((p.d || '').split(';').filter(Boolean)).forEach(c => {
+    const ix = c.split(',').map(Number); if (ix.length !== s.inputs.length || !s.inputs.every((x, i) => ix[i] in x.values)) return;
+    const o = m.get(c) || { ix, n: 0, w: Object.fromEntries(s.inputs.map((x, i) => [x.key, x.values[ix[i]]])) }; o.n++; m.set(c, o);
+  }));
+  return [...m.values()].sort((a, b) => { for (let i = 0; i < a.ix.length; i++) if (a.ix[i] !== b.ix[i]) return a.ix[i] - b.ix[i]; return 0; });
+}
+const who = (p, i) => mem.hide ? 'សិស្សទី ' + kn(i + 1) : p.name || 'អនាមិក';
+function drawResults() {
+  const D = RS.d, t = bankOf(D.key) || BOOT.bank.find(x => x.key === D.key), s = SIMS[t.sim], P = D.thread.posts, pl = pool(t, P), rep = P.reduce((n, p) => n + p.replies.length, 0), tr = P.reduce((n, p) => n + p.trials, 0);
+  const act = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.a : '', y = scrollY, keep = !!$('#rs');
+  const f = (x, v) => s.custom ? x.fmt(v) : esc(x.fmt(v));
+  app.innerHTML = `<div class="in pg" id="rs"><p class="crumb"><button data-a="go" data-k="p=teacher">កិច្ចការរបស់ខ្ញុំ</button> / លទ្ធផលថ្នាក់</p>
+    <div class="tophd"><h1>${esc(D.title)}</h1><div class="acts2"><button data-a="wcopy" data-k="${RS.w}">ចម្លងតំណ</button><button data-a="rload">ផ្ទុកថ្មី</button></div></div>
+    ${D.tests.length > 1 ? `<div class="seg3 rtabs" role="group" aria-label="ពិសោធន៍">${D.tests.map(k => `<button data-a="rtest" data-k="${k}" aria-pressed="${k === D.key}">${esc((bankOf(k) || { title: k }).title)}</button>`).join('')}</div>` : ''}
+    <section class="me rq"><div><p>${esc(t.title)}</p><h2>${esc(t.q)}</h2><div class="nums"><span><b>${kn(P.length)}</b> ចម្លើយ</span><span><b>${kn(tr)}</b> ដងពិសោធ</span><span><b>${kn(rep)}</b> ការឆ្លើយតប</span></div>
+      ${RS.key ? `<p class="rkey"><b>ចំណុចគន្លឹះ៖</b> ${esc(D.guide)}</p>` : ''}<button class="pill dim" data-a="rkey" aria-expanded="${RS.key}">${RS.key ? 'លាក់ចំណុចគន្លឹះ' : 'បង្ហាញចំណុចគន្លឹះ'}</button></div></section>
+    <section class="box" aria-label="ទិន្នន័យរួម"><h2>ទិន្នន័យរួមរបស់ថ្នាក់</h2>${pl.length ? `<div class="rdata"><div id="rchart"></div><div class="tw" tabindex="0" role="region" aria-label="តារាងទិន្នន័យរួម"><table><thead><tr>${s.inputs.concat(s.outputs).map(x => `<th scope="col">${esc(x.label)}</th>`).join('')}<th scope="col">សិស្ស</th></tr></thead><tbody>${pl.map(o => { const r = s.run(o.w); return `<tr>${s.inputs.map(x => `<td>${f(x, o.w[x.key])}</td>`).join('')}${s.outputs.map(x => `<td><b>${esc(x.fmt(r[x.key]))}</b></td>`).join('')}<td>${kn(o.n)}</td></tr>`; }).join('')}</tbody></table></div></div>` : '<p class="empty">ទិន្នន័យនឹងបង្ហាញ ពេលសិស្សផ្ញើចម្លើយ។</p>'}</section>
+    <section aria-label="ចម្លើយសិស្ស"><div class="tophd"><h2 class="sech">ចម្លើយសិស្ស (${kn(P.length)})</h2><div class="acts2"><button data-a="rhide" aria-pressed="${!!mem.hide}">${mem.hide ? 'បង្ហាញឈ្មោះ' : 'លាក់ឈ្មោះ'}</button>${P.length ? '<button data-a="big" data-i="0">បង្ហាញម្តងមួយ</button><button data-a="rtsv">ចម្លងទៅ Excel</button>' : ''}</div></div>
+    ${P.length ? `<div class="ansg">${P.map((p, i) => `<article class="box an"><div class="who">${esc(who(p, i))}<small>${when(p.at)}${p.trials ? ' · ពិសោធ ' + kn(p.trials) + ' ដង' : ''}</small></div>${p.text ? `<div class="body">${esc(p.text)}</div>` : ''}${phBtn(p, RS.w)}
+      ${p.replies.length ? `<details class="help"><summary>ការឆ្លើយតប (${kn(p.replies.length)})</summary>${p.replies.map(r => `<div class="rep"><div class="who">${mem.hide ? 'សិស្ស' : esc(r.name || 'អនាមិក')}</div><div class="body">${esc(r.text)}</div>${phBtn(r, RS.w)}<button class="link bad" data-a="rdel" data-p="${r.id}">${RS.del === r.id ? 'ចុចម្តងទៀតដើម្បីលុប' : 'លុប'}</button></div>`).join('')}</details>` : ''}
+      <div class="wkb"><button class="link" data-a="big" data-i="${i}">បង្ហាញធំ</button><button class="link bad" data-a="rdel" data-p="${p.id}">${RS.del === p.id ? 'ចុចម្តងទៀតដើម្បីលុប' : 'លុប'}</button></div></article>`).join('')}</div>` : '<p class="empty">មិនទាន់មានចម្លើយទេ។ ផ្ញើតំណកិច្ចការទៅសិស្ស ទំព័រនេះនឹងផ្ទុកថ្មីដោយខ្លួនឯង។</p>'}</section></div>`;
+  if (pl.length) chart($('#rchart'), s, pl.map(o => o.w));
+  scrollTo({ top: keep ? y : 0, behavior: 'instant' });
+  if (keep && act) { const b = document.querySelector(`#rs [data-a="${act}"]`); if (b) b.focus({ preventScroll: true }); }
+}
+function resultsTsv() {
+  const c = v => { v = String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' '); return /^[=+\-@]/.test(v) ? "'" + v : v; };   // ការពារកុំឱ្យ Excel យល់ថាជារូបមន្ត
+  copy([['ឈ្មោះ', 'ចម្លើយ', 'រូបថត', 'ចំនួនពិសោធ', 'ការឆ្លើយតប']].concat(RS.d.thread.posts.map((p, i) => [who(p, i), p.text, p.ph ? 'មាន' : '', p.trials, p.replies.map(r => (mem.hide ? '' : (r.name || 'អនាមិក') + '៖ ') + r.text).join(' | ')])).map(r => r.map(c).join('\t')).join('\n'), 'បានចម្លងចម្លើយ។ បើក Excel ហើយបិទភ្ជាប់');
+}
+/** បង្ហាញចម្លើយម្តងមួយ អក្សរធំ សម្រាប់បញ្ចាំងក្នុងថ្នាក់ */
+function big(i) {
+  const P = RS.d.thread.posts, n = P.length; RS.i = (i + n) % n; const p = P[RS.i], D = $('#big'), id = p.id;
+  D.innerHTML = `<div class="bgh"><strong>${esc(who(p, RS.i))}</strong><span>${kn(RS.i + 1)}/${kn(n)}</span><button class="round" data-a="dclose" aria-label="បិទ">${XI}</button></div>
+    <div class="bgb"><div class="body">${esc(p.text)}</div>${p.ph ? `<button class="bgp" data-a="photo" data-p="${p.id}" data-w="${RS.w}" aria-label="ពង្រីករូបថត"><span>កំពុងផ្ទុករូបថត…</span></button>` : ''}${p.replies.map(r => `<div class="rep"><div class="who">${mem.hide ? 'សិស្ស' : esc(r.name || 'អនាមិក')}</div><div class="body">${esc(r.text)}</div>${phBtn(r, RS.w)}</div>`).join('')}</div>
+    <div class="bgf"><button class="btn" data-a="big" data-i="${RS.i - 1}">មុន</button><button class="btn pri" data-a="big" data-i="${RS.i + 1}">បន្ទាប់</button></div>`;
+  if (!D.open) D.showModal();
+  if (p.ph) getPhoto(id, RS.w).then(u => { const b = D.querySelector('.bgp'); if (b && b.dataset.p === id) b.innerHTML = `<img alt="រូបថតចម្លើយ" src="${u}">`; }, e => { const b = D.querySelector('.bgp span'); if (b) b.textContent = e.message; });
+}
+
+/* ---- រូបថត៖ បង្រួមក្នុងឧបករណ៍មុនផ្ញើ · ផ្ទុកតែពេលចុចមើល · ពង្រីក បង្រួម ---- */
+const PH = {}, PC = {}, PMAX = 350000, JP = 'data:image/jpeg;base64,';
+const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>';
+const phBtn = (p, w) => p.ph ? `<button class="btn phv" data-a="photo" data-p="${p.id}" data-w="${w}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/></svg>មើលរូបថត</button>` : '';
+/** ប៊ូតុង «ថតរូប» និង «ជ្រើសរូប»។ slot = កន្លែងទុករូបព្រាង */
+const phBox = slot => W ? `<div class="phb" data-slot="${slot}">${phIn(slot)}</div>` : '';
+const phIn = slot => PH[slot] ? `<div class="phd"><button data-a="pview" data-s="${slot}" aria-label="ពង្រីករូបថត"><img alt="រូបថតដែលនឹងផ្ញើ" src="${JP + PH[slot]}"></button><button class="btn" data-a="pdrop" data-s="${slot}">ដករូបចេញ</button></div>`
+  : `<label class="btn"><input type="file" accept="image/*" capture="environment" data-ph="${slot}">ថតរូប</label><label class="btn"><input type="file" accept="image/*" data-ph="${slot}">ជ្រើសរូបថត</label>`;
+const phDraw = slot => document.querySelectorAll(`.phb[data-slot="${slot}"]`).forEach(b => { b.innerHTML = phIn(slot); });
+async function shrink(file) {
+  const u = URL.createObjectURL(file), im = new Image();
+  try {
+    await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error('បើករូបនេះមិនបាន។ សូមសាករូប JPEG ឬ PNG')); im.src = u; });
+    const c = document.createElement('canvas'), g = c.getContext('2d'), M = Math.max(im.naturalWidth, im.naturalHeight);
+    for (const side of [1600, 1300, 1000, 800, 600]) {
+      const k = Math.min(1, side / M); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      for (const q of [.75, .6, .45]) { const b = c.toDataURL('image/jpeg', q); if (b.startsWith(JP) && b.length - JP.length <= PMAX) return b.slice(JP.length); }
+    }
+    throw new Error('រូបថតធំពេក សូមថតម្តងទៀត');
+  } finally { URL.revokeObjectURL(u); }
+}
+document.addEventListener('change', async e => {
+  const s = e.target.dataset && e.target.dataset.ph; if (!s || !e.target.files[0]) return;
+  const f = e.target.files[0], b = e.target.closest('.phb'); b.innerHTML = '<span class="hint" role="status">កំពុងរៀបចំរូបថត…</span>';
+  try { PH[s] = await shrink(f); } catch (x) { toast(x.message); }
+  phDraw(s);
+});
+function getPhoto(id, w) {
+  if (!PC[id]) { PC[id] = call('webPhoto', { work: w, id }).then(r => JP + r.b); PC[id].catch(() => { delete PC[id]; }); }
+  return PC[id];
+}
+const Z = { s: 1, x: 0, y: 0, r: 0, p: new Map() };
+function zoomTo(s, px, py) {
+  s = Math.min(8, Math.max(.5, s)); const k = s / Z.s; px = px || 0; py = py || 0;
+  Z.x = px - (px - Z.x) * k; Z.y = py - (py - Z.y) * k; Z.s = s; zoomDraw();
+}
+function zoomDraw() { const i = $('#pv img'); if (i) i.style.transform = `translate(${Z.x}px,${Z.y}px) scale(${Z.s}) rotate(${Z.r}deg)`; const z = $('#pvz'); if (z) z.textContent = kn(Math.round(Z.s * 100)) + '%'; }
+async function viewer(src) {
+  const D = $('#pv'); Object.assign(Z, { s: 1, x: 0, y: 0, r: 0 }); Z.p.clear();
+  D.innerHTML = `<div class="pvs"><p role="status">កំពុងផ្ទុករូបថត…</p></div><div class="pvb"><button data-a="zout" aria-label="បង្រួម">−</button><button data-a="zfit" id="pvz" aria-label="ទំហំដើម">១០០%</button><button data-a="zin" aria-label="ពង្រីក">+</button><button data-a="zrot">បង្វិល</button><button data-a="dclose">បិទ</button></div>`;
+  if (!D.open) D.showModal();
+  const box = D.querySelector('.pvs'), me = Z.job = {};
+  try { const u = await src; if (Z.job !== me) return; box.innerHTML = `<img alt="រូបថតចម្លើយ" draggable="false" src="${u}">`; } catch (e) { if (Z.job === me) box.innerHTML = `<p role="alert">${esc(e.message)}</p>`; return; }
+  const at = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+  box.onpointerdown = e => { try { box.setPointerCapture(e.pointerId); } catch (x) {} Z.p.set(e.pointerId, at(e)); };
+  box.onpointermove = e => {
+    const o = Z.p.get(e.pointerId); if (!o) return; const n = at(e);
+    if (Z.p.size === 1) { Z.x += n[0] - o[0]; Z.y += n[1] - o[1]; zoomDraw(); }
+    else if (Z.p.size === 2) { const q = [...Z.p.entries()].find(([id]) => id !== e.pointerId)[1], d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; zoomTo(Z.s * d(n, q) / d(o, q), (n[0] + q[0]) / 2, (n[1] + q[1]) / 2); }
+    Z.p.set(e.pointerId, n);
+  };
+  box.onpointerup = box.onpointercancel = e => Z.p.delete(e.pointerId);
+  box.onwheel = e => { e.preventDefault(); zoomTo(Z.s * Math.exp(-e.deltaY / 400), ...at(e)); };
+  box.ondblclick = e => Z.s > 1.05 ? viewReset() : zoomTo(2.5, ...at(e));
+}
+const viewReset = () => { Object.assign(Z, { s: 1, x: 0, y: 0 }); zoomDraw(); };
+
+/* ---- កិច្ចការដែលសិស្សបើកតាមតំណ ?c=… (មិនបាច់ចុះឈ្មោះ) ---- */
+async function openWork(id, x) {
+  const q = loc; cur = null;
+  if (!WK[id]) {
+    page('is-page'); wait('កំពុងបើកកិច្ចការ…');
+    try { WK[id] = await call('webWork', { id }); } catch (e) { if (loc === q) oops(e.message); return; }
+    const w = WK[id]; Object.keys(mem.t).forEach(k => { if (k.startsWith(id + '.') && !k.startsWith(id + '.' + w.round + ':')) delete mem.t[k]; });   // ជុំចាស់ដែលគ្រូបានសម្អាត
+    save(); if (loc !== q) return;
+  }
+  W = WK[id];
+  const a = W.tests.map(bankOf).filter(Boolean);
+  if (x && a.some(t => t.key === x)) return openTest(x);
+  page('is-page');
+  app.innerHTML = `<div class="in pg"><section class="job"><p class="by">${W.by ? 'កិច្ចការពី ' + esc(W.by) : 'កិច្ចការ'}</p><h1>${esc(W.title)}</h1><p>${esc(W.note)}</p>${a.length ? `<div class="grid">${a.map(card).join('')}</div>` : '<p>ពិសោធន៍ក្នុងកិច្ចការនេះត្រូវបានបិទ។ សូមប្រាប់គ្រូ។</p>'}</section></div>`;
   scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -1163,13 +1395,13 @@ function openTest(key) {
   cur = t; busy = false; inp = Object.assign({}, SIMS[t.sim].defaults);
   const s = SIMS[t.sim], m = st(t.key); ax = {};
   m.rows = m.rows.filter(w => known(s, w));   // ពិសោធន៍ត្រូវបានកែ៖ លុបជួរចាស់ដែលលែងត្រូវ
-  page('is-exp'); tab = m.id ? 'answer' : 'data';
+  const lk = shut(t); page('is-exp' + (lk ? ' locked' : '')); tab = m.id ? 'answer' : 'data';
   const X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   const g = art(t, inp, null, false);
   const seg = x => { const long = x.values.some(v => plain(x.fmt(v)).length > 6);
     return `<div><div class="lbl" id="l_${x.key}">${esc(x.label)}</div><div class="segs${long ? '' : ' num' + (x.values.length > 6 ? ' many' : '')}" role="group" aria-labelledby="l_${x.key}">${x.values.map((v, i) => `<button class="seg" data-a="in" data-k="${x.key}" data-i="${i}" aria-pressed="${String(inp[x.key]) === String(v)}">${s.custom ? x.fmt(v) : esc(x.fmt(v))}</button>`).join('')}</div></div>`; };
-  app.innerHTML = `<div class="in xp"><p class="crumb"><button data-a="back">${job ? 'កិច្ចការ' : 'ពិសោធន៍'}</button> / ${gradeName(t.grade)} / ${esc(t.topic)} / ${esc(t.lesson)}</p>
-    <div class="xh"><button class="round ph" data-a="back" aria-label="${job ? 'ត្រឡប់ទៅកិច្ចការ' : 'ត្រឡប់ទៅពិសោធន៍ទាំងអស់'}">${X}<path d="M15 5 8 12 15 19"/></svg></button><h1>${esc(t.title)}</h1><button class="round ph" data-a="share" aria-label="ចម្លងតំណ">${X}<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></button><div class="acts2 dk"><button class="sv" data-a="save" data-k="${t.key}" aria-pressed="${!!mem.s[t.key]}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg><span>${mem.s[t.key] ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button><button data-a="share">ចម្លងតំណ</button></div></div>
+  app.innerHTML = `<div class="in xp"><p class="crumb"><button data-a="back">${W ? 'កិច្ចការ' : 'ពិសោធន៍'}</button> / ${gradeName(t.grade)} / ${esc(t.topic)} / ${esc(t.lesson)}</p>
+    <div class="xh"><button class="round ph" data-a="back" aria-label="${W ? 'ត្រឡប់ទៅកិច្ចការ' : 'ត្រឡប់ទៅពិសោធន៍ទាំងអស់'}">${X}<path d="M15 5 8 12 15 19"/></svg></button><h1>${esc(t.title)}</h1><button class="round ph" data-a="share" aria-label="ចម្លងតំណ">${X}<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></button><div class="acts2 dk"><button class="sv" data-a="save" data-k="${t.key}" aria-pressed="${!!mem.s[t.key]}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg><span>${mem.s[t.key] ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button><button data-a="share">ចម្លងតំណ</button></div></div>
     <div class="two"><section class="sim" aria-label="ពិសោធន៍"><div class="scene${t.spec ? ' sp' : s.outputs.length > 1 ? ' sp wd' : ''}"><div class="vis" id="vis">${g}</div><div class="out" id="out" aria-live="polite"></div></div>
       <div class="ctl"><div class="about" id="about">${t.aim ? `<p class="lead"><b>គោលបំណង៖</b> ${esc(t.aim)}</p><div class="more">${para(t.text)}` : `<div class="lead">${para(t.text)}</div><div class="more">`}${t.page ? `<p class="hint">សៀវភៅសិក្សាគោល ទំព័រ ${esc(t.page)}</p>` : ''}${t.steps ? `<div class="ph">${list('ប្រមូលទិន្នន័យ', t.steps)}</div>` : ''}</div>
         <button class="link ph" data-a="more" aria-expanded="false">អានការណែនាំ</button></div>
@@ -1181,12 +1413,17 @@ function openTest(key) {
       <div class="panel" id="p_answer"><div id="ans"></div></div><div class="panel" id="p_talk"><div id="talk"></div></div></div></section></div>
     ${TERMS[t.key] ? `<section class="words"><h2>ពាក្យគន្លឹះ</h2><dl>${TERMS[t.key].map(w => `<div><dt>${esc(w)}</dt><dd>${esc(GLOSS[w])}</dd></div>`).join('')}</dl></section>` : ''}
     ${after(t).length ? `<section class="next"><h2>ពិសោធន៍បន្ទាប់</h2><div class="rowc">${after(t).map(rowCard).join('')}</div></section>` : ''}</div>`;
+  if (lk) {
+    document.querySelectorAll('.seg').forEach(b => { b.disabled = true; });
+    const box = c => `<div class="lockb ${c}"><p class="ph"><b>សំណួរ៖</b> ${esc(t.q)}</p><h2>មើលបាន តែធ្វើត្រូវតាមតំណគ្រូ</h2><p>សិស្ស៖ សូមបើកតំណកិច្ចការដែលគ្រូផ្ញើ មិនបាច់ចុះឈ្មោះទេ។</p><p>គ្រូ៖ ចូលដោយ email ដើម្បីដាក់ពិសោធន៍នេះឱ្យសិស្ស។</p><div class="wkb"><button class="btn" data-a="go" data-k="p=teacher">ចូលជាគ្រូ</button><button class="btn" data-a="go" data-k="x=photo">សាកពិសោធន៍មូលដ្ឋាន</button></div></div>`;
+    $('.go2').outerHTML = box('ph'); $('.work').insertAdjacentHTML('afterend', box('dk'));
+  }
   result(null); rows(); answer(); setTab(tab); scrollTo({ top: 0, behavior: 'instant' });
   if (m.id) thread();
 }
 /** ពិសោធន៍បន្ទាប់៖ ក្នុងកិច្ចការ បើមាន បើអត់ តាមលំដាប់មេរៀនថ្នាក់ដដែល */
 function after(t) {
-  const a = job ? jobKeys(job) : BANK.filter(x => x.grade === t.grade), i = a.indexOf(t);
+  const a = W ? W.tests.map(bankOf).filter(Boolean) : BANK.filter(x => x.grade === t.grade), i = a.indexOf(t);
   return a.slice(i + 1).concat(a.slice(0, Math.max(i, 0))).filter(x => x !== t).slice(0, 3);
 }
 let view = 'table';
@@ -1194,7 +1431,7 @@ function setView(k) {
   view = k; const has = !!st(cur.key).rows.length;
   $('#vw').hidden = !has; $('#rows').hidden = has && k !== 'table'; $('#chart').hidden = !has || k !== 'chart';
   document.querySelectorAll('#vw [data-a=view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  if (has && k === 'chart') chart();
+  if (has && k === 'chart') chart($('#chart'), SIMS[cur.sim], st(cur.key).rows);
 }
 /** ចម្លងតារាងជាអត្ថបទបំបែកដោយ Tab សម្រាប់ដាក់ក្នុង Excel (លេខ 0-9) */
 function tsv() {
@@ -1231,8 +1468,7 @@ function rows() {
 }
 /** ក្រាបពីតារាងទិន្នន័យរបស់សិស្ស៖ អថេរជាលេខ = បន្ទាត់, អថេរជាឈ្មោះ = សសរ */
 const HUES = ['#257de0', '#f47230', '#00b894', '#f2a600'];
-function chart() {
-  const box = $('#chart'), s = SIMS[cur.sim], r = st(cur.key).rows;
+function chart(box, s, r) {
   const ys = s.outputs.filter(o => r.length && r.every(w => typeof s.run(w)[o.key] === 'number'));
   const distinct = x => new Set(r.map(w => String(w[x.key]))).size;
   const xs = s.inputs.filter(x => distinct(x) > 1);
@@ -1274,8 +1510,8 @@ function chart() {
     <svg viewBox="0 0 ${W} ${H + (num ? 28 : 62)}" height="${H + (num ? 28 : 62)}" role="img" aria-label="${esc('ក្រាប ' + y.label + ' តាម ' + x.label)}">${g}${xl}</svg>
     ${show.length > 1 ? `<div class="lg">${show.map((z, k) => `<span><i style="background:${HUES[k]}"></i>${z.n}</span>`).join('')}</div>` : show[0].n ? `<div class="lg"><span>${show[0].n}</span></div>` : ''}
     ${series.length > show.length ? '<p class="hint">បង្ហាញតែ ៤ ក្រុមដំបូង។ លុបជួរខ្លះក្នុងតារាង ដើម្បីមើលក្រុមផ្សេង។</p>' : ''}<p class="tip" id="tip"><span class="hint">ចុចលើចំណុច ឬសសរ ដើម្បីមើលតម្លៃ</span></p></div>`;
-  $('#cy').onchange = e => { ax.y = e.target.value; chart(); $('#cy').focus(); };
-  $('#cx').onchange = e => { ax.x = e.target.value; chart(); $('#cx').focus(); };
+  $('#cy').onchange = e => { ax.y = e.target.value; chart(box, s, r); $('#cy').focus(); };
+  $('#cx').onchange = e => { ax.x = e.target.value; chart(box, s, r); $('#cx').focus(); };
 }
 ['pointerover', 'click'].forEach(n => document.addEventListener(n, e => { const m = e.target.closest && e.target.closest('[data-tip]'); if (m && $('#tip')) $('#tip').textContent = m.dataset.tip; }));
 function run() {
@@ -1294,13 +1530,14 @@ function run() {
 function answer() {
   const m = st(cur.key);
   if (m.id) {
-    $('#ans').innerHTML = `<h2>ចម្លើយរបស់អ្នក</h2><div class="mine">${esc(m.sent)}</div><div id="key"></div>`;
+    $('#ans').innerHTML = `<h2>ចម្លើយរបស់អ្នក</h2>${m.sent ? `<div class="mine">${esc(m.sent)}</div>` : ''}${W ? phBtn({ ph: m.ph, id: m.id }, W.id) : ''}<div id="key"></div>`;
     return;
   }
+  if (!W && !free(cur)) { $('#ans').innerHTML = '<p class="hint">លោកគ្រូ អ្នកគ្រូកំពុងសាកមើល។ ការឆ្លើយ និងការពិភាក្សាធ្វើតាមតំណកិច្ចការ។</p>'; return; }
   $('#ans').innerHTML = `<details class="help"${cur.steps ? ' open' : ''}><summary>ត្រូវការជំនួយ?</summary>${cur.steps ? '<ul class="tips"><li>ចម្លើយរបស់ខ្ញុំគឺ …</li><li>ក្នុងតារាង ខ្ញុំឃើញលេខ … និង …</li><li>ព្រោះ …</li></ul>' : '<ul class="tips"><li>ប្រាប់ចម្លើយ ឬទស្សនៈរបស់អ្នក</li><li>ប្រៀបធៀបពីរជួរដែលខុសគ្នាតែកត្តាមួយ</li><li>លើកលេខពីតារាងទិន្នន័យជាភស្តុតាង</li><li>ពន្យល់ហេតុផលតាមចំណេះដឹងជីវវិទ្យា</li></ul>'}</details>
-    <label class="field"><span>ការបកស្រាយ</span><textarea id="txt" rows="7" placeholder="លើកលេខពីតារាងទិន្នន័យជាភស្តុតាង រួចពន្យល់ហេតុផល" maxlength="${BOOT.max}">${esc(m.draft)}</textarea></label><div class="hint" id="len" style="margin-top:4px"></div>
-    <label class="field"><span>ឈ្មោះហៅក្រៅ (មិនបង្ខំ)</span><input id="nm" maxlength="40" autocomplete="nickname" value="${esc(mem.name || '')}"></label>
-    <p class="hint" style="margin-top:8px">ចម្លើយ និងឈ្មោះនេះ អ្នកដទៃអាចមើលឃើញ។ កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។</p>
+    <label class="field"><span>ការបកស្រាយ</span><textarea id="txt" rows="7" placeholder="លើកលេខពីតារាងទិន្នន័យជាភស្តុតាង រួចពន្យល់ហេតុផល" maxlength="${BOOT.max}">${esc(m.draft)}</textarea></label><div class="hint" id="len" style="margin-top:4px"></div>${W ? `<p class="hint" style="margin-top:10px">ឬសរសេរលើក្រដាស ហើយថតដាក់៖</p>${phBox(sk(cur.key))}` : ''}
+    <label class="field"><span>${W ? 'ឈ្មោះ (ដើម្បីគ្រូស្គាល់)' : 'ឈ្មោះហៅក្រៅ (មិនបង្ខំ)'}</span><input id="nm" maxlength="40" autocomplete="nickname" value="${esc(mem.name || '')}"></label>
+    <p class="hint" style="margin-top:8px">${W ? 'មិត្តរួមថ្នាក់ និងគ្រូអាចមើលឃើញចម្លើយ រូបថត និងឈ្មោះនេះ។' : 'ចម្លើយ និងឈ្មោះនេះ អ្នកដទៃអាចមើលឃើញ។'} កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។</p>
     <button class="btn pri wide" id="send" data-a="send">ផ្ញើចម្លើយ</button><p class="err" id="err" role="alert" hidden></p>`;
   const len = () => { const n = $('#txt').value.trim().length; $('#len').textContent = n < BOOT.min ? 'ត្រូវការយ៉ាងតិច ' + kn(BOOT.min) + ' តួអក្សរ' : kn(n) + ' តួអក្សរ'; };
   $('#txt').oninput = () => { m.draft = $('#txt').value; mem.last = cur.key; save(); len(); };
@@ -1308,15 +1545,18 @@ function answer() {
   len();
 }
 async function send() {
-  const t = cur, m = st(t.key), text = $('#txt').value.trim(), err = $('#err'), b = $('#send');
+  const t = cur, m = st(t.key), text = $('#txt').value.trim(), err = $('#err'), b = $('#send'), w = W, slot = sk(t.key), pic = w ? PH[slot] : '', s = SIMS[t.sim];
   const fail = x => { err.textContent = x; err.hidden = false; };
   err.hidden = true;
-  if (text.length < BOOT.min) { fail('សូមពន្យល់ឱ្យវែងជាងនេះបន្តិច (យ៉ាងតិច ' + kn(BOOT.min) + ' តួអក្សរ)។'); return $('#txt').focus(); }
+  if (text.length < BOOT.min && !pic) { fail('សូមពន្យល់ឱ្យវែងជាងនេះបន្តិច (យ៉ាងតិច ' + kn(BOOT.min) + ' តួអក្សរ)' + (w ? ' ឬដាក់រូបថតចម្លើយ។' : '។')); return $('#txt').focus(); }
   if (m.rows.length < MIN_ROWS(t)) return fail(`សូមធ្វើពិសោធន៍យ៉ាងតិច ${kn(MIN_ROWS(t))} ដង ដើម្បីមានទិន្នន័យសម្រាប់ពន្យល់។`);
   b.disabled = true; b.textContent = 'កំពុងផ្ញើ…';
   try {
-    const r = await call('webAnswer', { key: t.key, text, name: mem.name || '', trials: m.rows.length, dev: mem.dev });
-    m.id = r.id; m.sent = text; m.draft = ''; save();
+    if (!m.n) { m.n = nonce(); save(); }
+    const p = { key: t.key, text, name: mem.name || '', trials: m.rows.length, dev: mem.dev, n: m.n };
+    if (w) Object.assign(p, { work: w.id, round: w.round, photo: pic || '', data: m.rows.map(o => s.inputs.map(x => x.values.findIndex(v => String(v) === String(o[x.key]))).join(',')).join(';') });
+    const r = await post('webAnswer', p);
+    m.id = r.id; m.sent = text; m.ph = pic ? 1 : 0; m.draft = ''; delete m.n; if (pic) { PC[r.id] = Promise.resolve(JP + pic); delete PH[slot]; } save();
     if (cur === t) { answer(); show(r); setTab('answer'); $('#side').scrollTop = 0; toast('បានផ្ញើចម្លើយ'); }
   } catch (e) { if (cur === t) { fail(e.message); b.disabled = false; b.textContent = 'ផ្ញើចម្លើយ'; } }
 }
@@ -1325,33 +1565,33 @@ async function send() {
 async function thread() {
   const t = cur, m = st(t.key), box = $('#talk');
   if (!box.innerHTML) box.innerHTML = '<p class="hint">កំពុងផ្ទុកការពិភាក្សា…</p>';
-  try { const r = await call('webThread', { key: t.key, id: m.id }); if (cur === t) show(r); }
+  try { const r = await call('webThread', Object.assign({ key: t.key, id: m.id }, W ? { work: W.id, round: W.round } : {})); if (cur === t) show(r); }
   catch (e) { if (cur === t) box.innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn" data-a="reload">ព្យាយាមម្តងទៀត</button>`; }
 }
 function show(r) {
   if (r.guide && $('#key')) $('#key').innerHTML = `<div class="key"><h3>ចំណុចគន្លឹះ</h3><p>${esc(r.guide)}</p></div>`;
   const mine = st(cur.key).id, name = p => esc(p.name || 'អនាមិក');
-  const open = {}; document.querySelectorAll('.rf textarea').forEach(x => { if (x.value) open[x.dataset.p] = x.value; });
+  const open = {}; document.querySelectorAll('.rf textarea').forEach(x => { if (x.value || PH[x.dataset.p]) open[x.dataset.p] = x.value; });
   $('#t_talk').textContent = 'ពិភាក្សា (' + kn(r.thread.total) + ')';
   $('#talk').innerHTML = `<div class="hd"><h2>ការពិភាក្សា (${kn(r.thread.total)} ចម្លើយ)</h2><button class="link" data-a="reload">ផ្ទុកថ្មី</button></div>
-    ${r.thread.posts.map(p => `<article class="post"><div class="who">${name(p)}${p.id === mine ? ' (អ្នក)' : ''}<small>${when(p.at)}${p.trials ? ' · ពិសោធ ' + kn(p.trials) + ' ដង' : ''}</small></div><div class="body">${esc(p.text)}</div>
-      ${p.replies.length ? `<div class="reps">${p.replies.map(x => `<div class="rep"><div class="who">${name(x)}<small>${when(x.at)}</small></div><div class="body">${esc(x.text)}</div></div>`).join('')}</div>` : ''}
+    ${r.thread.posts.map(p => `<article class="post"><div class="who">${name(p)}${p.id === mine ? ' (អ្នក)' : ''}<small>${when(p.at)}${p.trials ? ' · ពិសោធ ' + kn(p.trials) + ' ដង' : ''}</small></div>${p.text ? `<div class="body">${esc(p.text)}</div>` : ''}${W ? phBtn(p, W.id) : ''}
+      ${p.replies.length ? `<div class="reps">${p.replies.map(x => `<div class="rep"><div class="who">${name(x)}<small>${when(x.at)}</small></div>${x.text ? `<div class="body">${esc(x.text)}</div>` : ''}${W ? phBtn(x, W.id) : ''}</div>`).join('')}</div>` : ''}
       <button class="link" data-a="rf" data-p="${p.id}">ឆ្លើយតប</button><div class="rf" id="rf_${p.id}" hidden></div></article>`).join('')}`;
   Object.keys(open).forEach(p => replyForm(p, open[p]));
 }
 function replyForm(p, v) {
   const b = document.getElementById('rf_' + p); if (!b) return;
   b.hidden = false;
-  b.innerHTML = `<textarea rows="3" maxlength="${BOOT.replyMax}" data-p="${p}" aria-label="ឆ្លើយតប" placeholder="អ្នកយល់ស្រប ឬមិនយល់ស្របត្រង់ណា? ហេតុអ្វី?">${esc(v || '')}</textarea><div class="send"><button class="btn pri" data-a="reply" data-p="${p}">ផ្ញើ</button><span class="err" role="alert" style="margin:0"></span></div>`;
+  b.innerHTML = `<textarea rows="3" maxlength="${BOOT.replyMax}" data-p="${p}" aria-label="ឆ្លើយតប" placeholder="អ្នកយល់ស្រប ឬមិនយល់ស្របត្រង់ណា? ហេតុអ្វី?">${esc(v || '')}</textarea>${phBox(p)}<div class="send"><button class="btn pri" data-a="reply" data-p="${p}">ផ្ញើ</button><span class="err" role="alert" style="margin:0"></span></div>`;
 }
 async function reply(el) {
-  const t = cur, b = document.getElementById('rf_' + el.dataset.p), x = b.querySelector('textarea'), e1 = b.querySelector('.err');
-  if (x.value.trim().length < 2) return x.focus();
-  el.disabled = true; e1.textContent = '';
-  try { const r = await call('webReply', { key: t.key, parent: el.dataset.p, text: x.value.trim(), name: mem.name || '', dev: mem.dev }); x.value = ''; mem.rep = (mem.rep || 0) + 1; save(); if (cur === t) show(r); }
+  const t = cur, b = document.getElementById('rf_' + el.dataset.p), x = b.querySelector('textarea'), e1 = b.querySelector('.err'), id = el.dataset.p, pic = W ? PH[id] : '', w = W;
+  if (x.value.trim().length < 2 && !pic) return x.focus();
+  el.disabled = true; e1.textContent = ''; el.dataset.n = el.dataset.n || nonce();
+  try { const r = await post('webReply', Object.assign({ key: t.key, parent: id, text: x.value.trim(), name: mem.name || '', dev: mem.dev, n: el.dataset.n }, w ? { work: w.id, round: w.round, photo: pic || '' } : {})); x.value = ''; delete PH[id]; mem.rep = (mem.rep || 0) + 1; save(); if (cur === t) show(r); }
   catch (e) { e1.textContent = e.message; el.disabled = false; }
 }
-const share = key => copy(BOOT.url + '?x=' + key, 'បានចម្លងតំណ');
+const share = key => copy(BOOT.url + '?' + (W ? path(bankOf(key)) : 'x=' + key), 'បានចម្លងតំណ');
 function copy(u, msg) {
   const old = () => {
     const a = document.createElement('textarea'); a.value = u; document.body.appendChild(a); a.select();
@@ -1363,10 +1603,10 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a;
   if (a === 'home') go('');
-  else if (a === 'open') go('x=' + el.dataset.k);
+  else if (a === 'open') go(path(bankOf(el.dataset.k)));
   else if (a === 'go') go(el.dataset.k);
-  else if (a === 'back') go(job, true);
-  else if (a === 'start') { const t = doing() || bankOf('photo') || BANK[0]; if (t) go('x=' + t.key); }
+  else if (a === 'back') go(W ? 'c=' + W.id : '', true);
+  else if (a === 'start') { const t = doing() || bankOf('photo') || BANK[0]; if (t) go(path(t)); }
   else if (a === 'labs' || a === 'find2') { if (loc) go(''); $('#labs').scrollIntoView(); }
   else if (a === 'quiz') { const z = daily(); mem.quiz = { d: z.day, k: z.t.key, i: +el.dataset.k }; save(); quiz(); }
   else if (a === 'stat') { F.f = el.dataset.k; F.n = 12; F.rand = ''; cards(); $('#stat [aria-pressed=true]').focus(); }
@@ -1380,8 +1620,33 @@ document.addEventListener('click', e => {
   }
   else if (a === 'ntab') { noteItems(el.dataset.k); $('#mine2 [aria-pressed=true]').focus(); }
   else if (a === 'pick') { const p = mem.job.p, k = el.dataset.k, i = p.indexOf(k); i < 0 ? p.push(k) : p.splice(i, 1); save(); jobList(); const b = $(`#tl [data-k="${k}"]`); if (b) b.focus({ preventScroll: true }); }
-  else if (a === 'jobview') { el.setAttribute('aria-expanded', el.getAttribute('aria-expanded') !== 'true'); jobView(); if ($('#tv').innerHTML) $('#tv').scrollIntoView(); }
-  else if (a === 'jobcopy') { const M = mem.job, u = s => encodeURIComponent(s.trim()); copy(BOOT.url + '?set=' + M.p.join(',') + (M.t.trim() ? '&t=' + u(M.t) : '') + (M.n.trim() === T0 ? '' : '&n=' + u(M.n)), 'បានចម្លងតំណកិច្ចការ'); }
+  else if (a === 'again') draw();
+  else if (a === 'relog') { LG = { email: LG.email }; login(); $('#le').focus(); }
+  else if (a === 'tcheck') { el.disabled = true; call('tMe', { tk: mem.tk }).then(m => { mem.me = m; }, e => { if (e.message === 'TEACHER') { mem.tk = ''; mem.me = null; } else toast(e.message); }).then(() => { save(); if (!isT() && mem.tk && loc.startsWith('p=')) toast('នៅមិនទាន់បានអនុញ្ញាតទេ'); if (loc.startsWith('p=')) teacher(); }); }
+  else if (a === 'tout') { mem.tk = ''; mem.me = null; mem.job = null; TW = null; RS.d = null; RS.j = ''; RS.w = ''; save(); teacher(); }
+  else if (a === 'wnew') { if (mem.job && mem.job.id) mem.job = null; go('p=new'); }
+  else if (a === 'wedit') { const w = TW.works.find(x => x.id === el.dataset.k); mem.job = { id: w.id, c: (t => t ? ck(t) : '')(bankOf(w.tests[0])), p: w.tests.slice(), t: w.title, n: w.note }; delete WK[w.id]; go('p=new'); }
+  else if (a === 'wcopy') copy(wlink(el.dataset.k), 'បានចម្លងតំណកិច្ចការ');
+  else if (a === 'wsave') saveWork();
+  else if (a === 'wsure') { sureT = el.dataset.k; works(); $('.sure [data-a=wno]').focus(); }
+  else if (a === 'wno') { sureT = ''; works(); }
+  else if (a === 'wyes') { delete WK[el.dataset.k]; if (RS.w === el.dataset.k) RS.w = ''; wipeWork(el.dataset.k); }
+  else if (a === 'results') go('p=results&w=' + el.dataset.k);
+  else if (a === 'rload') { RS.j = ''; RS.n = 0; el.disabled = true; loadResults(); }
+  else if (a === 'rtest') { ax = {}; RS.key = false; RS.del = ''; document.querySelectorAll('.rtabs button').forEach(b => b.setAttribute('aria-pressed', b === el)); loadResults(el.dataset.k); }
+  else if (a === 'rkey') { RS.key = !RS.key; drawResults(); }
+  else if (a === 'rhide') { mem.hide = !mem.hide; save(); drawResults(); }
+  else if (a === 'rtsv') resultsTsv();
+  else if (a === 'rdel') { const id = el.dataset.p; if (RS.del !== id) { RS.del = id; el.textContent = 'ចុចម្តងទៀតដើម្បីលុប'; } else { el.disabled = true; RS.del = ''; tcall('tDelPost', { work: RS.w, key: RS.k, id }).then(d => { if (loc.startsWith('p=results')) { RS.d = d; RS.j = JSON.stringify(d); TW = null; drawResults(); } toast('បានលុប'); }, e => toast(e.message)); } }
+  else if (a === 'big') big(+el.dataset.i);
+  else if (a === 'dclose') el.closest('dialog').close();
+  else if (a === 'photo') viewer(getPhoto(el.dataset.p, el.dataset.w));
+  else if (a === 'pview') viewer(JP + PH[el.dataset.s]);
+  else if (a === 'pdrop') { delete PH[el.dataset.s]; phDraw(el.dataset.s); }
+  else if (a === 'zin') zoomTo(Z.s * 1.4);
+  else if (a === 'zout') zoomTo(Z.s / 1.4);
+  else if (a === 'zfit') viewReset();
+  else if (a === 'zrot') { Z.r = (Z.r + 90) % 360; zoomDraw(); }
   else if (a === 'view') { setView(el.dataset.k); }
   else if (a === 'tsv') tsv();
   else if (a === 'share') share(el.dataset.k || cur.key);
@@ -1406,7 +1671,7 @@ document.addEventListener('click', e => {
     $('#vis').innerHTML = art(cur, inp, null, false); result(null);
   }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('sheet')) sheet(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('sheet') && !document.querySelector('dialog[open]')) sheet(false); });
 if (BOOT.site) {
   loc = location.search.slice(1);
   addEventListener('popstate', () => { loc = location.search.slice(1); draw(true); });
