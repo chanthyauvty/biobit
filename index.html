@@ -1240,7 +1240,7 @@ async function teacher() {
   if (!isT()) return waiting();
   if (TW) works(); else wait();
   const q = loc;
-  try { TW = await tcall('tWorks'); mem.me = TW.me; save(); if (loc === q && !sureT) works(); }
+  try { TW = await tcall('tWorks'); mem.me = TW.me; if (TW.tk) mem.tk = TW.tk; save(); if (loc === q && !sureT) works(); }
   catch (e) { if (loc === q && isT()) TW ? toast(e.message) : oops(e.message); }
 }
 function login() {
