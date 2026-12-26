@@ -214,7 +214,7 @@ summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bo
 .me{flex:1.5 1 480px;min-width:0;background:var(--deep);color:#fff;border-radius:28px;padding:34px 36px;display:flex;flex-wrap:wrap;align-items:center;gap:28px}.ring{position:relative;flex:none;width:148px;height:148px}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}.me h1{font-size:clamp(26px,3.2vw,36px);line-height:1.55;margin-bottom:6px}.me p{color:#d9ebdc;margin-bottom:18px}.me>div+div{flex:1 1 240px;min-width:0}
 .prog{display:flex;flex-direction:column;gap:12px;margin-top:10px}.prog h3{font-size:14px;font-weight:500;color:var(--muted);margin-top:6px}.prog .l{display:flex;justify-content:space-between;gap:12px;font-weight:500}.prog .l span+span{flex:none;color:var(--muted)}.prog .m{height:12px;border-radius:6px;background:#e2eedd;overflow:hidden}.prog .m i{display:block;height:100%;border-radius:6px;background:#2fa52a}
 .badge{display:flex;align-items:center;gap:16px;margin-top:14px}.badge svg{flex:none}.badge b{display:block;font-weight:600;line-height:1.6}.badge span{display:block;font-size:15px;line-height:1.6;color:var(--muted)}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}.item{display:flex;align-items:center;gap:14px;background:#f2f7f0;border-radius:20px;padding:12px}.item>div{flex:1;min-width:0}.item b{display:block;font-weight:600;line-height:1.6}.item .mini{width:88px;height:80px}.item .x{background:#fff;border-radius:50%;flex:none}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}.item{display:flex;align-items:center;gap:14px;background:#f2f7f0;border-radius:20px;padding:12px}.item>div{flex:1;min-width:0}.item b{display:block;font-weight:600;line-height:1.6}.item .mini{width:88px;height:80px}.item .link+.link{margin-left:18px}#wipe p{margin-bottom:8px}.item .x{background:#fff;border-radius:50%;flex:none}
 /* សម្រាប់គ្រូ */
 .pg>h1{font-size:clamp(28px,3.6vw,42px);line-height:1.55;color:var(--deep)}.lead2{margin-top:-20px;max-width:640px;font-size:18px;color:#3b5247}
 .teach{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.teach .box{flex:1.4 1 480px}.teach select{display:block;width:100%;height:52px;margin:6px 0 18px;padding:0 14px;border:1px solid var(--edge);border-radius:16px;background:#fff}
@@ -1148,7 +1148,7 @@ const bankOf = k => BANK.find(t => t.key === k);
 /** កំណត់ត្រារបស់សិស្សលើពិសោធន៍មួយ៖ ក្នុងកិច្ចការដែលកំពុងបើក ឬ (ទំព័រផ្សេង) កន្លែងដែលបានធ្វើ */
 function ent(t) {
   if (W) return [sk(t.key), mem.t[sk(t.key)]];
-  const a = Object.keys(mem.t).filter(k => (k === t.key ? free(t) : k.endsWith(':' + t.key)) && (mem.t[k].id || (mem.t[k].rows || []).length));
+  const a = Object.keys(mem.t).filter(k => (k === t.key ? free(t) : k.endsWith(':' + t.key)) && !mem.t[k].del && (mem.t[k].id || (mem.t[k].rows || []).length));
   const k = a.find(x => mem.t[x].id) || a[a.length - 1]; return [k || '', mem.t[k]];
 }
 /** អ្នកទូទៅធ្វើបានតែពិសោធន៍មូលដ្ឋាន។ គ្រូសាកបានទាំងអស់ សិស្សធ្វើតាមកិច្ចការ */
@@ -1355,15 +1355,24 @@ function notes(p) {
     <div class="duo pb"><div class="quiz" id="quiz"></div></div>
     <div class="duo"><section class="box wide15"><h2>វឌ្ឍនភាពតាមជំពូក</h2><div class="prog">${all.map(([c, a, b], i) => `${i && gs[i - 1].grade === c.grade ? '' : `<h3>${gradeName(c.grade)}</h3>`}<div><div class="l"><span>${esc(c.topic)}</span><span>${kn(a)}/${kn(b)}</span></div><div class="m" aria-hidden="true"><i style="width:${a / b * 100}%"></i></div></div>`).join('')}</div></section>
       <section class="box"><h2>សមិទ្ធផល</h2>${bad.map(([t, s, on, d]) => `<div class="badge"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3 53 16.5v27L30 57 7 43.5V16.5z" fill="${on ? '#07402c' : '#e2eedd'}"/><path d="${d}" fill="none" stroke="${on ? '#b6f36a' : '#66776c'}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${t}</b><span>${on ? 'បានសម្រេច · ' : ''}${s}</span></div></div>`).join('')}</section></div>
-    <section class="box" id="mine2"></section></div>`;
-  noteItems(p === 'saved' ? 'saved' : 'done'); quiz(); scrollTo({ top: 0, behavior: 'instant' });
+    <section class="box" id="mine2"></section><section class="box" id="wipe" aria-label="លុបកំណត់ត្រា"></section></div>`;
+  noteItems(p === 'saved' ? 'saved' : 'done'); quiz(); wipeBox(); scrollTo({ top: 0, behavior: 'instant' });
 }
 let noteTab = 'done';
+/** លុបកំណត់ត្រាពីឧបករណ៍។ កិច្ចការថ្នាក់ដែលផ្ញើរួច ទុកតែលេខសម្គាល់ចម្លើយ (del) ដើម្បីកុំឱ្យសិស្សផ្ញើពីរដង */
+const recs = () => Object.keys(mem.t).filter(k => { const m = mem.t[k]; return !m.del && (m.id || m.draft || (m.rows || []).length); });
+const wipe = a => { a.forEach(k => { const id = mem.t[k].id; if (id && k.includes(':')) mem.t[k] = { rows: [], draft: '', id, sent: '', del: 1 }; else delete mem.t[k]; }); };
+function wipeBox(ask) {
+  const n = recs().length, any = n || mem.quiz || mem.rep;
+  $('#wipe').innerHTML = `<h2>លុបកំណត់ត្រា</h2>` + (!any ? '<p>គ្មានកំណត់ត្រាត្រូវលុបទេ។</p>'
+    : ask ? `<div class="sure" role="alert"><p>លុបចម្លើយ សេចក្តីព្រាង តារាងទិន្នន័យ (${kn(n)} ពិសោធន៍) និងសមិទ្ធផលចេញពីឧបករណ៍នេះជារៀងរហូត? យកមកវិញមិនបានទេ។</p><div class="wkb"><button class="btn del" data-a="nwipe">បាទ/ចាស លុប</button><button class="btn" data-a="nno">ទេ រក្សាទុក</button></div></div>`
+    : '<p>លុបចម្លើយ តារាងទិន្នន័យ និងសមិទ្ធផលក្នុងឧបករណ៍នេះ។ ចម្លើយដែលបានផ្ញើទៅការពិភាក្សា និងពិសោធន៍ដែលបានរក្សាទុក នៅដដែល។</p><button class="link bad" data-a="nask">លុបកំណត់ត្រាទាំងអស់</button>');
+}
 function noteItems(k) {
   noteTab = k;
   const sv = k === 'saved', a = BANK.filter(t => sv ? mem.s[t.key] : done(t));
   $('#mine2').innerHTML = `<h1 class="pb" style="font-size:20px;color:var(--deep)">${sv ? 'បានរក្សាទុក' : 'ចម្លើយរបស់ខ្ញុំ'}</h1><div class="seg3" role="group" aria-label="បង្ហាញ">${[['done', 'ចម្លើយរបស់ខ្ញុំ'], ['saved', 'បានរក្សាទុក']].map(([i, n]) => `<button data-a="ntab" data-k="${i}" aria-pressed="${i === k}">${n}</button>`).join('')}</div>
-    ${a.length ? `<div class="items">${a.map(t => `<div class="item">${mini(t)}<div><b>${esc(t.title)}</b><button class="link" data-a="open" data-k="${t.key}">${sv ? 'បើកពិសោធន៍' : 'មើលចម្លើយ'}</button></div>${sv ? `<button class="x" data-a="save" data-k="${t.key}" aria-label="ដក ${esc(t.title)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>` : ''}</div>`).join('')}</div>`
+    ${a.length ? `<div class="items">${a.map(t => `<div class="item">${mini(t)}<div><b>${esc(t.title)}</b><button class="link" data-a="open" data-k="${t.key}">${sv ? 'បើកពិសោធន៍' : 'មើលចម្លើយ'}</button>${!sv ? `<button class="link bad" data-a="ndel" data-k="${t.key}" aria-label="លុបកំណត់ត្រា ${esc(t.title)}">លុប</button>` : ''}</div>${sv ? `<button class="x" data-a="save" data-k="${t.key}" aria-label="ដក ${esc(t.title)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>` : ''}</div>`).join('')}</div>`
       : `<p class="empty" style="margin-top:16px">${sv ? 'មិនទាន់មានពិសោធន៍ដែលបានរក្សាទុកទេ។ ចុចសញ្ញាចំណាំលើកាតពិសោធន៍ ដើម្បីរក្សាទុក។' : 'មិនទាន់មានចម្លើយទេ។ ធ្វើពិសោធន៍មួយ រួចផ្ញើចម្លើយ។'}</p>`}`;
 }
 
@@ -1780,7 +1789,7 @@ function run() {
 function answer() {
   const m = st(cur.key);
   if (m.id) {
-    $('#ans').innerHTML = `<h2>ចម្លើយរបស់អ្នក</h2>${m.sent ? `<div class="mine">${esc(m.sent)}</div>` : ''}${W ? phBtn({ ph: m.ph, id: m.id }, W.id) : ''}<div id="key"></div>`;
+    $('#ans').innerHTML = `<h2>ចម្លើយរបស់អ្នក</h2>${m.sent ? `<div class="mine">${esc(m.sent)}</div>` : m.del ? '<p class="hint">អ្នកបានផ្ញើចម្លើយរួចហើយ។ មើលក្នុងផ្ទាំងពិភាក្សា។</p>' : ''}${W ? phBtn({ ph: m.ph, id: m.id }, W.id) : ''}<div id="key"></div>`;
     return;
   }
   if (!W && !free(cur)) { $('#ans').innerHTML = '<p class="hint">កំពុងសាកមើល។ ការឆ្លើយ និងការពិភាក្សាធ្វើតាមតំណកិច្ចការ។</p>'; return; }
@@ -1874,6 +1883,13 @@ document.addEventListener('click', e => {
     document.querySelectorAll(`[data-a=save][data-k="${k}"]`).forEach(b => { b.setAttribute('aria-pressed', on); const s = b.querySelector('span'); if (s) s.textContent = on ? 'បានរក្សាទុក' : 'រក្សាទុក'; });
   }
   else if (a === 'ntab') { noteItems(el.dataset.k); $('#mine2 [aria-pressed=true]').focus(); }
+  else if (a === 'nask') { wipeBox(true); $('#wipe [data-a=nno]').focus(); }
+  else if (a === 'nno') { wipeBox(); $('#wipe [data-a=nask]').focus(); }
+  else if (a === 'nwipe') { wipe(recs()); delete mem.quiz; delete mem.rep; delete mem.last; save(); notes(loc.slice(2)); toast('បានលុបកំណត់ត្រា'); }
+  else if (a === 'ndel') {   // ចុចពីរដង៖ លើកទី ១ សួរ លើកទី ២ លុប
+    if (!el.dataset.ok) { el.dataset.ok = 1; el.textContent = 'ចុចម្តងទៀតដើម្បីលុប'; el.removeAttribute('aria-label'); }
+    else { wipe(recs().filter(k => k === el.dataset.k || k.endsWith(':' + el.dataset.k))); if (mem.last === el.dataset.k) delete mem.last; save(); const y = scrollY; notes(loc.slice(2)); scrollTo({ top: y, behavior: 'instant' }); toast('បានលុបកំណត់ត្រា'); }
+  }
   else if (a === 'pick') { const p = mem.job.p, k = el.dataset.k, i = p.indexOf(k); i < 0 ? p.push(k) : p.splice(i, 1); save(); jobList(); const b = $(`#tl [data-k="${k}"]`); if (b) b.focus({ preventScroll: true }); }
   else if (a === 'again') draw();
   else if (a === 'relog') { LG = { email: LG.email }; login(); $('#le').focus(); }
