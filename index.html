@@ -291,7 +291,7 @@ dialog[open]{animation:fadein .2s ease-out}
 .glink{background:var(--soft);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere;user-select:all}#gold h3{font-size:16px;margin:18px 0 4px;color:var(--deep)}.gr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.gr span{flex:1;min-width:0;overflow-wrap:anywhere}.gr small{display:block;color:var(--muted)}#asg>.link{margin-top:14px}
 .acts2 .gv{background:var(--green);color:#fff}.acts2 .gv:hover{background:var(--green-h)}.gvm{margin:10px 0 0 16px}
 #live[popover]{border:0;padding:0;margin:0;background:none;overflow:visible;inset:auto;width:auto;height:auto}
-.own{min-width:190px}.own>b{margin-right:4px;white-space:nowrap}.own button{margin:2px 4px 2px 0;min-height:32px;padding:2px 12px;border:0;border-radius:999px;background:var(--soft);color:var(--green);font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}.own button:hover{background:#dcf5c4}.own details{margin-top:2px}.own summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:32px;padding:4px 0}
+[data-a=rkey],[data-a=ropen]{margin:0 10px 10px 0}.own{min-width:190px}.own>b{margin-right:4px;white-space:nowrap}.own button{margin:2px 4px 2px 0;min-height:32px;padding:2px 12px;border:0;border-radius:999px;background:var(--soft);color:var(--green);font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}.own button:hover{background:#dcf5c4}.own details{margin-top:2px}.own summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:32px;padding:4px 0}
 </style>
 </head>
 <body>
@@ -1367,7 +1367,7 @@ function drawResults() {
     <div class="tophd"><h1>${esc(D.title)}</h1><div class="acts2"><button data-a="wcopy" data-k="${RS.w}">ចម្លងតំណ</button><button data-a="rload">ផ្ទុកថ្មី</button></div></div>
     ${D.tests.length > 1 ? `<div class="seg3 rtabs" role="group" aria-label="ពិសោធន៍">${D.tests.map(k => `<button data-a="rtest" data-k="${k}" aria-pressed="${k === D.key}">${esc((bankOf(k) || { title: k }).title)}</button>`).join('')}</div>` : ''}
     <section class="me rq"><div><p>${esc(t.title)}</p><h2>${esc(t.q)}</h2><div class="nums"><span><b>${kn(P.length)}</b> ចម្លើយ</span><span><b>${kn(tr)}</b> ដងពិសោធ</span><span><b>${kn(rep)}</b> ការឆ្លើយតប</span></div>
-      ${RS.key ? `<p class="rkey"><b>ចំណុចគន្លឹះ៖</b> ${esc(D.guide)}</p>` : ''}<button class="pill dim" data-a="rkey" aria-expanded="${RS.key}">${RS.key ? 'លាក់ចំណុចគន្លឹះ' : 'បង្ហាញចំណុចគន្លឹះ'}</button></div></section>
+      ${RS.key ? `<p class="rkey"><b>ចំណុចគន្លឹះ៖</b> ${esc(D.guide)}</p>` : ''}<button class="pill dim" data-a="rkey" aria-expanded="${RS.key}">${RS.key ? 'លាក់ចំណុចគន្លឹះ' : 'បង្ហាញចំណុចគន្លឹះ'}</button><button class="pill dim" data-a="ropen" aria-pressed="${!!D.open}">${D.open ? 'សិស្សឃើញចំណុចគន្លឹះហើយ · ចុចបិទ' : 'បើកចំណុចគន្លឹះឱ្យសិស្ស'}</button></div></section>
     <section class="box" id="rd" aria-label="ទិន្នន័យពិសោធន៍"></section>
     <section aria-label="ចម្លើយសិស្ស"><div class="tophd"><h2 class="sech">ចម្លើយសិស្ស (${kn(P.length)})</h2><div class="acts2"><button data-a="rhide" aria-pressed="${!!mem.hide}">${mem.hide ? 'បង្ហាញឈ្មោះ' : 'លាក់ឈ្មោះ'}</button>${P.length ? '<button data-a="big" data-i="0">បង្ហាញម្តងមួយ</button><button data-a="rtsv">ចម្លងទៅ Excel</button>' : ''}</div></div>
     ${P.length ? `<div class="ansg">${P.map((p, i) => `<article class="box an"><div class="who">${esc(who(p, i))}<small>${when(p.at)}${p.trials ? ' · ពិសោធ ' + kn(p.trials) + ' ដង' : ''}</small></div>${p.text ? `<div class="body">${esc(p.text)}</div>` : ''}${phBtn(p, RS.w)}
@@ -1638,7 +1638,7 @@ function answer() {
   $('#ans').innerHTML = `<details class="help"${cur.steps ? ' open' : ''}><summary>ត្រូវការជំនួយ?</summary>${cur.steps ? '<ul class="tips"><li>ចម្លើយរបស់ខ្ញុំគឺ …</li><li>ក្នុងតារាង ខ្ញុំឃើញលេខ … និង …</li><li>ព្រោះ …</li></ul>' : '<ul class="tips"><li>ប្រាប់ចម្លើយ ឬទស្សនៈរបស់អ្នក</li><li>ប្រៀបធៀបពីរជួរដែលខុសគ្នាតែកត្តាមួយ</li><li>លើកលេខពីតារាងទិន្នន័យជាភស្តុតាង</li><li>ពន្យល់ហេតុផលតាមចំណេះដឹងជីវវិទ្យា</li></ul>'}</details>
     <label class="field"><span>ការបកស្រាយ</span><textarea id="txt" rows="7" placeholder="លើកលេខពីតារាងទិន្នន័យជាភស្តុតាង រួចពន្យល់ហេតុផល" maxlength="${BOOT.max}">${esc(m.draft)}</textarea></label><div class="hint" id="len" style="margin-top:4px"></div>${W ? `<p class="hint" style="margin-top:10px">ឬសរសេរលើក្រដាស ហើយថតដាក់៖</p>${phBox(sk(cur.key))}` : ''}
     <label class="field"><span>${W ? 'ឈ្មោះ (ដើម្បីគ្រូស្គាល់)' : 'ឈ្មោះហៅក្រៅ (មិនបង្ខំ)'}</span><input id="nm" maxlength="40" autocomplete="nickname" value="${esc(mem.name || '')}"></label>
-    <p class="hint" style="margin-top:8px">${W ? 'មិត្តរួមថ្នាក់ និងគ្រូអាចមើលឃើញចម្លើយ រូបថត និងឈ្មោះនេះ។' : 'ចម្លើយ និងឈ្មោះនេះ អ្នកដទៃអាចមើលឃើញ។'} កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។</p>
+    <p class="hint" style="margin-top:8px">${W ? 'មិត្តរួមថ្នាក់ និងគ្រូអាចមើលឃើញចម្លើយ រូបថត និងឈ្មោះនេះ។' : 'អ្នកដទៃអាចមើលឃើញចម្លើយ និងឈ្មោះនេះ ក្រោយ Admin ពិនិត្យរួច។'} កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។</p>
     <button class="btn pri wide" id="send" data-a="send">ផ្ញើចម្លើយ</button><p class="err" id="err" role="alert" hidden></p>`;
   const len = () => { const n = $('#txt').value.trim().length; $('#len').textContent = n < BOOT.min ? 'ត្រូវការយ៉ាងតិច ' + kn(BOOT.min) + ' តួអក្សរ' : kn(n) + ' តួអក្សរ'; };
   $('#txt').oninput = () => { m.draft = $('#txt').value; mem.last = cur.key; save(); len(); };
@@ -1670,7 +1670,7 @@ async function thread() {
   catch (e) { if (cur === t) box.innerHTML = `<p class="err">${esc(e.message)}</p><button class="btn" data-a="reload">ព្យាយាមម្តងទៀត</button>`; }
 }
 function show(r) {
-  if (r.guide && $('#key')) $('#key').innerHTML = `<div class="key"><h3>ចំណុចគន្លឹះ</h3><p>${esc(r.guide)}</p></div>`;
+  if ($('#key') && r.wait !== undefined) $('#key').innerHTML = (r.wait ? '<p class="hint" role="status">ចម្លើយនេះកំពុងរង់ចាំ Admin ពិនិត្យ មុនអ្នកដទៃមើលឃើញ។</p>' : '') + (!r.guide ? '<p class="hint">ចំណុចគន្លឹះនឹងបង្ហាញនៅទីនេះ ពេលគ្រូបើក។</p>' : `<div class="key"><h3>ចំណុចគន្លឹះ</h3><p>${esc(r.guide)}</p></div>`);
   const mine = st(cur.key).id, name = p => esc(p.name || 'អនាមិក');
   const open = {}; document.querySelectorAll('.rf textarea').forEach(x => { if (x.value || PH[x.dataset.p]) open[x.dataset.p] = x.value; });
   $('#t_talk').textContent = 'ពិភាក្សា (' + kn(r.thread.total) + ')';
@@ -1689,7 +1689,7 @@ async function reply(el) {
   const t = cur, b = document.getElementById('rf_' + el.dataset.p), x = b.querySelector('textarea'), e1 = b.querySelector('.err'), id = el.dataset.p, pic = W ? PH[id] : '', w = W;
   if (x.value.trim().length < 2 && !pic) return x.focus();
   el.disabled = true; e1.textContent = ''; el.dataset.n = el.dataset.n || nonce();
-  try { const r = await post('webReply', Object.assign({ key: t.key, parent: id, text: x.value.trim(), name: mem.name || '', dev: mem.dev, n: el.dataset.n }, w ? { work: w.id, round: w.round, photo: pic || '' } : {})); x.value = ''; delete PH[id]; mem.rep = (mem.rep || 0) + 1; save(); if (cur === t) show(r); }
+  try { const r = await post('webReply', Object.assign({ key: t.key, parent: id, text: x.value.trim(), name: mem.name || '', dev: mem.dev, n: el.dataset.n }, w ? { work: w.id, round: w.round, photo: pic || '' } : {})); x.value = ''; delete PH[id]; mem.rep = (mem.rep || 0) + 1; save(); if (cur === t) { const wt = r.wait; delete r.wait; show(r); if (wt) toast('បានផ្ញើ។ រង់ចាំ Admin ពិនិត្យ មុនបង្ហាញ'); } }
   catch (e) { e1.textContent = e.message; el.disabled = false; }
 }
 const share = key => copy(BOOT.url + '?' + (W ? path(bankOf(key)) : 'x=' + key), 'បានចម្លងតំណ');
@@ -1745,6 +1745,7 @@ document.addEventListener('click', e => {
   else if (a === 'rone') { RS.one = true; RS.st = el.dataset.k; drawData(); $('#rsel').focus({ preventScroll: true }); }
   else if (a === 'rstep') { const P = RS.d.thread.posts, n = P.length, k = P.findIndex(p => p.id === RS.st); RS.st = P[(k + +el.dataset.k + n) % n].id; drawData(); $(`#rd [data-a=rstep][data-k="${el.dataset.k}"]`).focus({ preventScroll: true }); }
   else if (a === 'rkey') { RS.key = !RS.key; drawResults(); }
+  else if (a === 'ropen') { const w = RS.w, k = RS.k, on = !RS.d.open; el.disabled = true; tcall('tOpen', { work: w, key: k, on }).then(d => { if (loc.startsWith('p=results') && RS.w === w && RS.k === k) { RS.d = d; RS.j = JSON.stringify(d); drawResults(); } toast(on ? 'សិស្សចុច «ផ្ទុកថ្មី» ក្នុងផ្ទាំងពិភាក្សា នឹងឃើញចំណុចគន្លឹះ' : 'បានបិទចំណុចគន្លឹះ'); }, e => { el.disabled = false; toast(e.message); }); }
   else if (a === 'rhide') { mem.hide = !mem.hide; save(); drawResults(); }
   else if (a === 'rtsv') resultsTsv();
   else if (a === 'rdel') { const id = el.dataset.p; if (RS.del !== id) { RS.del = id; el.textContent = 'ចុចម្តងទៀតដើម្បីលុប'; } else { el.disabled = true; RS.del = ''; tcall('tDelPost', { work: RS.w, key: RS.k, id }).then(d => { if (loc.startsWith('p=results')) { RS.d = d; RS.j = JSON.stringify(d); TW = null; drawResults(); } toast('បានលុប'); }, e => toast(e.message)); } }
