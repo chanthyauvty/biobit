@@ -287,6 +287,10 @@ dialog[open]{animation:fadein .2s ease-out}
 @media (max-width:860px){.sheet .side{animation:sheet .26s ease-out}@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}}
 .rst{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}.rst select{flex:0 1 320px;min-width:0;height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:16px;background:#fff;color:var(--ink)}
 @media (max-width:860px){.rst select{order:-1;flex:1 1 100%}}
+#asg[open]{width:min(520px,94vw);max-height:92vh;overflow:auto;margin:auto;border-radius:28px;background:#fff;color:var(--ink);padding:0 28px 26px}#asg .bgh{padding:18px 0 6px}#asg p{margin:6px 0}#asg .solid{margin-top:14px}#asg .wkb{align-items:end}
+.glink{background:var(--soft);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere;user-select:all}#gold h3{font-size:16px;margin:18px 0 4px;color:var(--deep)}.gr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.gr span{flex:1;min-width:0;overflow-wrap:anywhere}.gr small{display:block;color:var(--muted)}#asg>.link{margin-top:14px}
+.acts2 .gv{background:var(--green);color:#fff}.acts2 .gv:hover{background:var(--green-h)}.gvm{margin:10px 0 0 16px}
+#live[popover]{border:0;padding:0;margin:0;background:none;overflow:visible;inset:auto;width:auto;height:auto}
 </style>
 </head>
 <body>
@@ -296,8 +300,8 @@ dialog[open]{animation:fadein .2s ease-out}
 <main id="app"></main>
 <footer class="foot"><div class="in"><p>BioBit ជាកន្លែងហាត់រៀនជីវវិទ្យា។ លទ្ធផលពិសោធជាគំរូក្លែងធ្វើ មិនមែនទិន្នន័យវាស់ពិតទេ។</p><nav aria-label="តំណខាងក្រោម"><button data-a="go" data-k="">ពិសោធន៍</button><button data-a="go" data-k="p=notes">កំណត់ត្រារបស់ខ្ញុំ</button><button data-a="go" data-k="p=teacher">សម្រាប់គ្រូ</button><button data-a="admin" data-k="p=admin" class="adb">Admin</button></nav></div></footer>
 <nav class="tabs2" aria-label="ម៉ឺនុយទូរស័ព្ទ"><button data-a="go" data-k=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/></svg>ពិសោធន៍</button><button data-a="go" data-k="p=saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>រក្សាទុក</button><button data-a="go" data-k="p=notes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>វឌ្ឍនភាព</button></nav>
-<dialog id="big" aria-label="ចម្លើយសិស្ស"></dialog><dialog id="pv" aria-label="រូបថត"></dialog>
-<div id="live" role="status" aria-live="polite"></div>
+<dialog id="big" aria-label="ចម្លើយសិស្ស"></dialog><dialog id="pv" aria-label="រូបថត"></dialog><dialog id="asg" aria-labelledby="ash"></dialog>
+<div id="live" popover="manual" role="status" aria-live="polite"></div>
 <script>
 const KHD = '០១២៣៤៥៦៧៨៩';
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -809,7 +813,12 @@ async function post(a, p) {
 }
 const nonce = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
 let tt;
-function toast(m) { $('#live').innerHTML = `<div class="toast">${esc(m)}</div>`; clearTimeout(tt); tt = setTimeout(() => { $('#live').innerHTML = ''; }, 3200); }
+/** popover ធ្វើឱ្យសារនៅលើផ្ទាំង dialog។ browser ចាស់ដែលមិនស្គាល់ popover បង្ហាញដូចធម្មតា */
+function toast(m) {
+  const L = $('#live'), pop = !!L.showPopover; L.innerHTML = `<div class="toast">${esc(m)}</div>`;
+  if (pop) { if (L.matches(':popover-open')) L.hidePopover(); L.showPopover(); }
+  clearTimeout(tt); tt = setTimeout(() => { L.innerHTML = ''; if (pop && L.matches(':popover-open')) L.hidePopover(); }, 3200);
+}
 const para = s => String(s).split(/\n\s*\n/).map(x => `<p>${esc(x).replace(/[*]{2}(.+?)[*]{2}/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
 const when = iso => { const d = new Date(iso); return isNaN(d) ? '' : kn(d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear()); };
 const gradeName = g => g ? 'ថ្នាក់ទី' + g : 'គ្រប់ថ្នាក់';
@@ -1296,6 +1305,26 @@ async function saveWork() {
     toast(was ? 'បានរក្សាទុកការកែ' : 'បានបង្កើតកិច្ចការ។ ចុច «ចម្លងតំណ» ដើម្បីផ្ញើសិស្ស'); if (loc === q) go('p=teacher');
   } catch (e) { if ($('#terr')) { $('#terr').textContent = e.message; b.disabled = false; b.textContent = 'ព្យាយាមម្តងទៀត'; } }
 }
+/** «ដាក់ឱ្យសិស្ស»៖ បង្កើតកិច្ចការពីពិសោធន៍ដែលកំពុងបើក ឬយកតំណកិច្ចការចាស់ដែលមានពិសោធន៍នេះ */
+function give(id) {
+  const t = cur, D = $('#asg'), w = id && TW.works.find(x => x.id === id);
+  D.innerHTML = `<div class="bgh"><strong id="ash">${w ? 'តំណសម្រាប់សិស្ស' : 'ដាក់ឱ្យសិស្ស'}</strong><button class="round" data-a="dclose" aria-label="បិទ">${XI}</button></div>
+    ${w ? `<p><b>${esc(w.title)}</b></p><p class="glink">${esc(wlink(id))}</p><p class="hint">ផ្ញើតំណនេះទៅក្រុមថ្នាក់។ សិស្សចុចហើយធ្វើបានភ្លាម មិនបាច់ចុះឈ្មោះទេ។</p><div class="wkb"><button class="solid" data-a="wcopy" data-k="${id}">ចម្លងតំណ</button><button class="btn" data-a="results" data-k="${id}">លទ្ធផលថ្នាក់</button></div>`
+      : `<p>${esc(t.title)}</p><form id="gf"><label class="field"><span>ឈ្មោះថ្នាក់ ឬកិច្ចការ</span><input id="gt" maxlength="80" placeholder="ឧ. ថ្នាក់ទី៧ក មេរៀនទី១"></label><button class="solid">បង្កើតតំណ</button><p class="err" role="alert"></p></form><div id="gold"></div><button class="link" data-a="gmore">ដាក់ច្រើនពិសោធន៍ក្នុងកិច្ចការតែមួយ</button>`}`;
+  if (!D.open) D.showModal();
+  if (w) return;
+  const old = () => {
+    const a = (TW ? TW.works : []).filter(x => x.tests.indexOf(t.key) >= 0).slice(0, 5), g = $('#gold'); if (!g || !a.length) return;
+    g.innerHTML = `<h3>កិច្ចការដែលមានពិសោធន៍នេះស្រាប់</h3>${a.map(x => `<div class="gr"><span>${esc(x.title)}<small>${when(x.at)} · ${kn(x.answers)} ចម្លើយ</small></span><button class="btn" data-a="wcopy" data-k="${x.id}">ចម្លងតំណ</button></div>`).join('')}`;
+  };
+  old(); tcall('tWorks').then(d => { TW = d; if (cur === t) old(); }, () => {});
+  $('#gf').onsubmit = async e => {
+    e.preventDefault(); const b = $('#gf .solid'), er = $('#gf .err'); if (b.disabled) return;
+    b.disabled = true; b.textContent = 'កំពុងបង្កើត…'; er.textContent = '';
+    try { TW = await tcall('tSave', { work: '', title: $('#gt').value.trim() || t.title, note: T0, tests: [t.key] }); if (D.open && cur === t) give(TW.works[0].id); else toast('បានបង្កើតកិច្ចការ'); }
+    catch (x) { er.textContent = x.message; b.disabled = false; b.textContent = 'បង្កើតតំណ'; }
+  };
+}
 async function wipeWork(id) {
   const c = sureT[0] === 'c'; document.querySelectorAll('.sure button').forEach(b => { b.disabled = true; });
   try { TW = await tcall(c ? 'tClear' : 'tRemove', { work: id }); toast(c ? 'បានសម្អាត។ តំណដដែលប្រើជាមួយថ្នាក់ថ្មីបាន' : 'បានលុបកិច្ចការ'); } catch (e) { toast(e.message); }
@@ -1463,14 +1492,14 @@ function openTest(key) {
   m.rows = m.rows.filter(w => known(s, w));   // ពិសោធន៍ត្រូវបានកែ៖ លុបជួរចាស់ដែលលែងត្រូវ
   const lk = shut(t); page('is-exp' + (lk ? ' locked' : '')); tab = m.id ? 'answer' : 'data';
   const X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  const g = art(t, inp, null, false);
+  const g = art(t, inp, null, false), give = isT() && !W;
   const seg = x => { const long = x.values.some(v => plain(x.fmt(v)).length > 6);
     return `<div><div class="lbl" id="l_${x.key}">${esc(x.label)}</div><div class="segs${long ? '' : ' num' + (x.values.length > 6 ? ' many' : '')}" role="group" aria-labelledby="l_${x.key}">${x.values.map((v, i) => `<button class="seg" data-a="in" data-k="${x.key}" data-i="${i}" aria-pressed="${String(inp[x.key]) === String(v)}">${s.custom ? x.fmt(v) : esc(x.fmt(v))}</button>`).join('')}</div></div>`; };
   app.innerHTML = `<div class="in xp"><p class="crumb"><button data-a="back">${W ? 'កិច្ចការ' : 'ពិសោធន៍'}</button> / ${gradeName(t.grade)} / ${esc(t.topic)} / ${esc(t.lesson)}</p>
-    <div class="xh"><button class="round ph" data-a="back" aria-label="${W ? 'ត្រឡប់ទៅកិច្ចការ' : 'ត្រឡប់ទៅពិសោធន៍ទាំងអស់'}">${X}<path d="M15 5 8 12 15 19"/></svg></button><h1>${esc(t.title)}</h1><button class="round ph" data-a="share" aria-label="ចម្លងតំណ">${X}<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></button><div class="acts2 dk"><button class="sv" data-a="save" data-k="${t.key}" aria-pressed="${!!mem.s[t.key]}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg><span>${mem.s[t.key] ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button><button data-a="share">ចម្លងតំណ</button></div></div>
+    <div class="xh"><button class="round ph" data-a="back" aria-label="${W ? 'ត្រឡប់ទៅកិច្ចការ' : 'ត្រឡប់ទៅពិសោធន៍ទាំងអស់'}">${X}<path d="M15 5 8 12 15 19"/></svg></button><h1>${esc(t.title)}</h1><button class="round ph" data-a="${give && !free(t) ? 'give' : 'share'}" aria-label="${give && !free(t) ? 'ដាក់ឱ្យសិស្ស' : 'ចម្លងតំណ'}">${X}<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></button><div class="acts2 dk"><button class="sv" data-a="save" data-k="${t.key}" aria-pressed="${!!mem.s[t.key]}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg><span>${mem.s[t.key] ? 'បានរក្សាទុក' : 'រក្សាទុក'}</span></button>${give ? '<button class="gv" data-a="give">ដាក់ឱ្យសិស្ស</button>' : ''}${give && !free(t) ? '' : '<button data-a="share">ចម្លងតំណ</button>'}</div></div>
     <div class="two"><section class="sim" aria-label="ពិសោធន៍"><div class="scene${t.spec ? ' sp' : s.outputs.length > 1 ? ' sp wd' : ''}"><div class="vis" id="vis">${g}</div><div class="out" id="out" aria-live="polite"></div></div>
       <div class="ctl"><div class="about" id="about">${t.aim ? `<p class="lead"><b>គោលបំណង៖</b> ${esc(t.aim)}</p><div class="more">${para(t.text)}` : `<div class="lead">${para(t.text)}</div><div class="more">`}${t.page ? `<p class="hint">សៀវភៅសិក្សាគោល ទំព័រ ${esc(t.page)}</p>` : ''}${t.steps ? `<div class="ph">${list('ប្រមូលទិន្នន័យ', t.steps)}</div>` : ''}</div>
-        <button class="link ph" data-a="more" aria-expanded="false">អានការណែនាំ</button></div>
+        <button class="link ph" data-a="more" aria-expanded="false">អានការណែនាំ</button>${give ? '<button class="btn ph gvm" data-a="give">ដាក់ឱ្យសិស្ស</button>' : ''}</div>
       ${s.inputs.map(seg).join('')}<div class="last ph" id="last"></div>
       <div class="go2"><button class="run" id="run" data-a="run">ដំណើរការ</button><button class="limeb ph" data-a="sheet" data-k="answer" style="place-items:center">ចម្លើយ</button></div></div></section>
     <section class="side" id="side" aria-label="សំណួរ"><div class="ask"><div class="hd"><h2>សំណួរ</h2><button class="round ph" data-a="close" aria-label="បិទ">${X}<path d="M5 5 19 19M19 5 5 19"/></svg></button></div><p class="q">${esc(t.q)}</p></div>
@@ -1662,7 +1691,7 @@ async function reply(el) {
 const share = key => copy(BOOT.url + '?' + (W ? path(bankOf(key)) : 'x=' + key), 'បានចម្លងតំណ');
 function copy(u, msg) {
   const old = () => {
-    const a = document.createElement('textarea'); a.value = u; document.body.appendChild(a); a.select();
+    const a = document.createElement('textarea'); a.value = u; (document.querySelector('dialog[open]') || document.body).appendChild(a); a.select();
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); toast(ok ? msg : u);
   };
   if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => toast(msg), old); else old();
@@ -1698,6 +1727,8 @@ document.addEventListener('click', e => {
   else if (a === 'tout') { mem.tk = ''; mem.me = null; mem.job = null; TW = null; RS.d = null; RS.j = ''; RS.w = ''; save(); teacher(); }
   else if (a === 'wnew') { if (mem.job && mem.job.id) mem.job = null; go('p=new'); }
   else if (a === 'wedit') { const w = TW.works.find(x => x.id === el.dataset.k); mem.job = { id: w.id, c: (t => t ? ck(t) : '')(bankOf(w.tests[0])), p: w.tests.slice(), t: w.title, n: w.note }; delete WK[w.id]; go('p=new'); }
+  else if (a === 'give') give();
+  else if (a === 'gmore') { mem.job = { c: ck(cur), p: [cur.key], t: $('#gt').value.trim(), n: T0 }; save(); go('p=new'); }
   else if (a === 'wcopy') copy(wlink(el.dataset.k), 'បានចម្លងតំណកិច្ចការ');
   else if (a === 'wsave') saveWork();
   else if (a === 'wsure') { sureT = el.dataset.k; works(); $('.sure [data-a=wno]').focus(); }
