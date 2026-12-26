@@ -41,7 +41,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .cta{min-height:52px;padding:0 28px;margin-top:6px;border:0;border-radius:999px;background:var(--lime);color:var(--deep);font-weight:700;font-size:17px}.cta:hover{background:#c8f98a}
 .pic{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:320/220}.pic.sq{aspect-ratio:162/178}.pic svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .shelf{padding-top:44px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-start}
-.nav{flex:0 0 290px;display:flex;flex-direction:column;gap:4px}.nav .fold{background:#fff;color:var(--deep);font-weight:700;padding:8px 14px;min-height:52px}.nav .fold.has[aria-expanded=false]{background:#dcf5c4}.nav .fold svg{flex:none}.nav .fold span:first-of-type{flex:1}.nav .fold .chev{transition:transform .18s}.nav .fold[aria-expanded=true] .chev{transform:rotate(90deg)}.nav .kids{display:flex;flex-direction:column;gap:4px;margin:2px 0 10px 26px;padding-left:8px;border-left:2px solid #cfe0c9}
+.nav{flex:0 0 290px;display:flex;flex-direction:column;gap:4px}
 .nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 16px;border:0;border-radius:14px;background:none;text-align:left;line-height:1.6;font-weight:500}
 .nav button:hover{background:#e2eedd}.nav button[aria-pressed=true]{background:var(--deep);color:#fff;font-weight:600}.nav button span+span{font-size:14px;font-weight:500}
 .shelf>section{flex:1 1 480px;min-width:0}
@@ -191,19 +191,22 @@ textarea{resize:vertical;line-height:1.9}
 .tcard .ex{flex:1 1 340px;background:#fff;color:var(--ink);border-radius:24px;padding:22px 24px}.ex b{font-size:18px}.ex div{display:flex;align-items:center;gap:14px;padding:8px 0;font-weight:500}.ex .mini{width:64px;height:58px;border-radius:12px}
 .faq{display:flex;flex-wrap:wrap;gap:20px 56px;padding-bottom:96px}.faq .sech{flex:1 1 280px}.faq>div{flex:2 1 520px;min-width:0}
 summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bottom:1px solid #c4d7be}.faq summary{padding:14px 0;font-size:18px;font-weight:600}.faq p{padding-bottom:18px;color:#3b5247;max-width:80ch}
-/* ប៊ូតុងសំខាន់ៗ និងថត */
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding-top:28px}.tiles button{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:18px 8px 14px;border:0;border-radius:22px;background:#fff;color:var(--deep);font-weight:600;line-height:1.6;text-align:center}.tiles button:hover{background:#fbfff6;box-shadow:0 14px 28px -18px rgba(7,64,44,.5)}.tiles i{display:grid;place-items:center;width:54px;height:54px;border-radius:17px}
-.grp{scroll-margin-top:16px}.grp+.grp{margin-top:36px}.grp h3{display:flex;align-items:baseline;gap:12px;font-size:21px;line-height:1.6;color:var(--deep);margin-bottom:12px}.grp h3 span{font-size:15px;font-weight:500;color:var(--muted)}
-.fds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}@media(min-width:1700px){.fds{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.fd{--a:#dcf5c4;--b:#a5d67f;position:relative;display:flex;flex-direction:column;min-width:0;padding:14px 0 0;border:0;background:none;color:var(--deep);text-align:left}.fd.b12{--a:#cfe6fb;--b:#8fbde6}
-.fd::before{content:'';position:absolute;top:0;left:0;width:42%;height:34px;border-radius:14px 14px 0 0;background:var(--b)}
-.fp{position:relative;display:flex;gap:8px;padding:12px 14px 0;border-radius:0 20px 0 0;background:var(--b)}.fp .mini{flex:1 1 0;width:auto;min-width:0;height:122px;border-radius:10px 10px 0 0;transition:transform .18s}.fd:hover .mini{transform:translateY(-5px)}
-.ft{position:relative;flex:1;display:flex;flex-direction:column;gap:1px;margin-top:-16px;padding:12px 18px 15px;border-radius:16px 16px 20px 20px;background:var(--a)}.ft strong{font-size:18px;font-weight:700;line-height:1.6}.ft small{font-size:14px;color:#3b5247}.ft small:last-child{margin-top:auto}
-.crumb2 button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--green);font-weight:600}.crumb2 button:hover{text-decoration:underline}.fsub{color:var(--muted);margin-bottom:18px}.in-f .shelf{padding:32px 0 88px}
-@media (max-width:1100px) and (min-width:861px){.tiles{gap:10px}}
-@media (max-width:860px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:16px}.tiles button{gap:6px;padding:12px 4px 10px;border-radius:18px;font-size:15px}.tiles i{width:46px;height:46px;border-radius:15px}
-.fds{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.grp h3{font-size:18px;margin-bottom:8px}.grp+.grp{margin-top:24px}.fp{gap:5px;padding:9px 9px 0}.fp .mini{height:76px;border-radius:8px 8px 0 0}.fp .mini svg{transform:scale(1.28);transform-origin:50% 72%}.ft{margin-top:-12px;padding:9px 12px 12px}.ft strong{font-size:15px}
-.in-f .top{border-radius:0 0 28px 28px}.in-f .top .in{padding-bottom:18px}.in-f .shelf{padding:10px 0 28px}.in-f .sech{font-size:22px}.in-f .seg3 button{padding:0 14px}#labs .sech{font-size:22px;margin-bottom:10px}}
+/* ប៊ូតុងសំខាន់ៗ និងថតតាមថ្នាក់ */
+.is-home{background:#fff}.is-home .foot{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line);gap:1px}.tiles button{display:flex;align-items:center;gap:16px;min-width:0;padding:18px 22px;border:0;background:#fff;color:var(--deep);text-align:left}.tiles button:hover{background:#f5f9f3}.tiles button:focus-visible{outline-offset:-3px}.tiles svg{flex:none;color:var(--green)}.tiles span{min-width:0}.tiles b,.tiles small{display:block;line-height:1.6}.tiles b{font-weight:600}.tiles small{font-size:14px;color:var(--muted)}
+.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}.gc{--c:#0f6b35;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.gc.b12{--c:#1d4e89}
+.gc header{display:flex;align-items:center;gap:20px;padding:22px 26px;background:var(--c);color:#fff}.gn{flex:none;min-width:64px;font-size:44px;font-weight:700;line-height:1.45;text-align:center;padding-right:20px;border-right:1px solid rgba(255,255,255,.35)}.gc h3{font-size:22px;line-height:1.6}.gc header p{font-size:15px;line-height:1.6}.gp{height:5px;background:var(--line)}.gp i{display:block;height:100%;background:#e0a21b}
+.gc ul{list-style:none;margin:0;padding:6px 0;flex:1}.gc li+li{border-top:1px solid var(--line);margin:0 26px}.gc li:first-child{margin:0 26px}.gc li button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;background:none;text-align:left;font-weight:500;line-height:1.6}.gc li span{flex:1;min-width:0}.gc li small{flex:none;font-size:14px;color:var(--muted)}.gc li svg{flex:none;color:var(--c)}.gc li button:hover span{color:var(--c);text-decoration:underline}
+.gb{margin:10px 26px 24px;min-height:50px;border:0;border-radius:8px;background:var(--c);color:#fff;font-weight:600}.gb:hover{filter:brightness(.88)}
+.crumb2{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;font-size:15px;color:var(--muted)}.crumb2 button{min-height:44px;padding:0;border:0;background:none;color:var(--green);font-weight:500}.crumb2 button:hover{text-decoration:underline}.in-f .sech{margin-bottom:16px}
+.in-f .shelf{padding:28px 0 72px}.nav h2{font-size:15px;font-weight:600;color:var(--muted);padding:6px 16px}.nav button+h2{margin-top:20px}.in-f .nav button{border-radius:8px}.in-f .nav button[aria-pressed=true]{background:#e6f1e1;color:var(--deep);box-shadow:inset 4px 0 0 var(--green)}
+.ch{content-visibility:auto;contain-intrinsic-size:auto 700px}/* ត្រឡប់ក្រោយ៖ គូរទាំងអស់ ដើម្បីរំកិលចំកន្លែងដើម */.full .ch{content-visibility:visible}.ch+.ch{margin-top:44px}.ch h2{font-size:21px;line-height:1.6;color:var(--deep);padding-bottom:8px;margin-bottom:16px;border-bottom:1px solid var(--line)}.ch h2 small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+/* ទំព័រដើមបែបអប់រំ៖ ជ្រុងតូច ស៊ុមស្តើង */
+.is-home :is(.card,.tryg button,.three>div,.box){border:1px solid var(--line);border-radius:12px}.is-home .card:hover{transform:none;border-color:var(--green)}.is-home :is(.quiz,.tcard,.demo,.tcard .ex){border-radius:12px}.is-home :is(.pill,.tryg em,.solid,.cta2,.rand,.more2,.quiz .opts button){border-radius:8px}.is-home .labh .find{border:1px solid var(--edge);border-radius:8px}.is-home .seg3{border-radius:8px;background:#eef4eb}.is-home .seg3 button{border-radius:6px}
+@media (max-width:1100px) and (min-width:861px){.tiles button{padding:16px 14px;gap:12px}}
+@media (max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.tiles button{padding:12px;gap:10px}.tiles b{font-size:15px}.tiles small{font-size:12.5px}
+.gcs{grid-template-columns:1fr;gap:16px}.gc header{padding:14px 18px;gap:14px}.gn{min-width:44px;font-size:32px;padding-right:14px}.gc h3{font-size:18px}.gc li+li,.gc li:first-child{margin:0 18px}.gb{margin:8px 18px 18px}
+.in-f .top .in{padding-bottom:18px}.in-f .shelf{padding:8px 0 28px}.in-f .sech{font-size:22px;margin-bottom:10px}.in-f .seg3 button{padding:0 14px}#labs .sech{font-size:22px;margin-bottom:10px}.is-home .hero{border-radius:0}.ch+.ch{margin-top:16px}.ch h2{font-size:18px;margin-bottom:12px}}
 /* បាតទំព័រ */
 /* សាកល្បងភ្លាម */.try{padding-top:56px;scroll-margin-top:8px}.try>p{color:#3b5247;font-size:17px;margin:4px 0 22px}.tryg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tryg button{display:flex;flex-direction:column;border:0;padding:0;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}.tryg .pic{aspect-ratio:16/9}.tryg .b{display:flex;flex-direction:column;flex:1;gap:4px;padding:20px 24px 24px;color:#3b5247}.tryg strong{font-size:19px;font-weight:600;line-height:1.6;color:var(--ink)}.tryg em{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:auto;border-radius:16px;background:var(--green);color:#fff;font-style:normal;font-weight:700}.tryg .b>span{padding-bottom:12px}.tryg button:hover em{background:var(--green-h)}
 @media(max-width:860px){.try{padding-top:20px}.try .sech{font-size:22px}.try>p{font-size:15px;margin:0 0 12px}.tryg{grid-template-columns:1fr;gap:12px}.tryg button{flex-direction:row;border-radius:20px}.tryg .pic{flex:0 0 36%;width:36%;aspect-ratio:auto;min-height:124px}.tryg .b{padding:12px 16px 14px;font-size:14px;line-height:1.65;gap:2px}.tryg strong{font-size:16px}.tryg .b>span{padding-bottom:8px}.tryg em{min-height:44px;align-self:flex-start;padding:0 20px;border-radius:14px;font-size:15px}/* ពង្រីកចំតួសំខាន់ក្នុងរូប */.tryg .pic svg{inset:0 auto auto 0;width:auto;aspect-ratio:360/202;left:50%;transform:translateX(var(--f,-45%))}.tryg [data-k=photo]{--f:-72%}.tryg [data-k=heat]{--f:-58%}}
@@ -1452,7 +1455,7 @@ const TERMS = {
 };
 
 /* ---- ទំព័រដើម ---- */
-const F = { q: '', c: '', f: 'all', n: 12, rand: '', open: {}, at: '', y: {} };   // c = ថត (ជំពូក) ដែលកំពុងបើក, at = ទំព័របញ្ជីចុងក្រោយ, y = កន្លែងរំកិលតាមទំព័រ
+const F = { q: '', g: null, c: '', f: 'all', n: 12, rand: '', at: '', y: {} };   // g = ថតថ្នាក់ដែលកំពុងបើក (null = ទំព័រដើម), c = ជំពូក ('' = ទាំងអស់), at = ទំព័របញ្ជីចុងក្រោយ, y = កន្លែងរំកិលតាមទំព័រ
 const PHONE = matchMedia('(max-width:860px)');
 let counts = null, cur = null, loc = '';
 mem.s = mem.s || {};
@@ -1498,7 +1501,7 @@ function refresh() {
     if (!cur) { if ($('#list')) cards(); } else if (!isA() && r.off.indexOf(cur.key) >= 0) { go(''); toast('ពិសោធន៍នេះបិទ'); }
   }).catch(() => {});
 }
-/** ប្តូរទំព័រ៖ '' · f=ថត (លេខរៀងជំពូក) · x=ពិសោធន៍ · p=notes|saved|teacher · set=កិច្ចការ។ លើ GitHub Pages ប៊ូតុង Back ដំណើរការ */
+/** ប្តូរទំព័រ៖ '' · g=ថតថ្នាក់ · f=ជំពូក (លេខរៀង) · x=ពិសោធន៍ · p=notes|saved|teacher · set=កិច្ចការ។ លើ GitHub Pages ប៊ូតុង Back ដំណើរការ */
 function go(q, back) {
   if (!cur && $('#list')) F.y[loc] = scrollY;
   loc = q;
@@ -1531,7 +1534,7 @@ function draw(back) {
   else if (p === 'teacher') teacher();
   else if (p === 'new') builder();
   else if (p === 'results' && u.get('w')) results(u.get('w'));
-  else if (folder(u.get('f'))) { home(folder(u.get('f'))); if (back) scrollTo({ top: F.y[loc] || 0, behavior: 'instant' }); }
+  else if (folder(u.get('f')) || gradeOf(u.get('g'))) { const f = folder(u.get('f')); f ? home(f.grade, f) : home(gradeOf(u.get('g'))); if (back) app.classList.add('full'), scrollTo({ top: F.y[loc] || 0, behavior: 'instant' }); }
   else {
     loc = ''; home();
     if (p === 'try' && $('#try')) $('#try').scrollIntoView({ behavior: 'instant' });
@@ -1580,20 +1583,20 @@ function demo() {
   $('#dv').innerHTML = s.svg(i, o, false); $('#db').textContent = kn(o.bubbles); $('#dl').textContent = kn(L) + '%';
   $('#dn').textContent = L >= 60 ? 'ពន្លឺច្រើនជាងនេះ ពពុះលែងកើនទៀត។ ហេតុអ្វី?' : 'ពន្លឺកាន់តែច្រើន ពពុះកាន់តែច្រើន។';
 }
-const FD = '<path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h4.5l2.5 3h8a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5z"/>';
 /** ប៊ូតុងសំខាន់ៗ ក្រោមក្បាលទំព័រដើម */
 function tiles() {
-  const b = (at, name, svg, c) => `<button ${at}><i style="background:${c}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></i><span>${name}</span></button>`;
-  return `<nav class="in tiles" aria-label="ប៊ូតុងសំខាន់ៗ">${b('data-a="try"', 'សាកល្បងភ្លាម', '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/>', 'var(--lime)')}${
-    grades().map(g => b(`data-a="jump" data-k="${esc(g)}"`, gradeName(g), FD, tint(g))).join('')}${
-    b('data-a="go" data-k="p=notes"', 'កំណត់ត្រា', '<path d="M5 20V11M12 20V4M19 20v-6"/>', '#ffe9a8')}${
-    b('data-a="go" data-k="p=saved"', 'រក្សាទុក', '<path d="M6 3.5h12v17l-6-4.5-6 4.5z"/>', '#fbdccb')}${
-    b('data-a="go" data-k="p=teacher"', 'សម្រាប់គ្រូ', '<circle cx="12" cy="7.5" r="4"/><path d="M4 21c.6-4.6 3.8-7 8-7s7.4 2.4 8 7"/>', '#e2dcf6')}</nav>`;
+  const b = (at, name, sub, svg) => `<button ${at}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg><span><b>${name}</b><small>${sub}</small></span></button>`;
+  return `<div class="in"><nav class="tiles" aria-label="ប៊ូតុងសំខាន់ៗ">${b('data-a="try"', 'សាកល្បងភ្លាម', 'មិនបាច់ចុះឈ្មោះ', '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/>')}${
+    b('data-a="go" data-k="p=notes"', 'កំណត់ត្រា', 'លទ្ធផលរបស់ខ្ញុំ', '<path d="M5 20V11M12 20V4M19 20v-6"/>')}${
+    b('data-a="go" data-k="p=saved"', 'រក្សាទុក', 'ពិសោធន៍ដែលចំណាំ', '<path d="M6 3.5h12v17l-6-4.5-6 4.5z"/>')}${
+    b('data-a="go" data-k="p=teacher"', 'សម្រាប់គ្រូ', 'ដាក់កិច្ចការ', '<circle cx="12" cy="7.5" r="4"/><path d="M4 21c.6-4.6 3.8-7 8-7s7.4 2.4 8 7"/>')}</nav></div>`;
 }
-function home(c) {
-  cur = null; page('is-home'); F.at = loc;
-  const k = c ? ck(c) : ''; if (k !== F.c) { F.c = k; F.f = 'all'; } F.n = 12;
-  if (c) return openFolder(c);
+function home(g, c) {
+  cur = null; page('is-home'); F.at = loc; app.classList.remove('full');
+  const k = c ? ck(c) : ''; g = g === undefined ? null : g;
+  if (k !== F.c || g !== F.g) F.f = 'all';
+  F.c = k; F.g = g; F.n = 12;
+  if (g !== null) return openFolder(c);
   const ex = BANK.filter(t => t.grade === '៧').slice(0, 3), faq = [
     ['តើត្រូវចុះឈ្មោះទេ?', 'សិស្ស និងអ្នកទូទៅមិនបាច់ទេ។ ពិសោធន៍មូលដ្ឋានធ្វើបានភ្លាម។ ពិសោធន៍តាមមេរៀនធ្វើបានតាមតំណដែលគ្រូផ្ញើ។ មានតែគ្រូទេដែលចុះឈ្មោះដោយ email។'],
     ['តើលទ្ធផលពិសោធជាទិន្នន័យពិតឬ?', 'ទេ។ វាជាគំរូក្លែងធ្វើសម្រាប់ហាត់រៀន មិនមែនទិន្នន័យវាស់ពិតទេ។'],
@@ -1601,13 +1604,13 @@ function home(c) {
     ['តើនរណាអាចមើលឃើញចម្លើយរបស់ខ្ញុំ?', 'ក្នុងកិច្ចការ៖ មិត្តរួមថ្នាក់ដែលបានឆ្លើយដែរ គ្រូ និងអ្នកគ្រប់គ្រង BioBit។ ក្នុងពិសោធន៍មូលដ្ឋាន៖ អ្នកណាដែលបានឆ្លើយដែរ ក្រោយ Admin ពិនិត្យរួច។ កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។']];
   app.innerHTML = `<section class="hero2 dk"><div class="in"><div class="say2"><h1>រៀនជីវវិទ្យា<br>ដោយ<span>ពិសោធខ្លួនឯង</span></h1>
     <p class="big">សាកល្បងពិសោធន៍លើអេក្រង់ ប្រមូលទិន្នន័យ បកស្រាយលទ្ធផល ហើយពិភាក្សាជាមួយមិត្តភក្តិ។ សម្រាប់សិស្សថ្នាក់ទី៧ និងថ្នាក់ទី១២។</p>
-    <div class="two2"><button class="pill" data-a="try">សាកល្បងភ្លាម</button><button class="pill dim" data-a="labs">បើកថតពិសោធន៍</button></div>
+    <div class="two2"><button class="pill" data-a="try">សាកល្បងភ្លាម</button><button class="pill dim" data-a="labs">ជ្រើសថ្នាក់រៀន</button></div>
     <p>${kn(BANK.length)} ពិសោធន៍ ក្នុង ${kn(groups(BANK).length)} ជំពូក · ឥតគិតថ្លៃ<br>ពិសោធន៍មូលដ្ឋាន ${kn(BANK.filter(free).length)} ធ្វើបានភ្លាម មិនបាច់ចុះឈ្មោះ</p></div>
     <div class="demo"><div class="scene"><div id="dv"></div><div class="out" aria-live="polite"><b id="db"></b> ពពុះ/នាទី</div></div><div class="low"><label><span><b>អូសដើម្បីប្តូរពន្លឺ</b><b id="dl"></b></span><input id="lt" type="range" min="0" max="100" step="5" value="60"></label>
     <div class="two2"><span id="dn"></span>${bankOf('photo') ? '<button class="link" data-a="open" data-k="photo">ពិសោធពេញលេញ</button>' : ''}</div></div></div></div></section>
     <div class="in hin pb"><section class="hero"><div class="say"><h1>ពិសោធ ពន្យល់ <span>ពិភាក្សា</span></h1></div></section></div>
     ${tiles()}
-    <section class="in" id="labs" aria-label="ពិសោធន៍"><div class="labh"><h2 class="sech">ថតពិសោធន៍តាមមេរៀន</h2><div><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="fq" value="${esc(F.q)}" type="search" placeholder="ស្វែងរកពិសោធន៍ ឬមេរៀន" aria-label="ស្វែងរកពិសោធន៍"></label><button class="rand dk" data-a="rand">ជ្រើសចៃដន្យ</button></div></div>
+    <section class="in" id="labs" aria-label="ពិសោធន៍"><div class="labh"><h2 class="sech">ជ្រើសថ្នាក់រៀន</h2><div><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="fq" value="${esc(F.q)}" type="search" placeholder="ស្វែងរកពិសោធន៍ ឬមេរៀន" aria-label="ស្វែងរកពិសោធន៍"></label><button class="rand dk" data-a="rand">ជ្រើសចៃដន្យ</button></div></div>
     <div id="list"></div></section>
     ${tryBox()}
     <section class="in today dk" aria-label="ថ្ងៃនេះ"><div class="duo">${doing() ? contBox('បន្តពីលើកមុន') : ''}<div class="quiz" id="quiz"></div></div></section>
@@ -1645,48 +1648,51 @@ const rowCard = t => `<button class="card" data-a="open" data-k="${t.key}">${min
 const ck = c => c.grade + '|' + c.topic;
 const flat = c => [].concat(...c.lessons.map(l => l.tests));
 const grades = () => [...new Set(BANK.map(t => t.grade).filter(Boolean))];
-const tint = g => g === '១២' ? '#cfe6fb' : g ? '#dcf5c4' : '#ffe9a8';
-/** ថត = ជំពូក។ លេខក្នុងតំណ (?f=) រាប់តាមបណ្ដុំពេញ ដើម្បីកុំឱ្យប្តូរពេល Admin បិទពិសោធន៍ */
+const gradeOf = n => n && grades().find(g => gpath(g) === 'g=' + n);
+const gpath = g => 'g=' + String(g).replace(/[០-៩]/g, d => KHD.indexOf(d));
+/** ថត = កម្រិតថ្នាក់ (?g=7)។ ជំពូកមួយក្នុងថត៖ ?f=លេខ។ លេខនេះ រាប់តាមបណ្ដុំពេញ ដើម្បីកុំឱ្យប្តូរពេល Admin បិទពិសោធន៍ */
 const folder = n => { const a = n && groups(BOOT.bank)[+n - 1]; return a && groups(BANK).find(c => ck(c) === ck(a)); };
 const fpath = c => 'f=' + (groups(BOOT.bank).findIndex(x => ck(x) === ck(c)) + 1);
 const fname = c => { const a = c.topic.split(/\s*៖\s*/); return a.length > 1 ? a : ['', c.topic]; };
-function folderCard(c) {
-  const a = flat(c), n = a.filter(done).length, [no, name] = fname(c);
-  return `<button class="fd${c.grade === '១២' ? ' b12' : ''}" data-a="go" data-k="${fpath(c)}"><span class="fp">${a.slice(0, 2).map(mini).join('')}</span><span class="ft">${no ? `<small>${esc(no)}</small>` : ''}<strong>${esc(name)}</strong><small>${kn(a.length)} ពិសោធន៍${n ? ` · ឆ្លើយបាន ${kn(n)}` : ''}</small></span></button>`;
+/** កាតថ្នាក់លើទំព័រដើម៖ បញ្ជីជំពូក និងវឌ្ឍនភាព */
+function gradeCard(g, cs) {
+  const a = [].concat(...cs.map(flat)), n = a.filter(done).length;
+  return `<article class="gc${g === '១២' ? ' b12' : ''}"><header><span class="gn" aria-hidden="true">${esc(g)}</span><div><h3>ជីវវិទ្យា ${gradeName(g)}</h3><p>${kn(cs.length)} ជំពូក · ${kn(a.length)} ពិសោធន៍${n ? ` · ឆ្លើយបាន ${kn(n)}` : ''}</p></div></header>
+    ${n ? `<div class="gp" aria-hidden="true"><i style="width:${Math.max(3, Math.round(n / a.length * 100))}%"></i></div>` : ''}<ul>${cs.map(c => `<li><button data-a="go" data-k="${fpath(c)}"><span>${esc(fname(c)[1])}</span><small>${kn(flat(c).length)} ពិសោធន៍</small>${CHEV}</button></li>`).join('')}</ul>
+    <button class="gb" data-a="go" data-k="${gpath(g)}">ចូល${gradeName(g)}</button></article>`;
 }
+const CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function unfind() { F.q = F.rand = ''; if ($('#fq')) $('#fq').value = ''; document.body.classList.remove('finding'); $('#fb').setAttribute('aria-expanded', 'false'); cards(); }
-/** ទំព័រថតមួយ៖ ពិសោធន៍ក្នុងជំពូក ហើយលើកុំព្យូទ័រមានបញ្ជីថតនៅខាងឆ្វេង */
+/** ទំព័រថ្នាក់មួយ៖ ជំពូកទាំងអស់ ឬជំពូកតែមួយ (c) */
 function openFolder(c) {
-  const [no, name] = fname(c);
-  document.body.classList.add('in-f'); $('#fb').hidden = true; F.q = F.rand = ''; F.open = { [c.grade]: true };
-  app.innerHTML = `<div class="in"><div class="shelf"><nav class="nav dk" id="nav" aria-label="ថតពិសោធន៍"></nav><section>
-    <p class="crumb2"><button data-a="labs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>ថតទាំងអស់</button></p>
-    <h1 class="sech">${esc(name)}</h1><p class="fsub">${gradeName(c.grade)}${no ? ' · ' + esc(no) : ''}</p>
+  const [no, name] = c ? fname(c) : ['', ''], gn = F.g ? gradeName(F.g) : 'មូលដ្ឋាន', cr = (at, x) => `<button ${at}>${x}</button>${CHEV}`;
+  document.body.classList.add('in-f'); $('#fb').hidden = true; F.q = F.rand = '';
+  app.innerHTML = `<div class="in"><div class="shelf"><nav class="nav dk" id="nav" aria-label="ជំពូក"></nav><section>
+    <nav class="crumb2" aria-label="ទីតាំង">${cr('data-a="labs"', 'ថ្នាក់រៀន')}${c && F.g ? cr(`data-a="go" data-k="${gpath(F.g)}"`, gn) : ''}<span aria-current="page">${c ? no || esc(name) : gn}</span></nav>
+    <h1 class="sech">${c ? esc(name) : 'ជីវវិទ្យា ' + gn}</h1>
     <div class="bar4"><div class="seg3" role="group" aria-label="ស្ថានភាព" id="stat"></div><span id="cnt" aria-live="polite"></span></div><div id="list"></div></section></div></div>`;
   cards(); scrollTo({ top: 0, behavior: 'instant' });
   refresh();
 }
 function cards() {
   const all = groups(BANK), none = '<p class="empty">រកមិនឃើញពិសោធន៍ទេ។</p>';
-  if (F.c) {
-    const c = all.find(x => ck(x) === F.c), list = (c ? flat(c) : []).filter(t => F.f === 'all' || (F.f === 'todo' ? !done(t) : mem.s[t.key]));
-    $('#nav').innerHTML = '<button class="all" data-a="labs"><span>ថតទាំងអស់</span></button>' + [...new Set(all.map(x => x.grade))].map((g, i) => {
-      const kids = all.filter(x => x.grade === g), on = !!F.open[g];
-      return `<button class="fold${F.c.split('|')[0] === g ? ' has' : ''}" data-a="fold" data-k="${esc(g)}" aria-expanded="${on}" aria-controls="fd${i}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${on ? '#b6f36a' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${FD}</svg><span>${gradeName(g)}</span><span>${kn(kids.reduce((n, x) => n + flat(x).length, 0))}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <div class="kids" id="fd${i}"${on ? '' : ' hidden'}>${kids.map(x => `<button data-a="go" data-k="${fpath(x)}" aria-pressed="${ck(x) === F.c}"><span>${esc(x.topic)}</span><span>${kn(flat(x).length)}</span></button>`).join('')}</div>`;
-    }).join('');
+  if (F.g !== null) {
+    const cs = all.filter(x => x.grade === F.g), pick = t => F.f === 'all' || (F.f === 'todo' ? !done(t) : mem.s[t.key]);
+    const show = cs.filter(x => !F.c || ck(x) === F.c).map(x => [x, flat(x).filter(pick)]).filter(x => x[1].length);
+    $('#nav').innerHTML = `<h2>${F.g ? gradeName(F.g) : 'មូលដ្ឋាន'}</h2>${F.g ? `<button data-a="go" data-k="${gpath(F.g)}" aria-pressed="${!F.c}"><span>ជំពូកទាំងអស់</span></button>` : ''}${cs.map(x => `<button data-a="go" data-k="${fpath(x)}" aria-pressed="${ck(x) === F.c}"><span>${esc(fname(x)[1])}</span><span>${kn(flat(x).length)}</span></button>`).join('')}
+      <h2>ថ្នាក់ផ្សេង</h2>${grades().filter(g => g !== F.g).map(g => `<button data-a="go" data-k="${gpath(g)}"><span>${gradeName(g)}</span>${CHEV}</button>`).join('')}`;
     $('#stat').innerHTML = [['all', 'ទាំងអស់'], ['todo', 'មិនទាន់ធ្វើ'], ['saved', 'បានរក្សាទុក']].map(([k, n]) => `<button data-a="stat" data-k="${k}" aria-pressed="${F.f === k}">${n}</button>`).join('');
-    $('#cnt').textContent = 'មាន ' + kn(list.length) + ' ពិសោធន៍';
-    $('#list').innerHTML = list.length ? `<div class="grid">${list.map(card).join('')}</div>` : none;
+    $('#cnt').textContent = 'មាន ' + kn(show.reduce((n, x) => n + x[1].length, 0)) + ' ពិសោធន៍';
+    $('#list').innerHTML = show.map(([x, a]) => `<section class="ch">${F.c ? '' : `<h2>${fname(x)[0] ? `<small>${esc(fname(x)[0])}</small>` : ''}${esc(fname(x)[1])}</h2>`}<div class="grid">${a.map(card).join('')}</div></section>`).join('') || none;
     return;
   }
   const q = F.q.trim().toLowerCase();
-  if (!q && !F.rand) {   // ទំព័រដើម៖ ថតតាមថ្នាក់។ ពិសោធន៍មូលដ្ឋានមានផ្នែក «សាកល្បងភ្លាម» រួចហើយ
-    $('#list').innerHTML = grades().map(g => { const a = all.filter(c => c.grade === g); return `<div class="grp" id="gr${esc(g)}"><h3>${gradeName(g)}<span>${kn(a.length)} ថត</span></h3><div class="fds">${a.map(folderCard).join('')}</div></div>`; }).join('') || none;
+  if (!q && !F.rand) {   // ទំព័រដើម៖ ថតមួយក្នុងមួយថ្នាក់។ ពិសោធន៍មូលដ្ឋានមានផ្នែក «សាកល្បងភ្លាម» រួចហើយ
+    $('#list').innerHTML = `<div class="gcs">${grades().map(g => gradeCard(g, all.filter(c => c.grade === g))).join('')}</div>`;
     return;
   }
   const list = BANK.filter(t => F.rand ? t.key === F.rand : (t.title + ' ' + t.topic + ' ' + t.lesson).toLowerCase().includes(q));
-  $('#list').innerHTML = `<div class="bar4"><span aria-live="polite">${F.rand ? 'ពិសោធន៍ចៃដន្យ' : 'រកឃើញ ' + kn(list.length) + ' ពិសោធន៍'}</span><button class="link" data-a="unfind">ត្រឡប់ទៅថត</button></div>`
+  $('#list').innerHTML = `<div class="bar4"><span aria-live="polite">${F.rand ? 'ពិសោធន៍ចៃដន្យ' : 'រកឃើញ ' + kn(list.length) + ' ពិសោធន៍'}</span><button class="link" data-a="unfind">ត្រឡប់ទៅថ្នាក់រៀន</button></div>`
     + (list.length ? `<div class="grid">${list.slice(0, F.n).map(card).join('')}</div>${list.length > F.n ? '<button class="more2" data-a="more2">បង្ហាញបន្ថែម</button>' : ''}` : none);
 }
 
@@ -2217,10 +2223,7 @@ document.addEventListener('click', e => {
   else if (a === 'back') go(W ? 'c=' + W.id : F.at, true);
   else if (a === 'start') { const t = doing() || bankOf('photo') || BANK[0]; if (t) go(path(t)); }
   else if (a === 'try') $('#try') && $('#try').scrollIntoView();
-  else if (a === 'labs' || a === 'jump') {   // jump៖ ទៅថតរបស់ថ្នាក់មួយ
-    if (loc) go(''); if (F.q || F.rand) unfind();
-    (a === 'jump' && document.getElementById('gr' + el.dataset.k) || $('#labs')).scrollIntoView();
-  }
+  else if (a === 'labs') { if (loc) go(''); if (F.q || F.rand) unfind(); $('#labs').scrollIntoView(); }
   else if (a === 'unfind') { unfind(); $('#labs').scrollIntoView(); }
   else if (a === 'quiz') { const z = daily(); mem.quiz = { d: z.day, k: z.t.key, i: +el.dataset.k }; save(); quiz(); }
   else if (a === 'stat') { F.f = el.dataset.k; F.n = 12; F.rand = ''; cards(); $('#stat [aria-pressed=true]').focus(); }
@@ -2277,7 +2280,6 @@ document.addEventListener('click', e => {
   else if (a === 'view') { setView(el.dataset.k); }
   else if (a === 'tsv') tsv();
   else if (a === 'share') share(el.dataset.k || cur.key);
-  else if (a === 'fold') { F.open[el.dataset.k] = !F.open[el.dataset.k]; cards(); $(`#nav .fold[data-k="${el.dataset.k}"]`).focus(); }
   else if (a === 'find') { const on = document.body.classList.toggle('finding'); el.setAttribute('aria-expanded', on); if (on) $('#fq').focus(); else { F.q = $('#fq').value = ''; cards(); } }
   else if (a === 'tab') setTab(el.dataset.k);
   else if (a === 'sheet') sheet(true, el.dataset.k);
