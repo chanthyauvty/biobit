@@ -123,9 +123,7 @@ textarea{resize:vertical;line-height:1.9}
 .bub.big{stroke:#3f8fb5;stroke-width:2;--rise:-120px}
 @keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(var(--rise,-44px));opacity:0}}
 .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.fig.run .leg1,.fig.run .arm2,.fig.run .leg2,.fig.run .arm1{transform-box:fill-box;transform-origin:top;animation:sw .35s ease-in-out infinite alternate}
-.fig.run .leg2,.fig.run .arm1{animation-direction:alternate-reverse}
-@keyframes sw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.fig.run{animation:bob .3s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(2px)}to{transform:translateY(-6px) rotate(.6deg)}}
 @media (min-width:861px){.ctl{padding-bottom:14px}.go2{position:sticky;bottom:0;z-index:2;background:#fff;padding:10px 0 14px}}
 @media (min-width:1400px){
 .say{padding:48px 64px}.say h1{font-size:clamp(54px,4.2vw,84px)}.say p{max-width:620px;font-size:20px}.feat{flex:0 1 min(42%,calc(48vh + 60px))}
@@ -202,8 +200,7 @@ textarea{resize:vertical;line-height:1.9}
 summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bottom:1px solid #c4d7be}.faq summary{padding:14px 0;font-size:18px;font-weight:600}.faq p{padding-bottom:18px;color:#3b5247;max-width:80ch}
 /* បាតទំព័រ */
 /* សាកល្បងភ្លាម */.try{padding-top:56px;scroll-margin-top:8px}.try>p{color:#3b5247;font-size:17px;margin:4px 0 22px}.tryg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tryg button{display:flex;flex-direction:column;border:0;padding:0;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}.tryg .pic{aspect-ratio:16/9}.tryg .b{display:flex;flex-direction:column;flex:1;gap:4px;padding:20px 24px 24px;color:#3b5247}.tryg strong{font-size:19px;font-weight:600;line-height:1.6;color:var(--ink)}.tryg em{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:auto;border-radius:16px;background:var(--green);color:#fff;font-style:normal;font-weight:700}.tryg .b>span{padding-bottom:12px}.tryg button:hover em{background:var(--green-h)}
-@media(max-width:860px){#feat:has(button){display:none}.try{padding-top:20px}.try .sech{font-size:22px}.try>p{font-size:15px;margin:0 0 12px}.tryg{grid-template-columns:1fr;gap:12px}.tryg button{flex-direction:row;border-radius:20px}.tryg .pic{flex:0 0 36%;width:36%;aspect-ratio:auto;min-height:124px}.tryg .b{padding:12px 16px 14px;font-size:14px;line-height:1.65;gap:2px}.tryg strong{font-size:16px}.tryg .b>span{padding-bottom:8px}.tryg em{min-height:44px;align-self:flex-start;padding:0 20px;border-radius:14px;font-size:15px}}
-/* គែមរូបត្រូវពណ៌មេឃ និងដីក្នុងរូប */.tryg [data-k=heat] .pic{background:#e7eeef!important}@media(min-width:861px){.tryg [data-k=heat] .pic{background:linear-gradient(#e7eeef 89%,#a3a3a3 89%)!important}}
+@media(max-width:860px){#feat:has(button){display:none}.try{padding-top:20px}.try .sech{font-size:22px}.try>p{font-size:15px;margin:0 0 12px}.tryg{grid-template-columns:1fr;gap:12px}.tryg button{flex-direction:row;border-radius:20px}.tryg .pic{flex:0 0 36%;width:36%;aspect-ratio:auto;min-height:124px}.tryg .b{padding:12px 16px 14px;font-size:14px;line-height:1.65;gap:2px}.tryg strong{font-size:16px}.tryg .b>span{padding-bottom:8px}.tryg em{min-height:44px;align-self:flex-start;padding:0 20px;border-radius:14px;font-size:15px}/* ពង្រីកចំតួសំខាន់ក្នុងរូប */.tryg .pic svg{inset:0 auto auto 0;width:auto;aspect-ratio:360/202;left:50%;transform:translateX(var(--f,-45%))}.tryg [data-k=photo]{--f:-72%}.tryg [data-k=heat]{--f:-58%}}
 /* ទំព័រខ្លី៖ footer នៅបាតអេក្រង់ជានិច្ច */body{min-height:100vh;min-height:100dvh}.foot{position:sticky;top:100vh;background:var(--deep);color:#d9ebdc}.foot .in{padding-top:44px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 56px;color:inherit;font-size:15px}.foot p{border:0;padding:0;max-width:460px}.foot nav{display:flex;flex-wrap:wrap;gap:4px 28px}.foot button{min-height:44px;padding:0;border:0;background:none;color:#fff}.foot button:hover{text-decoration:underline}body:not([class]) .foot nav{display:none}
 /* ទំព័រពិសោធន៍ */
 .crumb button{min-height:44px;padding:0;border:0;background:none;color:var(--green);font-weight:600}.crumb button:hover{text-decoration:underline}
@@ -336,20 +333,6 @@ const SIMS = {
       const T = i.temp;
       const h = T <= 30 ? Math.exp(-Math.pow((T - 30) / 12, 2)) : Math.exp(-Math.pow((T - 30) / 7, 2));
       return { bubbles: Math.round(Math.min(0.4 * i.light, cap) * h) };
-    },
-    svg(i, o, run) {
-      const n = o ? Math.min(14, Math.ceil(o.bubbles / 3)) : 0;
-      let bub = '';
-      for (let k = 0; k < n; k++) bub += `<circle class="bub big" cx="${420 + (k * 11) % 34}" cy="${214 + (k % 3) * 12}" r="${4 + k % 4}" style="animation-delay:${(-k * 2.4 / n).toFixed(2)}s"/>`;
-      const leaf = (x, y, r, a) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="11" transform="rotate(${a} ${x} ${y})"/>`;
-      return `<svg viewBox="0 0 640 360" class="simsvg" role="img" aria-label="${esc(this.name)}">
-        <path d="M150 118 L300 70 L300 310 L150 190Z" fill="#ffe27a" opacity="${(i.light / 100 * 0.6).toFixed(2)}"/>
-        <path d="M60 330 H150 M105 330 V232" stroke="#3b5247" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M78 206 Q78 232 105 232 Q132 232 132 206Z" fill="#3b5247"/>
-        <circle cx="105" cy="154" r="50" fill="#fff"/><circle cx="105" cy="154" r="50" fill="#ffc933" opacity="${(i.light / 100).toFixed(2)}"/>
-        <rect x="300" y="84" width="270" height="246" fill="${mix('#cfe6fb', '#a5d8e6', (i.temp - 10) / 30)}"/>
-        <path d="M300 44 V318 Q300 332 314 332 H556 Q570 332 570 318 V44" fill="none" stroke="#5f7d8c" stroke-width="7" stroke-linecap="round"/>
-        <path d="M436 328 C424 280 450 226 434 168" fill="none" stroke="#1f7a34" stroke-width="8" stroke-linecap="round"/>
-        <g fill="#2fa52a">${leaf(406, 284, 32, 28)}${leaf(466, 262, 32, -28)}${leaf(410, 232, 30, 28)}${leaf(470, 206, 28, -28)}</g>${bub}</svg>`;
     }
   },
   enzyme: {
@@ -367,21 +350,6 @@ const SIMS = {
       const b = Math.exp(-Math.pow((i.ph - 7) / 2.2, 2));
       const t = 2 / Math.max(a * b, 1e-9);
       return { time: t > 30 ? null : r1(t) };
-    },
-    svg(i, o, run) {
-      const bath = mix('#d3eaff', '#ffb38a', i.temp / 80);
-      const end = o ? (o.time === null ? '#22306e' : '#d9a441') : '#22306e';
-      const dur = o && o.time !== null ? Math.min(1.7, 0.3 + o.time / 12) : 0;
-      return `<svg viewBox="0 0 360 220" class="simsvg" role="img" aria-label="${esc(this.name)}">
-        <rect x="80" y="78" width="200" height="126" rx="12" fill="${bath}" stroke="#94a3b8"/>
-        <text x="92" y="100" class="svt">ទឹកកម្តៅ ${kn(i.temp)}°C</text>
-        <rect x="165" y="22" width="30" height="168" rx="15" fill="#fff" stroke="#7b8ea6" stroke-width="2"/>
-        <rect id="tubeLiq" x="168" y="74" width="24" height="113" rx="12" fill="${run ? '#22306e' : end}" data-end="${end}" style="transition:fill ${dur}s linear"/>
-        <text x="206" y="40" class="svt">pH ${kn(i.ph)}</text>
-        <text x="206" y="71" class="svt sm2">ម្សៅ + អ៊ីយ៉ូត + អាមីឡាស</text>
-        <g transform="translate(300 40)"><circle r="20" fill="#fff" stroke="#64748b" stroke-width="2"/><line x1="0" y1="0" x2="0" y2="-13" stroke="#334155" stroke-width="2" ${run ? 'class="spin"' : ''}/><circle r="2" fill="#334155"/></g>
-        ${run ? '<text x="180" y="214" text-anchor="middle" class="svt b">⏱ កំពុងសង្កេតពណ៌…</text>' : o ? `<text x="180" y="214" text-anchor="middle" class="svt b">${o.time === null ? 'ពណ៌មិនប្រែក្នុង ៣០ នាទី' : 'ម្សៅរំលាយអស់ក្នុង ' + kn(o.time) + ' នាទី'}</text>` : ''}
-      </svg>`;
     }
   },
   heat: {
@@ -403,138 +371,54 @@ const SIMS = {
       const body = r1(37.5 + 0.07 * (i.air - 20) + 0.015 * (i.hum - 20) + (dry ? 0.5 : 0));
       const loss = r1(Math.max(0, 0.8 + 0.07 * (i.air - 20) + 0.01 * (i.hum - 20) - (dry ? 0 : 1)));
       return { body, loss, warn: body >= 39.5 ? 'heat' : loss > 2 ? 'dehy' : '' };
-    },
-    svg(i, o, run) {
-      const sun = 12 + (i.air - 20) * 0.8, b = o ? o.body : 37;
-      const lvl = Math.max(4, Math.min(120, (b - 36) / 5 * 120));
-      const drops = Math.round(i.hum / 20);
-      const col = b >= 39.5 ? '#dc2626' : b >= 38.5 ? '#f59e0b' : '#ef4444';
-      return `<svg viewBox="0 0 360 220" class="simsvg" role="img" aria-label="${esc(this.name)}">
-        <rect x="0" y="0" width="360" height="220" fill="${mix('#e0f2fe', '#fde2c3', (i.air - 20) / 20)}" rx="8"/>
-        <circle class="mv m-glow" cx="315" cy="40" r="${sun}" fill="#fbbf24"/>
-        ${Array.from({ length: drops }, (_, k) => `<path d="M${120 + k * 26} ${28 + (k % 2) * 10} q5 8 0 12 q-5 -4 0 -12z" fill="#60a5fa"/>`).join('')}
-        <text x="120" y="68" class="svt">សំណើម ${kn(i.hum)}%</text>
-        <rect x="0" y="196" width="360" height="24" fill="#a3a3a3"/>
-        <g class="fig ${run ? 'run' : ''}" stroke="#1e293b" stroke-width="5" stroke-linecap="round" fill="none">
-          <circle cx="200" cy="92" r="11" fill="#1e293b"/>
-          <line x1="200" y1="104" x2="196" y2="146"/>
-          <line class="arm1" x1="199" y1="114" x2="182" y2="132"/><line class="arm2" x1="199" y1="114" x2="218" y2="128"/>
-          <line class="leg1" x1="196" y1="146" x2="182" y2="194"/><line class="leg2" x1="196" y1="146" x2="214" y2="192"/>
-        </g>
-        ${i.water === 'yes' ? '<rect x="236" y="160" width="14" height="30" rx="4" fill="#38bdf8" stroke="#0369a1"/><rect x="239" y="154" width="8" height="7" fill="#0369a1"/>' : ''}
-        <rect x="40" y="50" width="16" height="130" rx="8" fill="#fff" stroke="#64748b"/>
-        <rect x="43" y="${177 - lvl}" width="10" height="${lvl}" rx="5" fill="${col}"/>
-        <circle cx="48" cy="184" r="12" fill="${col}"/>
-        <text x="64" y="${Math.max(60, 180 - lvl)}" class="svt b">${kn(b.toFixed(1))}°C</text>
-        ${run ? '<text x="200" y="30" text-anchor="middle" class="svt b">កំពុងរត់ ១ ម៉ោង…</text>' : o && o.warn ? `<text x="200" y="30" text-anchor="middle" class="svt warn">${SIMS.heat.outputs[2].fmt(o.warn)}</text>` : ''}
-      </svg>`;
     }
   }
 };
 const registerSpec = (function () {
   const R = (x, d) => Number(x).toFixed(d || 0);
-  const nOf = (f, a, b) => Math.max(0, Math.round(a + (b - a) * f));
   /** រុំផ្នែកដែលមានចលនា។ CSS ធ្វើចលនាតែក្នុង #vis (មិនមែនរូបតូចលើកាត) */
   const mv = (cls, k, h, st) => `<g class="mv ${cls}" style="animation-delay:-${(k * 0.37 % 3).toFixed(2)}s${st ? ';' + st : ''}">${h}</g>`;
+  /* ---- ប៊ិចគូរ៖ ខ្សែទឹកខ្មៅក្តៅ និងពណ៌រាបស្មើបែបសៀវភៅបោះពុម្ព (គ្មាន filter ដើម្បីឱ្យស្រាល) ---- */
+  const INK = '#3a322b', PAPER = '#f4ecda';
+  const tone = c => /^#[0-9a-f]{6}$/i.test(c) ? mix(c, '#c2a477', .13) : c;
+  const wob = (x, y) => { const v = Math.sin(x * 12.9 + y * 78.2) * 43758.5; return v - Math.floor(v) - .5; };
+  const raw = (d, c, op) => `<path d="${d}" fill="${tone(c)}"${op ? ` opacity="${op}"` : ''}/>`;
+  const pen = (d, w, c) => `<path d="${d}" fill="none" stroke="${c || INK}" stroke-width="${w || 1.7}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const wrap = (h, more) => { const m = (more || '').replace(/stroke(-width)?="[^"]*"/g, '').trim(); return m ? `<g ${m}>${h}</g>` : h; };
+  const inked = (d, c, w, o) => `<path d="${d}" fill="${tone(c)}" transform="translate(${o || 1.1} ${o || .9})"/>` + pen(d, w);
+  const fish = (x, y, s, c) => `<g transform="translate(${R(x, 1)} ${R(y, 1)}) scale(${s})" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"><path d="M-11 .5C-7 -6 3 -7 8 -1L15 -6L13 0L15.500 5.500L8 1.500C3 7 -7 6 -11 .5z" fill="${tone(c)}"/><path d="M-3 -5L2 -9L5 -4M-1 .5q3 2 0 3.500M-6 -4q3 4 0 8" fill="none"/><circle cx="-7.500" cy="-.8" r=".9" fill="${INK}" stroke="none"/></g>`;
   const fishAt = (x, y, s, c, still) => still ? fish(x, y, s, c) : mv('m-swim', x + y, fish(x, y, s, c));
-  const fish = (x, y, s, c) => `<g transform="translate(${R(x, 1)} ${R(y, 1)}) scale(${s})"><ellipse cx="0" cy="0" rx="9" ry="4.5" fill="${c}"/><path d="M8 0 l7 -5 v10z" fill="${c}"/><circle cx="-5" cy="-1" r="1" fill="#fff"/></g>`;
-  const tree = (x, base, h, c) => mv('m-sway', x, `<rect x="${R(x - 3)}" y="${R(base - h)}" width="6" height="${R(h)}" fill="#8a6a4f"/><circle cx="${R(x)}" cy="${R(base - h)}" r="${R(h * 0.3 + 5)}" fill="${c}"/>`);
-  const SCENE_INFO = {
-    beaker: ['#eef5fb', '#3f7fb5'], plant: ['#f1f7ec', '#2e7d4f'], petri: ['#faf3e8', '#b07a3a'], tubes: ['#f6f1fa', '#7a55a8'], body: ['#fbf0ee', '#c0473a'],
-    pond: ['#e9f4f7', '#2a7f9e'], field: ['#f5f6e4', '#7d8f22'], seedtray: ['#f3f0e8', '#5a8f3c'], river: ['#e8f0f6', '#2d6a9f'], compost: ['#f4eee6', '#8a5a2b'],
-    aquarium: ['#e7f6f4', '#1f8a7a'], meat: ['#fbefec', '#b5473a'], forest: ['#edf5ea', '#3d7a3a'], mangrove: ['#eaf3f1', '#4a7a5a'], heart: ['#fcecef', '#c2334d'],
-    flask: ['#f7f3e6', '#b38a1f'], seeds: ['#f5f2ea', '#6f8f2f'], cells: ['#f0eefa', '#6a4fb3'], leaf: ['#ecf6ee', '#2f8a4a']
-  };
-  const SCENE_ART = {
-    pond(f, g) {
-      let s = `<rect x="20" y="110" width="140" height="96" rx="8" fill="#9fd0e0"/>` + [40, 76, 112, 146].map((x, k) => tree(x, 150, 44 + (k % 2) * 12, '#5f9f5a')).join('');
-      s += `<rect x="20" y="130" width="140" height="76" rx="8" fill="#7cbcd3" opacity=".85"/>`;
-      for (let k = 0, n = nOf(f, 1, 12); k < n; k++) s += fishAt(34 + (k * 37) % 120, 146 + (k * 23) % 52, 0.8, '#e0913a');
-      return s;
-    },
-    field(f, g) {
-      let s = `<rect x="16" y="150" width="148" height="56" rx="6" fill="#b8d6e6"/>`;
-      for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) { const x = 28 + k * 24 + r * 6, y = 168 + r * 14, h = 18 + 56 * f; s += `<path class="mv m-sway" style="animation-delay:-${(k * .4 + r * .7).toFixed(1)}s" d="M${x} ${y} q-6 ${-h / 2} -4 ${-h} M${x} ${y} q0 ${-h / 2} 1 ${-h - 4} M${x} ${y} q6 ${-h / 2} 5 ${-h}" stroke="${mix('#b9b04a', '#3f9a3a', f)}" stroke-width="2" fill="none"/>`; }
-      for (let k = 0, n = nOf(g, 0, 10); k < n; k++) s += `<circle cx="${22 + (k * 29) % 136}" cy="${160 + (k * 17) % 40}" r="5" fill="#6b8f2a" opacity=".9"/>`;
-      return s;
-    },
-    seedtray(f) {
-      let s = `<rect x="22" y="176" width="136" height="26" rx="4" fill="#7a5a3c"/><rect x="22" y="172" width="136" height="8" rx="3" fill="#5b4330"/>`;
-      for (let k = 0; k < 7; k++) { const x = 34 + k * 19, h = 12 + 82 * f * (0.85 + ((k * 7) % 5) / 20); s += `<g class="mv m-sway" style="animation-delay:-${(k * .5).toFixed(1)}s"><path d="M${x} 174 V${R(174 - h)}" stroke="#3f8f3a" stroke-width="2.5"/><ellipse cx="${x - 5}" cy="${R(174 - h + 6)}" rx="6" ry="2.6" fill="${mix('#c9c060', '#46a046', f)}"/><ellipse cx="${x + 5}" cy="${R(174 - h + 10)}" rx="6" ry="2.6" fill="${mix('#c9c060', '#46a046', f)}"/></g>`; }
-      return s;
-    },
-    river(f, g) {
-      let s = `<rect x="14" y="120" width="152" height="88" rx="8" fill="${mix('#8f9a6a', '#78b7d6', f)}"/>`;
-      s += `<rect x="24" y="96" width="44" height="24" fill="#c98c55"/><path d="M20 98 l26 -18 l26 18z" fill="#9b5a35"/><rect x="104" y="100" width="40" height="20" fill="#c98c55"/><path d="M100 102 l24 -16 l24 16z" fill="#9b5a35"/>`;
-      for (let k = 0, n = nOf(f, 1, 12); k < n; k++) s += `<circle class="mv m-float" style="animation-delay:-${(k * .6 % 3).toFixed(1)}s" cx="${24 + (k * 31) % 136}" cy="${132 + (k * 19) % 60}" r="2.5" fill="#fff" opacity=".9"/>`;
-      for (let k = 0, n = nOf(g, 1, 7); k < n; k++) s += fishAt(36 + (k * 41) % 116, 150 + (k * 27) % 46, 0.75, '#5a6f86');
-      return s;
-    },
-    compost(f) {
-      let s = `<rect x="28" y="96" width="124" height="110" rx="6" fill="${mix('#a88a5a', '#5a3f24', f)}" stroke="#6b4a2a" stroke-width="3"/>`;
-      for (let k = 0, n = nOf(1 - f, 0, 16); k < n; k++) s += `<path d="M${36 + (k * 23) % 104} ${108 + (k * 31) % 88} q8 -8 16 0 q-8 6 -16 0" fill="${['#6faa3c', '#e0a030', '#c95c3a'][k % 3]}"/>`;
-      return s;
-    },
-    aquarium(f, g) {
-      let s = `<rect x="22" y="78" width="136" height="126" rx="6" fill="#d8f0f2" stroke="#7aa9b0" stroke-width="3"/><rect x="24" y="96" width="132" height="106" fill="#a9dbe0"/><rect x="24" y="190" width="132" height="12" fill="#c9b48a"/>`;
-      s += [50, 64, 128].map(x => `<path class="mv m-sway" style="animation-delay:-${x % 3}s" d="M${x} 192 q-8 -30 2 -60 q8 -20 0 -40" stroke="#3f9a52" stroke-width="5" fill="none"/>`).join('');
-      for (let k = 0, n = nOf(f, 0, 14); k < n; k++) s += `<circle class="mv m-up" style="animation-delay:-${(k * .5 % 3).toFixed(1)}s" cx="${56 + (k % 3) * 8 + (k * 13) % 70}" cy="${R(100 + (k * 23) % 80)}" r="2.6" fill="#fff" stroke="#7aa9b0" stroke-width=".6"/>`;
-      for (let k = 0, n = nOf(g, 1, 6); k < n; k++) s += fishAt(60 + (k * 29) % 80, 120 + (k * 19) % 56, 0.9, '#f08a3a');
-      return s;
-    },
-    meat(f) {
-      let s = `<ellipse cx="86" cy="176" rx="66" ry="18" fill="#3c4148"/><ellipse cx="86" cy="170" rx="58" ry="14" fill="#5a6068"/><rect x="146" y="164" width="24" height="7" rx="3" fill="#2e3238"/>`;
-      s += `<path d="M44 168 q42 -38 84 0 q-42 14 -84 0z" fill="${mix('#9b6a46', '#e8a3a0', f)}"/>`;
-      for (let k = 0, n = nOf(f, 0, 10); k < n; k++) s += `<ellipse cx="${58 + (k * 17) % 60}" cy="${158 + (k * 7) % 10}" rx="2.6" ry="1.6" fill="#fff"/>`;
-      s += `<rect x="96" y="96" width="6" height="64" rx="3" fill="#fff" stroke="#9aa7b3"/><circle cx="99" cy="96" r="7" fill="#d24a3c"/>`;
-      return s;
-    },
-    forest(f, g) {
-      let s = `<rect x="14" y="186" width="152" height="20" rx="4" fill="#9a7a50"/>` + [36, 72, 108, 144].map((x, k) => tree(x, 188, 64 + (k % 2) * 18, ['#3f8a4a', '#2f7a3f'][k % 2])).join('');
-      for (let k = 0, n = nOf(f, 0, 7); k < n; k++) { const x = 24 + (k * 37) % 132, y = 54 + (k * 17) % 50; s += mv('m-fly', k * 2, `<path d="M${x} ${y} q6 -6 12 0 q6 -6 12 0" stroke="#222" stroke-width="2" fill="none"/><path d="M${x + 12} ${y} l5 3" stroke="#e6b13a" stroke-width="3"/>`); }
-      for (let k = 0, n = nOf(g, 0, 9); k < n; k++) s += `<path d="M${22 + (k * 17) % 140} 192 v-8 M${22 + (k * 17) % 140} 186 l-4 -3 M${22 + (k * 17) % 140} 186 l4 -3" stroke="#5bb04a" stroke-width="2"/>`;
-      return s;
-    },
-    mangrove(f, g) {
-      let s = `<rect x="14" y="150" width="152" height="58" rx="6" fill="#86b9c9"/><rect x="14" y="186" width="152" height="22" rx="6" fill="#8a7a5a"/>`;
-      const n = nOf(f, 1, 4);
-      for (let k = 0; k < n; k++) { const x = 36 + k * 38; s += `<path d="M${x - 14} 192 q4 -34 14 -40 q10 6 14 40 M${x - 6} 192 q2 -24 6 -40 M${x + 6} 192 q-2 -24 -6 -40" stroke="#6a4a30" stroke-width="2.5" fill="none"/><rect x="${x - 2}" y="104" width="4" height="48" fill="#6a4a30"/><ellipse cx="${x}" cy="102" rx="18" ry="14" fill="#3e8a4e"/>`; }
-      for (let k = 0, m = nOf(g, 0, 7); k < m; k++) { const x = 24 + (k * 23) % 136; s += `<ellipse cx="${x}" cy="196" rx="5" ry="3.5" fill="#c4502e"/><path d="M${x - 6} 194 l-3 -3 M${x + 6} 194 l3 -3" stroke="#c4502e" stroke-width="1.6"/>`; }
-      return s;
-    },
-    heart(f) {
-      const sc = 0.75 + 0.45 * f;
-      return `<g transform="translate(88 118) scale(${R(sc, 2)})"><path class="mv m-beat" d="M0 26 C-40 0 -34 -30 -14 -30 C-4 -30 0 -22 0 -18 C0 -22 4 -30 14 -30 C34 -30 40 0 0 26z" fill="#d6455d"/></g><path class="mv m-ecg" pathLength="100" d="M16 186 h36 l8 -22 l10 40 l10 -48 l8 30 h76" stroke="#c2334d" stroke-width="2" fill="none"/>`;
-    },
-    flask(f) {
-      const r = 8 + 22 * f;
-      return `<ellipse cx="88" cy="${R(90 - r)}" rx="${R(r * 0.8)}" ry="${R(r)}" fill="#e85a6a" opacity=".9"/><rect x="80" y="86" width="16" height="22" fill="#e85a6a"/><path d="M78 106 h20 v24 l34 60 a8 8 0 0 1 -7 12 h-74 a8 8 0 0 1 -7 -12 l34 -60z" fill="#fff" stroke="#9aa7b3" stroke-width="2"/><path d="M60 160 h56 l17 30 a8 8 0 0 1 -7 12 h-74 a8 8 0 0 1 -7 -12z" fill="#e9d48a"/>` +
-        Array.from({ length: nOf(f, 1, 10) }, (_, k) => `<circle class="mv m-up" style="animation-delay:-${(k * .5 % 3).toFixed(1)}s" cx="${62 + (k * 13) % 54}" cy="${170 + (k * 7) % 24}" r="2" fill="#fff"/>`).join('');
-    },
-    seeds(f) {
-      let s = `<ellipse cx="88" cy="160" rx="70" ry="34" fill="#e9eef2" stroke="#9aa7b3" stroke-width="2"/><ellipse cx="88" cy="157" rx="64" ry="29" fill="#f2f6f8"/>`;
-      const up = nOf(f, 0, 12);
-      for (let k = 0; k < 12; k++) { const x = 40 + (k % 6) * 19, y = 146 + Math.floor(k / 6) * 20; s += `<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#c99a4a"/>` + (k < up ? `<path class="mv m-sway" style="animation-delay:-${(k * .4).toFixed(1)}s" d="M${x} ${y - 3} q-2 -12 6 -18" stroke="#56a046" stroke-width="2.4" fill="none"/>` : ''); }
-      return s;
-    },
-    cells(f) {
-      let s = `<circle cx="88" cy="136" r="66" fill="#f8f6ff" stroke="#3a3f46" stroke-width="6"/>`;
-      for (let k = 0; k < 6; k++) { const x = 52 + (k % 3) * 36, y = 108 + Math.floor(k / 3) * 52, v = 0.35 + 0.6 * f; s += `<rect x="${x - 16}" y="${y - 22}" width="32" height="44" rx="4" fill="#d9f0d0" stroke="#5a8a4a" stroke-width="1.6"/><rect x="${R(x - 14 * v)}" y="${R(y - 20 * v)}" width="${R(28 * v)}" height="${R(40 * v)}" rx="4" fill="${mix('#c7b2e6', '#8a6ad0', f)}"/>`; }
-      return s;
-    },
-    leaf(f) {
-      let s = `<path d="M26 170 Q60 70 158 82 Q140 180 26 170z" fill="#4ea65a"/><path d="M26 170 Q90 130 158 82" stroke="#2f7a3a" stroke-width="2.5" fill="none"/>`;
-      for (let k = 0, n = nOf(f, 0, 10); k < n; k++) s += `<path d="M${50 + (k * 23) % 100} ${100 + (k * 29) % 70} q-4 7 0 10 q4 -3 0 -10z" fill="#bfe6ff" stroke="#6aa9d0" stroke-width=".8"/>`;
-      return s;
-    }
-  };
+  const tree = (x, base, h, c) => { const r = h * .3 + 5, y = base - h; let d = ''; for (let k = 0; k <= 7; k++) { const a = k * Math.PI / 3.5 + .3, q = r * (1 + wob(x + k % 7, h) * .16), X = R(x + Math.cos(a) * q, 1), Y = R(y + Math.sin(a) * q * .9, 1); d += k ? `A${R(r * .5, 1)} ${R(r * .46, 1)} 0 0 1 ${X} ${Y}` : `M${X} ${Y}`; }
+    return mv('m-sway', x, inked(`M${R(x - 4)} ${R(base)}q2 ${R(-h * .4)} 1 ${R(-h * .8)}h5q0 ${R(h * .4)} 3 ${R(h * .8)}z`, '#9a7450', 1.4) + inked(d + 'z', c, 1.6) + pen(`M${R(x - r * .5)} ${R(y - r * .1)}q3 -4 6 0M${R(x + r * .1)} ${R(y + r * .4)}q3 -4 6 0`, 1.1)); };
+  const SCENE_INFO = {}, SCENE_ART = {};
   /* រូបពិសោធន៍ថ្នាក់ទី៧។ c.i = លេខរៀងតម្លៃដែលជ្រើស, c.o = លទ្ធផល (null មុនដំណើរការ) */
   const rep = (n, fn) => Array.from({ length: Math.max(0, Math.round(n)) }, (_, k) => fn(k)).join('');
-  const oval = (x, y, rx, ry, c, more) => `<ellipse cx="${R(x, 1)}" cy="${R(y, 1)}" rx="${R(rx, 1)}" ry="${R(ry, 1)}" fill="${c}" ${more || ''}/>`;
-  const box = (x, y, w, h, r, c, more) => `<rect x="${R(x, 1)}" y="${R(y, 1)}" width="${R(w, 1)}" height="${R(h, 1)}" rx="${r}" fill="${c}" ${more || ''}/>`;
-  const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w || 2}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const shape = (d, c, more) => `<path d="${d}" fill="${c}" ${more || ''}/>`;
-  const px = (k, a, w) => a + (k * 37 + (k % 3) * 11) % w, py = (k, a, h) => a + (k * 23 + (k % 4) * 7) % h;
+  const elp = (x, y, rx, ry) => { const a = 1 + wob(x, y) * .07, b = 1 + wob(y, x) * .07, k = .552, X = v => R(x + v, 1), Y = v => R(y + v, 1); return `M${X(-rx)} ${Y(0)}C${X(-rx)} ${Y(-ry * k * a)} ${X(-rx * k * b)} ${Y(-ry)} ${X(0)} ${Y(-ry)}S${X(rx * a)} ${Y(-ry * k)} ${X(rx)} ${Y(0)}S${X(rx * k * a)} ${Y(ry * b)} ${X(0)} ${Y(ry)}S${X(-rx)} ${Y(ry * k * b)} ${X(-rx)} ${Y(0)}z`; };
+  const oval = (x, y, rx, ry, c, more) => wrap(Math.max(rx, ry) < 4.2 ? `<ellipse cx="${R(x, 1)}" cy="${R(y, 1)}" rx="${R(rx, 1)}" ry="${R(ry, 1)}" fill="${tone(c)}"${rx > 1.2 ? ` stroke="${INK}" stroke-width=".7"` : ''}/>` : rx < 9 && ry < 9 ? `<path d="${elp(x, y, rx, ry)}" fill="${tone(c)}" stroke="${INK}" stroke-width="1.1"/>` : inked(elp(x, y, rx, ry), c, 1.6), more);
+  const box = (x, y, w, h, r, c, more) => {
+    if (w >= 156) return wrap(raw(`M${x} ${R(y, 1)}q41 -2 82 0t82 0V${R(y + h, 1)}H${x}z`, c) + (y > 40 ? pen(`M${x} ${R(y, 1)}q41 -2 82 0t82 0`, 1.5) : ''), more);
+    if (w < 9 && h < 14) return wrap(`<rect x="${R(x, 1)}" y="${R(y, 1)}" width="${R(w, 1)}" height="${R(h, 1)}" rx="${r}" fill="${tone(c)}" stroke="${INK}" stroke-width=".9"/>`, more);
+    r = Math.min(Math.max(r, 1.5), w / 2, h / 2); const u = wob(x, y) * 1.6, v = wob(y, w) * 1.6, a = w - 2 * r, b = h - 2 * r;
+    return wrap(inked(`M${R(x + r, 1)} ${R(y, 1)}q${R(a / 2, 1)} ${R(u, 1)} ${R(a, 1)} 0q${r} 0 ${r} ${r}q${R(v, 1)} ${R(b / 2, 1)} 0 ${R(b, 1)}q0 ${r} ${-r} ${r}q${R(-a / 2, 1)} ${R(v, 1)} ${R(-a, 1)} 0q${-r} 0 ${-r} ${-r}q${R(u, 1)} ${R(-b / 2, 1)} 0 ${R(-b, 1)}q0 ${-r} ${r} ${-r}z`, c, 1.6), more);
+  };
+  const line = (d, c, w) => (w >= 4 ? pen(d, w + 2.4) : '') + pen(d, w || 2, tone(c));
+  const shape = (d, c, more) => c === 'none' ? `<path d="${d}" fill="none" ${more || ''}/>` : wrap(inked(d, c, 1.5, .8), more);
+  const rect0 = (x, y, w, h, r, c, more) => `<rect x="${R(x, 1)}" y="${R(y, 1)}" width="${R(w, 1)}" height="${R(h, 1)}" rx="${r}" fill="${c}" ${more || ''}/>`;
+  /* ឧបករណ៍រួម */
+  const desk = (y, c) => box(8, y || 190, 164, 216 - (y || 190), 0, c || '#dcc79c');
+  const glass = (x, y, w, h, lv, c) => (lv ? raw(`M${x + 1} ${R(y + h * (1 - lv), 1)}q${w / 2} 5 ${w - 2} 0V${y + h - 6}q0 5 -6 5h${10 - w}q-6 0 -6 -5z`, c, .85) + pen(`M${x + 1} ${R(y + h * (1 - lv), 1)}q${w / 2} 5 ${w - 2} 0q${-w / 2} -5 ${2 - w} 0`, 1) : '') + pen(`M${x - 5} ${y}q5 3 5 10V${y + h - 6}q0 6 6 6h${w - 12}q6 0 6 -6V${y + 1}`, 2) + pen(`M${x - 5} ${y}q${w / 2} -6 ${w + 5} 1q${-w / 2} 6 ${-w - 5} -1`, 1.3) + pen(`M${x + w - 6} ${y + 12}v${R(h * .4)}`, 1.8, '#fffdf6') + pen(`M${x + 6} ${R(y + h * .45)}h7M${x + 6} ${R(y + h * .6)}h5M${x + 6} ${R(y + h * .75)}h7`, 1);
+  const tube = (x, y, w, h, lv, c, id) => `<path ${id || ''} d="M${x + 1} ${R(y + h * (1 - lv), 1)}h${w - 2}V${y + h - w / 2}q0 ${w / 2} ${1 - w / 2} ${w / 2}t${1 - w / 2} ${-w / 2}z" fill="${tone(c)}"/>` + pen(`M${x} ${y}V${y + h - w / 2}q0 ${w / 2} ${w / 2} ${w / 2}t${w / 2} ${-w / 2}V${y}`, 1.8) + pen(elp(x + w / 2, y, w / 2 + 1.5, 2.4), 1.2) + pen(`M${x + 4} ${y + 8}v${R(h * .45)}`, 1.5, '#fffdf6');
+  const thermo = (x, y, h, t) => { t = Math.max(.04, Math.min(1, t)); return `<path d="M${x - 4} ${y}q0 -4 4 -4t4 4V${y + h}q4 3 3 8q-2 6 -7 6t-7 -6q-1 -5 3 -8z" fill="#fffdf6" stroke="${INK}" stroke-width="1.5"/>` + pen(`M${x} ${R(y + h - (h - 6) * t, 1)}V${y + h + 6}`, 3, '#c4472f') + `<circle cx="${x}" cy="${y + h + 7}" r="4.6" fill="#c4472f"/>` + pen(`M${x + 6} ${y + 6}h4M${x + 6} ${R(y + h * .35)}h3M${x + 6} ${R(y + h * .65)}h4`, 1); };
+  const flame = (x, y, s) => mv('m-glow', x, `<g transform="translate(${x} ${y}) scale(${R(s, 2)})">${inked('M0 0C-12 -2 -11 -14 -4 -20C-4 -15 -1 -14 0 -26C8 -18 13 -4 0 0z', '#e8863a', 1.3)}${raw('M0 -1C-5 -3 -4 -8 0 -13C4 -8 5 -3 0 -1z', '#f8dc7c')}</g>`);
+  const drop = (x, y, c) => `<path d="M${x} ${y}q-5 7 0 9.500q5 -2.500 0 -9.500z" fill="${tone(c || '#6fb3d6')}" stroke="${INK}" stroke-width="1"/>`;
+  const clock = (x, y, r, h) => oval(x, y, r, r, '#fffaf0') + pen(`M${x} ${y}V${y - r * .6}`, 1.4) + pen(`M${x} ${y}l${R(r * .5 * Math.sin(h * .5236), 1)} ${R(-r * .5 * Math.cos(h * .5236), 1)}`, 2.2) + pen(`M${x} ${y - r + 2}v1.500M${x} ${y + r - 3.5}v1.500M${x - r + 2} ${y}h1.500M${x + r - 3.5} ${y}h1.500`, 1);
+  const hexa = (x, y, r, c) => `<path d="M${R(x - r, 1)} ${R(y, 1)}l${r / 2} ${R(-r * .87, 1)}h${r}l${r / 2} ${R(r * .87, 1)}l${-r / 2} ${R(r * .87, 1)}h${-r}z" fill="${tone(c)}" stroke="${INK}" stroke-width=".9"/>`;
+  const phc = v => { const a = [[2, '#d9483b'], [5, '#e9b03c'], [7, '#7faa4a'], [9, '#4b8a9e'], [12, '#5b4a8e']]; for (let k = 1; k < 5; k++) if (v <= a[k][0]) return mix(a[k - 1][1], a[k][1], (v - a[k - 1][0]) / (a[k][0] - a[k - 1][0])); return a[4][1]; };
+  /* ក្រដាសវាស់ pH៖ ពណ៌ប្តូរតាម pH */
+  const strip = (x, y, v) => box(x, y, 12, 40, 1.5, '#fffaf0') + rect0(x + 2.5, y + 22, 9, 15, 1, phc(v));
+  const sunny = (x, y, r) => mv('m-glow', 0, oval(x, y, r, r, '#f0b43c') + pen([0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = k * .785 + .2, q = r + 4, z = r + 8; return `M${R(x + Math.cos(a) * q, 1)} ${R(y + Math.sin(a) * q, 1)}L${R(x + Math.cos(a) * z, 1)} ${R(y + Math.sin(a) * z, 1)}`; }).join(''), 1.4));
+  const cloud = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})">${inked('M-20 8C-30 8 -29 -5 -19 -5C-18 -17 -1 -19 3 -9C12 -14 22 -7 19 0C27 1 26 9 18 8z', c || '#fffaf0', 1.6)}</g>`;
+  const tuftA = (x, y, h, c, w) => pen(`M${x} ${y}q-5 ${-h / 2} -6 ${-h}M${x} ${y}q-1 ${-h / 2} 1 ${-h - 4}M${x} ${y}q4 ${-h / 2} 7 ${-h + 2}`, w || 2, tone(c));
   const val = (c, k, d) => c.o ? c.o[k] : d;
   Object.assign(SCENE_INFO, {
     eco: ['#eef4e0', '#6f8f2f'], floodwood: ['#e6f1f4', '#2a7f9e'], beanpot: ['#f3f6ea', '#3f8f3a'], fishtank: ['#e7f3f6', '#1f7a92'], decomp: ['#f3ece2', '#8a5a2b'],
@@ -615,21 +499,21 @@ const registerSpec = (function () {
     scope(f, g, c) {
       const m = c.i.mag, st = c.i.stain, wall = st ? '#8a5a1a' : '#a9adb5', fill = st ? '#f6e2ae' : '#f6f6f3';
       const w = [0, 0, 9, 22, 74][m], h = [0, 0, 5, 11, 36][m];
-      let s = `<clipPath id="fld"><circle cx="90" cy="124" r="74"/></clipPath><g clip-path="url(#fld)">` + box(10, 44, 160, 160, 0, '#fff');
+      let s = `<clipPath id="fld"><circle cx="90" cy="124" r="74"/></clipPath><g clip-path="url(#fld)">` + rect0(10, 44, 160, 160, 0, '#fff');
       if (m < 2) s += (m ? '' : '') + shape('M50 100 q40 -26 80 0 q8 34 -14 54 q-28 14 -52 0 q-22 -22 -14 -54z', st ? '#e9c98a' : '#e6dfd6', m ? '' : 'transform="translate(63 87) scale(.3)"') + (m ? rep(6, k => line(`M${62 + k * 10} 98 q-6 26 2 56`, '#cfc4b4', 1)) : '');
-      else for (let r = 0; r * h < 170; r++) for (let q = -1; q * w < 170; q++) { const x = 10 + q * w + (r % 2) * w / 2, y = 44 + r * h; s += box(x, y, w, h, m === 4 ? 6 : 1, fill, `stroke="${wall}" stroke-width="${m === 4 ? 3 : m === 3 ? 1.3 : .7}"`) + (m === 4 ? box(x + 9, y + 6, w - 30, h - 12, 8, st ? '#fdf4d8' : '#fbfbfa', `stroke="${st ? '#d9b66a' : '#dcdde0'}"`) : '') + (st || m === 4 ? oval(x + w * .82, y + h / 2, [0, 0, .9, 2, 6][m], [0, 0, .9, 2, 6][m], st ? '#8a4a12' : '#c9ccd2') : ''); }
+      else for (let r = 0; r * h < 170; r++) for (let q = -1; q * w < 170; q++) { const x = 10 + q * w + (r % 2) * w / 2, y = 44 + r * h; s += rect0(x, y, w, h, m === 4 ? 6 : 1, fill, `stroke="${wall}" stroke-width="${m === 4 ? 3 : m === 3 ? 1.3 : .7}"`) + (m === 4 ? rect0(x + 9, y + 6, w - 30, h - 12, 8, st ? '#fdf4d8' : '#fbfbfa', `stroke="${st ? '#d9b66a' : '#dcdde0'}"`) : '') + (st || m === 4 ? oval(x + w * .82, y + h / 2, [0, 0, .9, 2, 6][m], [0, 0, .9, 2, 6][m], st ? '#8a4a12' : '#c9ccd2') : ''); }
       return s + '</g><circle cx="90" cy="124" r="74" fill="none" stroke="#30343b" stroke-width="7"/>';
     },
     plantcell(f, g, c) {
       const s0 = c.i.salt, sc = [1.06, 1, .8, .66][s0];
       let s = rep([0, 5, 14, 24][s0], k => box(14 + (k * 43) % 150, 42 + (k * 29) % 164, 3.5, 3.5, 0, '#9fb0bd'));
-      if (!c.i.cell) return s + box(38, 62, 104, 126, 12, '#fff', 'stroke="#4f8a3a" stroke-width="7"') + `<g transform="translate(90 125) scale(${R(Math.min(1, sc), 2)})">` + box(-46, -57, 92, 114, 12, '#d6ecc4', 'stroke="#8ab86a" stroke-width="2"') + box(-28 * sc, -42 * sc, 52 * sc, 84 * sc, 16, '#9fd0ea') + oval(33, 36, 9, 9, '#7a5ab0') + rep(7, k => oval([-37, -37, -36, 36, 37, 35, -10][k], [-36, -4, 28, -38, -10, 14, 50][k], 5, 4, '#3f9a3a')) + '</g>';
+      if (!c.i.cell) return s + rect0(38, 62, 104, 126, 12, '#fffdf6', `stroke="${INK}" stroke-width="9.5"`) + rect0(38, 62, 104, 126, 12, 'none', 'stroke="#7a9a4a" stroke-width="6"') + `<g transform="translate(90 125) scale(${R(Math.min(1, sc), 2)})">` + box(-46, -57, 92, 114, 12, '#d6ecc4', 'stroke="#8ab86a" stroke-width="2"') + box(-28 * sc, -42 * sc, 52 * sc, 84 * sc, 16, '#9fd0ea') + oval(33, 36, 9, 9, '#7a5ab0') + rep(7, k => oval([-37, -37, -36, 36, 37, 35, -10][k], [-36, -4, 28, -38, -10, 14, 50][k], 5, 4, '#3f9a3a')) + '</g>';
       if (!s0) return s + rep(9, k => `<g transform="translate(${90 + 50 * Math.cos(k * .7)} ${125 + 50 * Math.sin(k * .7)}) rotate(${k * 40})">${shape('M-15 0 q15 -12 30 0', 'none', 'stroke="#d07a72" stroke-width="4"')}</g>`) + rep(16, k => oval(56 + (k * 29) % 70, 92 + (k * 17) % 66, 3, 3, '#f0b8a8')) + oval(90, 126, 10, 10, '#7a5ab0');
       return s + `<g transform="translate(90 125) scale(${sc})">` + oval(0, 0, 50, 46, '#f7cfc4', `stroke="#d07a72" stroke-width="3" ${s0 > 1 ? 'stroke-dasharray="7 3"' : ''}`) + oval(6, 4, 13, 13, '#7a5ab0') + rep(8, k => oval(-30 + (k * 23) % 60, -26 + (k * 13) % 50, 3, 2.4, '#e2a090')) + '</g>';
     },
     runner(f, g, c) {
       const a = c.i.act, h = val(c, 'heart', 75), hs = .7 + (h - 70) / 180, sw = [2, 12, 20, 28][a];
-      return oval(90, 58, 14, 15, '#e2b78e') + line(`M78 92 L${64 - sw / 2} ${124 - sw / 2} M102 92 L${116 + sw / 2} ${124 - sw / 2}`, '#e2b78e', 9) + line(`M84 146 L${82 - sw} ${176} L${78 - sw * 1.3} 204 M96 146 L${98 + sw} 174 L${98 + sw * .7} 204`, '#4a6a9a', 11) + box(72, 78, 36, 72, 12, '#f3e3d6', 'stroke="#d9b89a"') + mv('m-breathe', 0, oval(81, 102, 7 + a, 14 + a, '#e59aa8') + oval(99, 102, 7 + a, 14 + a, '#e59aa8'), `animation-duration:${[3.4, 2.4, 1.7, 1.2][a]}s`) + `<g transform="translate(92 106) scale(${R(hs, 2)})"><path class="mv m-beat" style="animation-duration:${R(60 / h, 2)}s" d="M0 9 C-14 0 -11 -10 -5 -10 C-1 -10 0 -7 0 -6 C0 -7 1 -10 5 -10 C11 -10 14 0 0 9z" fill="#c62f45"/></g>` + rep(a * 3, k => shape(`M${26 + (k * 17) % 128} ${50 + (k * 13) % 40} q-3 6 0 8 q3 -2 0 -8z`, '#5aa9dd'));
+      return line(`M78 92 L${64 - sw / 2} ${124 - sw / 2} M102 92 L${116 + sw / 2} ${124 - sw / 2}`, '#c98f63', 9) + line(`M84 146 L${82 - sw} ${176} L${78 - sw * 1.3} 204 M96 146 L${98 + sw} 174 L${98 + sw * .7} 204`, '#4a6a9a', 11) + head(90, 60, .82) + box(72, 78, 36, 72, 12, '#fbf6ea') + mv('m-breathe', 0, oval(81, 102, 7 + a, 14 + a, '#e59aa8') + oval(99, 102, 7 + a, 14 + a, '#e59aa8'), `animation-duration:${[3.4, 2.4, 1.7, 1.2][a]}s`) + `<g transform="translate(92 106) scale(${R(hs, 2)})"><path class="mv m-beat" style="animation-duration:${R(60 / h, 2)}s" d="M0 9 C-14 0 -11 -10 -5 -10 C-1 -10 0 -7 0 -6 C0 -7 1 -10 5 -10 C11 -10 14 0 0 9z" fill="#c62f45"/></g>` + rep(a * 3, k => drop(k % 2 ? 118 + (k * 13) % 44 : 20 + (k * 17) % 40, 48 + (k * 13) % 44));
     },
     tubing(f, g, c) {
       const st = val(c, 'starch', c.i.fill === 1 ? 0 : 100), su = val(c, 'sugar', 0), inside = c.i.fill === 1 ? Math.max(4, 22 - su / 4) : c.i.fill === 2 ? Math.min(10, su / 6) : 0;
@@ -668,6 +552,283 @@ const registerSpec = (function () {
       return rep([1, 2, 4][c.i.dose], k => shape(`M${22 + k * 24} 48 h18 l-2 28 h-14z`, '#fff', 'stroke="#9aa7b3" stroke-width="1.6"') + box(25 + k * 24, 58, 12, 16, 1, '#e0a93a')) + `<circle cx="144" cy="62" r="17" fill="#fff" stroke="#64748b" stroke-width="2"/>` + line(`M144 62 V50 M144 62 l${R(9 * Math.sin(h * .52), 1)} ${R(-9 * Math.cos(h * .52), 1)}`, '#334155', 2) + shape('M22 128 q34 -32 84 -20 q36 8 46 24 q-28 14 -52 34 q-32 26 -62 12 q-26 -20 -16 -50z', '#9a3f2c') + line('M96 110 q-6 26 2 48', '#7a2c1e', 3) + rep(left * 6, k => oval(36 + (k * 29) % 96, 122 + (k * 17) % 40, 3.4, 3.4, '#f6d06a')) + (c.i.act === 1 ? box(30, 186, 26, 20, 4, '#fff', 'stroke="#8a6242" stroke-width="2"') + box(33, 189, 20, 6, 1, '#4a2c18') : c.i.act === 2 ? rep(6, k => line(`M${30 + k * 8} ${184 + (k % 2) * 4} v14`, '#4d9fd6', 3)) : '');
     }
   });
+  /* ---- រូបពិសោធន៍ថ្នាក់ទី១២៖ មេរៀនមួយ = រូបមួយ (ឈ្មោះ = លេខកូដពិសោធន៍)។ f, g = លទ្ធផលពី ០ ដល់ ១ ---- */
+  const at2 = (x, y, s, h) => `<g transform="translate(${R(x, 1)} ${R(y, 1)}) scale(${R(s, 2)})">${h}</g>`;
+  const eye = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`;
+  const egg = (x, y, h, c) => { const q = h / 38, p = v => R(v * q, 1); return inked(`M${x} ${y}c${p(-10)} 0 ${p(-15)} ${p(-8)} ${p(-14)} ${p(-17)}c${p(1)} ${p(-12)} ${p(8)} ${p(-21)} ${p(14)} ${p(-21)}s${p(13)} ${p(9)} ${p(14)} ${p(21)}c${p(1)} ${p(9)} ${p(-4)} ${p(17)} ${p(-14)} ${p(17)}z`, c, 1.6); };
+  const sand = (x, y, n) => rep(n, k => pen(`M${x - 3 + k * 9} ${y}h6M${x - 3 + k * 9} ${y + 16}h6`, 1.3) + `<path d="M${x - 2.5 + k * 9} ${y + 1}h5l-5 14h5z" fill="#dca53e" stroke="${INK}" stroke-width=".8"/>`);
+  const pine = (x, y, h) => mv('m-sway', x, inked(`M${x - 3} ${y}v${R(-h * .25)}h6v${R(h * .25)}z`, '#8f6a48', 1.3) + rep(4, k => {
+    const w = h * (.34 - k * .065), t = y - h * (.18 + k * .2);
+    return inked(`M${R(x - w, 1)} ${R(t, 1)}q${R(w * .5, 1)} 4 ${R(w, 1)} 0t${R(w, 1)} 0q${R(-w * .6, 1)} ${R(-h * .12, 1)} ${R(-w, 1)} ${R(-h * .32, 1)}q${R(-w * .4, 1)} ${R(h * .2, 1)} ${R(-w, 1)} ${R(h * .32, 1)}z`, k % 2 ? '#4f8049' : '#5f9152', 1.4);
+  }));
+  const cone = (x, y, s) => at2(x, y, s, inked('M0 -16C11 -13 13 4 7 12Q0 18 -7 12C-13 4 -11 -13 0 -16z', '#a3703f', 1.5) + pen('M-9 -2Q0 5 9 -2M-10 5Q0 13 10 5M-6 -9Q0 -3 6 -9M-4 5L0 9L4 5M-4 -3L0 1L4 -3', 1.1));
+  const bee = (x, y, s) => mv('m-fly', x, at2(x, y, s, inked('M-3 -5C-10 -14 -1 -17 1 -6zM2 -6C2 -15 11 -14 6 -5z', '#e8f0ee', 1) + inked(elp(0, 0, 9, 6), '#eab03a', 1.4) + pen('M-3 -5.5V5.5M2 -6V6', 2.6) + eye(-7, -1, 1.1) + pen('M-8 -4L-12 -8M-7 -5L-9 -10', 1)));
+  const head = (x, y, s) => at2(x, y, s, inked('M-19 -2C-19 -16 -9 -22 1 -21C13 -21 20 -12 19 0C19 13 11 21 0 21S-19 12 -19 -2z', '#c98f63', 1.8) + '<path d="M-20 3C-27 -14 -14 -28 2 -27C17 -27 25 -15 20 1C17 -4 16 -8 14 -12C4 -9 -6 -10 -12 -14C-14 -8 -17 -3 -20 3z" fill="#2b2523"/>' + eye(-6, 1, 1.9) + eye(7, 1, 1.9) + pen('M-5 11Q1 15 7 11M1 3l2 4h-3M-9 -4q3 -2 6 0M4 -4q3 -2 6 0', 1.3));
+  const rat = (x, y, s, c) => at2(x, y, s, pen('M20 6C32 8 34 -4 44 0', 4.2) + pen('M20 6C32 8 34 -4 44 0', 2, '#dda597') + inked('M-30 6C-24 -4 -16 -8 -10 -9C0 -18 22 -15 25 0C27 9 20 12 8 12H-18C-24 12 -30 10 -30 6z', c || '#a68a6d', 1.7) + inked(elp(-12, -9, 5.5, 6), '#dda597', 1.3, .1) + eye(-20, 0, 1.6) + pen('M-30 5L-37 2M-30 6L-38 7M-14 12v3h-5M12 12v3h-6M4 -2Q2 8 12 10', 1.2));
+  const cup = (x, y) => inked(`M${x} ${y}h16l-2 14q-6 3 -12 0z`, '#fffaf0', 1.4) + pen(`M${x + 16} ${y + 3}q6 1 1 7`, 1.6) + raw(`M${x + 1} ${y + 1}h14l-.5 4h-13z`, '#5a3a24');
+  const paramecium = (x, y, s, c, a) => `<g transform="translate(${R(x)} ${R(y)}) rotate(${a}) scale(${s})">` + pen(rep(12, k => { const t = k * .524; return `M${R(Math.cos(t) * 14, 1)} ${R(Math.sin(t) * 6, 1)}L${R(Math.cos(t) * 17.5, 1)} ${R(Math.sin(t) * 9, 1)}`; }), .9) + `<path d="M-14 0C-13 -7 4 -8 13 -4C16 -1 15 3 11 5C2 8 -13 7 -14 0z" fill="${tone(c)}" stroke="${INK}" stroke-width="1.3"/>` + pen('M-7 -4Q0 0 3 3', 1) + '<ellipse cx="4" cy="-1" rx="3.5" ry="2.2" fill="#7a5a86"/></g>';
+  const hen = (x, y, s) => at2(x, y, s, pen('M-3 20V30M-7 31H1M8 20V30M4 31H12', 2, '#d08a34') + inked('M-30 -12C-24 -10 -22 -4 -15 -4C-8 -6 2 -6 8 -18C10 -28 24 -28 24 -17C25 -6 26 6 18 15C8 25 -14 24 -22 12C-26 4 -29 -4 -30 -12z', '#b9683a', 1.9) + inked('M11 -25C9 -31 14 -33 15 -29C17 -34 21 -32 20 -28C24 -30 26 -26 22 -23z', '#c4392b', 1.2) + inked('M24 -18L32 -15L24 -13z', '#e0a13c', 1.2) + inked('M23 -12C27 -9 25 -4 22 -7z', '#c4392b', 1, .1) + eye(18, -18, 1.7) + inked('M-16 2C-8 -2 4 0 7 6C0 13 -12 13 -16 2z', '#93502c', 1.4) + pen('M-10 4Q-4 9 2 7', 1));
+  const cow = (x, y, s) => at2(x, y, s, pen('M40 -20C52 -18 48 6 52 14', 3) + [-26, -12, 22, 34].map(q => inked(`M${q} 8h8l-1 26h-7z`, '#c79a6b', 1.5)).join('') + inked('M-34 -18C-24 -28 32 -26 40 -20C47 -8 44 8 38 14C22 20 -20 20 -30 12C-36 4 -37 -10 -34 -18z', '#c79a6b', 1.9) + inked('M-32 -16C-36 -28 -52 -28 -58 -18C-66 -10 -66 -2 -60 1C-52 4 -42 0 -36 -2z', '#c79a6b', 1.8) + raw('M-66 -8C-68 -2 -64 2 -59 1C-55 -2 -58 -9 -66 -8z', '#e7c6a6') + pen('M-49 -26C-54 -31 -55 -36 -52 -41M-41 -26C-36 -30 -35 -36 -38 -41', 3) + inked('M-40 -22C-34 -28 -28 -26 -27 -22C-31 -18 -36 -18 -40 -22z', '#b58457', 1.3) + eye(-53, -14, 1.9));
+  const hopper = (x, y, s, c) => at2(x, y, s, pen('M2 2L10 -11L15 7M-6 3L-9 9M-1 3L-2 9M-13 -4L-19 -13M-12 -5L-15 -14', 1.5) + inked('M-15 0C-15 -6 -9 -7 -6 -5C4 -8 14 -3 19 1C12 5 -8 6 -15 0z', c, 1.4) + eye(-11.5, -2, 1.2));
+  Object.assign(SCENE_ART, {
+    pinepol(f, g, c) {
+      const d = c.i.dist, x = [84, 66, 50, 36, 26][d], q = [.96, .84, .7, .55, .42][d];
+      return desk(196, '#c3c98d') + pine(x, 200, 130 * q) + rep(3, k => oval(x - 10 * q + k * 10 * q, 200 - 96 * q + (k % 2) * 14, 3.6 * q + .6, 5 * q, '#e3b13c')) + inked('M172 108C158 104 142 112 128 118L130 124C146 120 160 118 172 120z', '#8f6a48', 1.5) + pen('M160 106L152 92M150 109L140 98M166 120L158 134M144 118L138 132', 2.4, '#4f8049') + cone(132, 138, 1.05) + rep(3 + f * 26, k => mv('m-float', k * 2, oval(x + 8 + (k * 29) % Math.max(10, 124 - x), 84 + (k * 19) % 62, 1.7, 1.7, '#dca52e'))) + rep([0, 2, 4][c.i.wind], k => pen(`M${20 + k * 26} ${52 + (k % 2) * 13}h26q8 0 7 -6t-8 -4`, 1.6, '#9a9484'));
+    },
+    pineseed(f, g, c) {
+      const n = Math.round(f * 10), sp = (x, y) => mv('m-sway', x, pen(`M${x} ${y}q-1 -12 0 -22`, 2.2, '#7a9a4a') + pen(`M${x} ${y - 22}l-9 -8M${x} ${y - 22}l-5 -12M${x} ${y - 22}l0 -14M${x} ${y - 22}l5 -12M${x} ${y - 22}l9 -8`, 1.7, '#4f8049'));
+      return box(20, 42, 52, 74, 5, '#dfe7e4') + pen('M20 66H72M64 50V60M64 74V90', 1.7) + rep(c.i.cold * 3, k => pen(`M${28 + (k % 3) * 13} ${78 + Math.floor(k / 3) * 13}m-4 0h8m-6 -3.5l4 7m0 -7l-4 7`, 1.1, '#5b93ad')) + rep(c.i.cold ? 4 : 0, k => oval(30 + k * 10, 60, 3.4, 2.2, '#8a5a2f')) + inked('M22 176L160 174L152 206H30z', '#bd6b43', 1.8) + raw('M24 176Q90 168 158 175L156 184H27z', '#6b4a2e') + pen('M24 176Q90 168 158 175', 1.4) + rep(10, k => { const x = 34 + k * 12.5, y = 174 + (k % 2) * 3; return k * 7 % 10 < n ? sp(x, y) : oval(x, y, 3.8, 2.6, '#a87440'); }) + thermo(150, 62, 58, (c.i.temp + .6) / 3);
+    },
+    melonbee(f, g, c) {
+      const sky = c.i.sky, n = [0, 2, 4, 7][c.i.hive], m = Math.round(f * 4);
+      let s = sky === 2 ? sunny(146, 56, 11) : cloud(136, 58, .9, sky ? '#fffaf0' : '#b9bdb8') + rep(sky ? 0 : 6, k => drop(116 + k * 8, 72 + (k % 2) * 9));
+      s += desk(182, '#b99767') + (c.i.hive ? inked('M20 180V152H50V180z', '#d9a95a', 1.6) + inked('M17 152L22 144H48L53 152z', '#b8763c', 1.5) + pen('M20 166H50M30 175H40', 1.4) : '') + pen('M24 192C54 178 72 198 98 186S146 180 168 190', 3, '#5f8440');
+      s += [[60, 176, -18], [92, 176, 12], [128, 172, -8], [156, 178, 20]].map(([x, y, a]) => `<g transform="rotate(${a} ${x} ${y})">${inked(`M${x} ${y + 9}C${x - 16} ${y + 6} ${x - 15} ${y - 7} ${x - 7} ${y - 6}C${x - 6} ${y - 15} ${x + 6} ${y - 15} ${x + 7} ${y - 6}C${x + 15} ${y - 7} ${x + 16} ${y + 6} ${x} ${y + 9}z`, '#7a9a4a', 1.4)}${pen(`M${x} ${y + 8}V${y - 8}M${x} ${y + 3}l-8 -5M${x} ${y + 3}l8 -5`, .9)}</g>`).join('');
+      s += [[76, 164], [110, 160], [144, 162]].map(([x, y]) => rep(5, k => oval(x + 6 * Math.cos(k * 1.257), y + 6 * Math.sin(k * 1.257), 3.6, 3.6, '#edc145')) + oval(x, y, 2.4, 2.4, '#c9782c')).join('');
+      s += rep(m, k => { const x = 46 + k * 34, y = 198 + (k % 2) * 3; return inked(elp(x, y, 14, 9.5), '#5f8d44', 1.6) + pen(`M${x - 8} ${y - 7}q-4 7 0 14M${x} ${y - 9}q-2 9 0 18M${x + 8} ${y - 7}q4 7 0 14`, 1.8, '#33552f'); });
+      return s + rep(sky ? n : Math.ceil(n / 3), k => bee(62 + (k * 41) % 92, 92 + (k * 2 % 5) * 12, .8));
+    },
+    poltube(f) {
+      const L = 8 + 52 * f;
+      return inked(elp(90, 124, 74, 74), '#fbf5e2', 2.6) + pen(elp(90, 124, 68, 68), 1) + [[52, 86, .3], [104, 74, .9], [46, 134, -.2], [96, 124, .5], [74, 172, -.5], [132, 104, 1.5]].map(([x, y, a], k) => {
+        const l = L * (.72 + (k * 7 % 5) / 14), X = x + Math.cos(a) * l, Y = y + Math.sin(a) * l, d = `M${x} ${y}Q${R(x + Math.cos(a - .5) * l * .5, 1)} ${R(y + Math.sin(a - .5) * l * .5, 1)} ${R(X, 1)} ${R(Y, 1)}`;
+        return pen(d, 6.6) + pen(d, 3.8, '#efd9a0') + oval(X, Y, 1.5, 1.5, '#7a5a86') + inked(elp(x, y, 9, 8.5), '#dca53e', 1.5) + pen(`M${x - 4} ${y - 3}h.1M${x + 3} ${y - 4}h.1M${x} ${y + 2}h.1M${x - 4} ${y + 4}h.1M${x + 5} ${y + 2}h.1`, 1.7);
+      }).join('');
+    },
+    react(f, g, c) {
+      const hand = (x, m) => `<g transform="translate(${x} 184) scale(${m} 1)">${inked('M-12 26L-8 0C-6 -9 7 -9 8 0L6 28z', '#c98f63', 1.7)}${pen('M-6 -1h13M-7 6h13', 1.1)}</g>`;
+      let s = raw('M8 34H172V136H8z', '#dfe6dc') + raw('M74 74H102L150 136H28z', '#a39a8c') + pen('M74 74L28 136M102 74L150 136M88 82V92M88 102V116M8 74H172', 1.4) + rep(3, k => tree(18 + k * 12, 80, 26 + k * 5, '#6a9250'));
+      s += inked('M136 44h20v46h-20z', '#4a4a48', 1.6) + oval(146, 54, 6, 6, '#d9432f') + oval(146, 67.5, 5, 5, '#6b624f') + oval(146, 81, 5, 5, '#55664c') + pen('M146 90V122', 3) + box(8, 136, 164, 80, 0, '#6f5b49');
+      s += pen('M62 214A34 34 0 1 1 118 214', 10.5) + pen('M62 214A34 34 0 1 1 118 214', 7, '#46403b') + pen('M90 202L62 190M90 202L118 190', 6) + oval(90, 202, 12, 9.5, '#5a524b') + hand(56, 1) + hand(124, -1);
+      return s + rep(c.i.caf, k => cup(14 + k * 20, 142)) + rep(c.i.alc, k => inked(`M${152 - k * 18} 140h12l-1.5 20h-9z`, '#fffaf0', 1.3, .1) + raw(`M${153.5 - k * 18} 146h9.5l-1 13h-7.5z`, '#dca13e')) + clock(28, 188, 14, c.o ? f * 11 : 0);
+    },
+    axon(f, g, c) {
+      const w = [4, 7, 11, 16][c.i.dia], den = 'M44 78L18 56M40 88L12 84M46 98L22 118M56 74L52 46M28 64L24 48M20 84L14 98M34 108L34 124M53 58L42 48', ax = 'M70 96C92 108 82 132 104 146S136 172 142 180', end = 'M142 180L160 172M142 180L164 188M142 180L150 204';
+      let s = pen(den, 5.5) + pen(den, 3, '#d9a8b8') + inked('M38 74C46 64 66 66 72 78C80 88 72 104 60 106C44 106 32 90 38 74z', '#d9a8b8', 1.9) + oval(56, 87, 9, 8, '#7a5a86') + pen(ax, w + 2.6) + pen(ax, w, '#e6c2cc');
+      if (c.i.mye) s += [[82, 108, 62], [88, 128, 70], [104, 146, 38], [124, 162, 42]].map(([x, y, a]) => `<g transform="rotate(${a} ${x} ${y})">${box(x - 9, y - w / 2 - 4, 18, w + 8, 6, '#efd58c')}</g>`).join('');
+      s += pen(end, 4.6) + pen(end, 2.4, '#d9a8b8') + oval(162, 171, 4, 4, '#d9a8b8') + oval(166, 189, 4, 4, '#d9a8b8') + oval(151, 206, 4, 4, '#d9a8b8');
+      s += mv('m-float', 1, `<path d="M122 103l-10 14h7l-4 13l12 -16h-7z" fill="#f0b43c" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`);
+      return s + inked('M18 174h70v26h-70z', '#fffaf0', 1.5) + pen('M24 194h58M24 194v-4M38.5 194v-3M53 194v-4M67.5 194v-3M82 194v-4', 1.1) + raw(`M24 180h${R(c.o ? 3 + 55 * f : 0)}v6h${R(c.o ? -3 - 55 * f : 0)}z`, '#c98a2c');
+    },
+    pupil(f, g, c) {
+      const r = c.o ? 3.2 * c.o.pd : 15, a = c.i.age, L = c.i.lux;
+      const iris = rep(18, k => { const t = k * .349, q = Math.min(29, r + 3); return `M${R(Math.cos(t) * q, 1)} ${R(Math.sin(t) * q - 1, 1)}L${R(Math.cos(t) * 29, 1)} ${R(Math.sin(t) * 29 - 1, 1)}`; });
+      const rays = rep(L * 2, k => { const t = k * .785, l = 16 + L * 3; return `M${R(Math.cos(t) * 14, 1)} ${R(Math.sin(t) * 14, 1)}L${R(Math.cos(t) * l, 1)} ${R(Math.sin(t) * l, 1)}`; });
+      return at2(90, 134, 1, inked('M-74 4C-50 -34 40 -42 74 2C44 38 -44 40 -74 4z', '#fdf8ec', 2.2) + inked(elp(0, -1, 31, 31), '#8a5a34', 1.9) + pen(iris, 1, '#5e3a20') + `<circle cx="0" cy="-1" r="${R(r, 1)}" fill="#241d1a"/><ellipse cx="-9" cy="-12" rx="4.5" ry="3.5" fill="#fffdf6"/>` + pen('M-74 4C-50 -34 40 -42 74 2', 3.4) + pen('M-58 -16l-7 -9M-40 -27l-5 -10M-18 -33l-2 -11M6 -34l2 -11M30 -29l5 -10M52 -18l8 -8', 2) + pen('M-66 -30C-36 -56 34 -58 68 -32', 5, a > 1 ? '#a9a196' : '#33291f') + (a ? pen(rep(a * 2, k => `M${66 - k * 3} ${16 + k * 6}q8 3 12 ${8 + k}`), 1.3) + pen('M-50 34Q-10 50 40 36', 1.3) : '')) + at2(142, 58, 1, pen(rays, 1.8, '#d9962e') + inked('M-6 9C-14 2 -10 -11 0 -11S14 2 6 9z', mix('#e9e0c8', '#f8cf4e', L / 4), 1.7) + inked('M-5 9h10v6h-10z', '#8c8578', 1.4));
+    },
+    noise(f, g, c) {
+      const bad = c.o ? Math.round(c.o.dmg / 100 * 16) : 0, n = c.i.db + 1;
+      let s = box(12, 46, 44, 58, 5, '#5a524b') + oval(34, 64, 9, 9, '#cfc4ae') + oval(34, 64, 3.5, 3.5, '#4a433d') + oval(34, 87, 12, 12, '#cfc4ae') + oval(34, 87, 5, 5, '#4a433d') + rep(n, k => mv('m-float', k * 3, pen(`M${66 + k * 14} ${62 - k * 4}q${9 + k * 2} ${14 + k * 4} 0 ${28 + k * 8}`, 1.6 + n * .5, '#c65f3c')));
+      s += raw('M8 178H172V216H8z', '#e6bfae') + pen('M8 178H172M8 200H172', 1.5);
+      for (let k = 0; k < 16; k++) {
+        const x = 17 + k * 9.7, hurt = (k * 7 + 3) % 16 < bad;
+        s += `<path d="M${R(x - 4, 1)} 196V${hurt ? 164 : 158}q4 -5 8 0V196z" fill="${hurt ? '#b9a895' : '#dd9a86'}" stroke="${INK}" stroke-width="1.1"/><ellipse cx="${R(x, 1)}" cy="184" rx="2" ry="3" fill="#7a5a86"/>` + pen(hurt ? `M${R(x - 2, 1)} 162q-3 -4 -7 -2M${R(x + 1, 1)} 161q4 -5 8 0` : `M${R(x - 2.5, 1)} 156l-1.5 -15M${R(x, 1)} 155v-18M${R(x + 2.5, 1)} 156l1.5 -15`, hurt ? 1.1 : 1.5);
+      }
+      return s + clock(150, 60, 14, [1, 4, 8][c.i.hr]);
+    },
+    gluc(f, g, c) {
+      const wall = 'M8 124Q50 114 90 124T172 122M8 202Q50 192 90 200T172 200';
+      return inked('M20 78h52q-4 24 -26 24t-26 -24z', '#8fb4bd', 1.7) + inked('M22 78C24 62 38 66 42 58C52 58 54 66 60 66C68 66 72 72 70 78z', '#fffdf6', 1.6) + pen('M34 72l3 -2M44 68l3 2M54 73l3 -2M44 76h3', 1) + clock(142, 76, 19, [0, .5, 1, 2, 3][c.i.t]) + raw('M8 124Q50 114 90 124T172 122V200Q130 208 90 200T8 202z', '#efb9a6') + pen(wall, 5) + pen(wall, 2.6, '#cf6a58') + rep(7, k => { const x = 24 + k * 23, y = 142 + (k * 29) % 42; return mv('m-swim', k * 3, inked(elp(x, y, 10, 7), '#c9402f', 1.4) + raw(elp(x, y, 4.5, 2.8), '#a5301f')); }) + rep(c.o ? c.o.glu / 14 : 7, k => mv('m-float', k * 2, hexa(16 + (k * 43) % 150, 132 + (k * 31) % 60, 4, '#f0bf45')));
+    },
+    thyro(f, g, c) {
+      return inked('M36 216C36 186 58 178 74 172V148H106V172C122 178 144 186 144 216z', '#8fb4bd', 1.9) + inked('M72 176C78 188 102 188 108 176L105 146H75z', '#c98f63', 1.6) + head(90, 112, 1.65) + at2(90, 170, .8 + (c.o ? g : .15) * .75, inked('M-3 -2C-6 -14 -17 -15 -18 -4C-19 8 -10 13 -4 6Q0 3 4 6C10 13 19 8 18 -4C17 -15 6 -14 3 -2z', '#b5443a', 1.6)) + inked('M12 46h30l3 38h-36z', '#fffaf0', 1.6) + pen('M12 52h30', 1.3) + rep((c.i.iod + 1) * 2, k => hexa(19 + (k % 4) * 6, 62 + Math.floor(k / 4) * 9, 2.8, '#7a5a86')) + (c.i.pill ? inked('M138 50C132 44 142 36 148 42L162 56C168 62 158 71 152 65z', '#fffaf0', 1.6) + raw('M151 45L162 56C168 62 158 71 152 65L145 57z', '#c65f3c') + pen('M151 45L145 57', 1.3) : '');
+    },
+    aadiet(f, g, c) {
+      const z = c.i.src, q = .8 + .55 * f, corn = (x, y) => at2(x, y, 1, inked('M0 -24C10 -18 10 8 0 16C-10 8 -10 -18 0 -24z', '#eab93e', 1.6) + pen('M-5 -12H5M-7 -4H7M-7 4H7M-3 -20V12M3 -20V12', .9) + inked('M0 18C-16 14 -14 -4 -12 -10C-6 -2 -2 6 0 18C2 6 6 -2 12 -10C14 -4 16 14 0 18z', '#7a9a4a', 1.5)), soy = (x, y) => rep(6, k => oval(x + (k % 3) * 11 - 11, y - Math.floor(k / 3) * 9 + 8, 6, 5, '#e6cf96'));
+      return [corn(40, 76) + corn(70, 78), soy(60, 76) + soy(40, 90), corn(38, 76) + soy(76, 80), egg(42, 100, 38, '#f3e3c8') + egg(76, 101, 36, '#e9c9a0')][z] + inked('M118 58h40v42h-40z', '#fffaf0', 1.6) + raw(`M119 ${R(99 - (c.i.pct + 1) * 9.5)}h38V99h-38z`, '#c98a5c') + pen('M118 90h6M118 80h6M118 70h6', 1.1) + desk(202) + inked('M32 190H148L142 204H38z', '#8c9a98', 1.6) + inked('M28 184H152V190H28z', '#cfd6d2', 1.5) + rat(86, 184 - 15 * q * 1.15, q * 1.15);
+    },
+    hydro(f, g, c) {
+      const cut = c.o ? Math.round(c.o.free / 100 * 14) : 0, cols = ['#c65f3c', '#5b93ad', '#dca53e', '#7a9a4a', '#7a5a86'], P = k => { const r = Math.floor(k / 5), q = k % 5; return [r % 2 ? 122 - q * 16 : 58 + q * 16, 152 + r * 14 + (q % 2) * 3]; };
+      return desk(208) + raw('M43 146Q90 156 137 146C140 180 118 196 90 196S40 180 43 146z', '#dbe7dc') + pen('M76 58V96C54 104 42 124 42 146C42 178 62 196 90 196S138 178 138 146C138 124 126 104 104 96V58', 2.2) + pen(elp(90, 57, 17, 3.5), 1.5) + pen('M43 146Q90 156 137 146', 1.2) + pen('M54 130Q58 116 66 110', 2, '#fffdf6') + rep(14, k => { const a = P(k), b = P(k + 1); return ((k + 1) * 5) % 14 < cut ? '' : pen(`M${a}L${b}`, 2); }) + rep(15, k => oval(P(k)[0], P(k)[1], 4.3, 4.3, cols[k % 5])) + rep(c.i.temp + 1, k => flame(90 + (k - c.i.temp / 2) * 20, 214, .5 + c.i.temp * .08)) + thermo(156, 66, 84, [.5, .7, .97][c.i.temp]) + clock(26, 64, 14, [0, 2, 4, 8, 16][c.i.hr]);
+    },
+    denat(f, g, c) {
+      const T = c.i.temp, w = c.o ? f : 0, coil = 'M72 140c10 -14 22 2 10 8s-14 10 0 12s18 -10 10 -18', loose = 'M66 126q8 8 14 0t14 2M68 150q9 -8 16 1t14 -2M66 172q8 7 15 0t15 1', d = w < .5 ? coil : loose;
+      return desk(204) + egg(28, 156, 36, '#e9c9a0') + inked('M10 186L15 180L20 186L25 180L30 186L34 181C36 200 10 202 10 186z', '#e9c9a0', 1.5) + tube(60, 60, 46, 134, .66, mix('#eadf9e', '#fffdf6', w)) + rep(w > .3 ? 4 + w * 14 : 0, k => oval(67 + (k * 13) % 32, 112 + (k * 23) % 64, 3.4 + k % 2, 2.8, '#fffaf0')) + pen(d, 4.2) + pen(d, 2.2, '#c65f3c') + rep(Math.ceil(T / 1.5), k => flame(74 + k * 10, 213, .42)) + thermo(150, 62, 100, (T + .6) / 4.8) + strip(114, 92, [2, 7, 12][c.i.ph]);
+    },
+    altitude(f, g, c) {
+      const red = mix('#8d6a86', '#cf3f2f', c.o ? Math.max(0, (c.o.sat - 45) / 55) : .8), [x, y] = [[24, 144], [52, 104], [80, 84], [117, 63]][c.i.alt];
+      return raw('M8 34H172V160H8z', '#dbe6e4') + inked('M8 156L46 112L62 122L104 56L132 100L144 92L172 132V162H8z', '#a99a82', 1.8) + inked('M104 56L88 82L98 78L104 88L112 76L120 82z', '#fffdf6', 1.4) + pen('M46 112L52 126M62 122L70 136M132 100L126 116', 1.2) + at2(x, y, 1, pen('M0 -3V4M0 4L-4 12M0 4L5 11M0 -1L6 3', 3.4) + oval(0, -8, 4.6, 4.6, '#c98f63') + pen('M7 -6V12', 1.5) + inked('M-7 -4h5v8h-5z', '#c65f3c', 1.1)) + raw('M8 164H172V216H8z', '#f1c4b4') + pen('M8 164H172M8 211H172', 4) + pen('M8 164H172M8 211H172', 2, '#cf6a58') + rep(c.o ? c.o.hb / 1.6 : 9, k => { const X = 20 + (k % 6) * 27 + (Math.floor(k / 6) % 2) * 8, Y = 177 + Math.floor(k / 6) * 17; return mv('m-swim', k * 3, inked(elp(X, Y, 9.5, 6.5), red, 1.3) + raw(elp(X, Y, 4, 2.4), mix(red, '#3a2320', .22))); });
+    },
+    amylase(f, g, c) {
+      const w = c.o ? f : 0, pairs = Math.round(w * 5);
+      return desk(200) + tube(24, 58, 38, 136, .7, mix('#3b4180', '#dca13e', Math.min(1, w * 1.15))) + thermo(84, 62, 96, (c.i.temp + .5) / 5) + strip(112, 66, [2, 4, 7, 9][c.i.ph]) + inked('M100 126H168V194H100z', '#fffaf0', 1.6) + (pairs < 5 ? pen(`M110 140h${(5 - pairs) * 9.5}`, 1.6) : '') + rep(6 - pairs, k => hexa(110 + k * 9.5, 140, 4.2, '#7f86c4')) + rep(pairs, k => { const x = 110 + (k % 3) * 20, y = 160 + Math.floor(k / 3) * 17; return pen(`M${x} ${y}h9`, 1.6) + hexa(x, y, 4.2, '#eab03a') + hexa(x + 9, y, 4.2, '#eab03a'); });
+    }
+  });
+  const reeds = (n, y, c) => rep(n, k => mv('m-sway', k * 3, tuftA(14 + k * 160 / n, y + (k % 3) * 4, 26 + (k * 7) % 14, c)));
+  const rice = (x, y, h, ripe) => mv('m-sway', x, tuftA(x, y, h, ripe === 2 ? '#b8a040' : '#7a9a4a', 2) + (ripe ? pen(`M${x + 1} ${y - h - 4}q9 -4 11 6`, 1.4, '#8a7a34') + rep(4, k => oval(x + 4 + k * 2.6, y - h - 5 + k * 2, 1.7, 2.6, '#dcae48')) : ''));
+  const ape = (a, b, r) => oval(122.5, 124, r, r, b) + oval(145.5, 124, r, r, b) + inked(elp(134, 123, 11, 11.5), a, 1.5) + inked('M125 124C124 117 132 115 134 119C136 115 144 117 143 124C143 132 125 132 125 124z', b, 1.1, .1) + eye(130.5, 122, 1.2) + eye(137.5, 122, 1.2) + pen('M130.500 127.500q3.500 2 7 0', 1);
+  const chain = (pts, cols, r) => pen('M' + pts.map(p => p.map(v => R(v, 1)).join(' ')).join('L'), 2) + pts.map((p, k) => oval(p[0], p[1], r || 4.4, r || 4.4, cols(k))).join('');
+  const leafy = (x, y, a, s, c) => `<g transform="translate(${R(x, 1)} ${R(y, 1)}) rotate(${a}) scale(${s})">${inked('M0 0C7 -10 20 -9 27 0C19 8 7 9 0 0z', c, 1.4)}${pen('M-3 0H22M9 0l5 -4M13 0l5 4', .9)}</g>`;
+  Object.assign(SCENE_ART, {
+    catalase(f, g, c) {
+      const v = c.o ? 6 + f * 50 : 0;
+      return desk(202) + raw('M44 154H86L100 186Q102 194 94 195H36Q28 194 30 186z', '#dfe7d2') + rep([1, 2, 4][c.i.liv], k => inked(`M${44 + k * 12} ${182 + (k % 2) * 4}q6 -8 13 -1q2 9 -7 9q-7 0 -6 -8z`, '#8e3f2e', 1.3)) + rep(1 + f * 14, k => mv('m-up', k * 2, oval(42 + (k * 13) % 48, 160 + (k * 11) % 24, 2.2, 2.2, '#fffdf6'))) + pen('M54 102V130L30 186Q27 195 36 196H94Q103 195 100 186L76 130V102', 2.2) + pen('M44 154H86', 1.2) + inked('M52 94h26v12h-26z', '#a3703f', 1.6) + pen('M65 94V74Q65 64 76 64H132Q142 64 142 74V186', 5) + pen('M65 94V74Q65 64 76 64H132Q142 64 142 74V186', 2.4, '#e9f0ea') + raw('M112 172H172V202H112z', '#bcdcd9') + raw(`M130 ${R(106 + v)}H156V190H130z`, '#9cc4c2') + pen('M130 190V104Q130 98 136 98H150Q156 98 156 104V190', 2) + pen('M130 120h6M130 135h4M130 150h6M130 165h4', 1.1) + pen('M112 160V200H170V160M112 172H130M156 172H170', 1.8) + rep(c.i.sub + 1, k => hexa(18 + (k % 3) * 11, 56 + Math.floor(k / 3) * 11, 4.6, '#5b93ad'));
+    },
+    avery(f, g, c) {
+      const n = c.o ? Math.min(40, Math.round(c.o.s / 3)) : 0, e = c.i.enz;
+      return desk(196) + inked(elp(74, 156, 62, 34), '#e3e9e2', 2) + inked(elp(74, 152, 56, 28), '#f0dcae', 1.4) + rep(10, k => { const a = k * 2.4 + 1, r = Math.sqrt((k + .5) / 10); return `<path d="M${R(74 + 48 * r * Math.cos(a) - 3, 1)} ${R(152 + 22 * r * Math.sin(a), 1)}l2 -2l2 1l2 -1l1 2l-1 2h-5z" fill="#b89a6a" stroke="${INK}" stroke-width=".7"/>`; }) + rep(n, k => { const a = k * 2.399, r = Math.sqrt((k + .5) / 41); return oval(74 + 50 * r * Math.cos(a), 152 + 24 * r * Math.sin(a), 3.4, 2.8, '#fffaf0'); }) + `<g transform="rotate(18 134 90)">${tube(122, 44, 24, 84, [.25, .5, .8][c.i.vol], '#cfe0d6')}${rep(3, k => oval(130 + (k % 2) * 8, 116 - k * 7, 2.2, 2.2, '#c98a5c'))}</g>` + (e ? [0, 1].map(k => at2(30 + k * 32, 66 + k * 14, 1.05, inked('M8 -4C4 -4 3 4 8 5C14 6 11 13 3 14C-9 16 -17 8 -15 -2C-14 -13 -2 -17 7 -13C14 -10 13 -4 8 -4z', ['', '#5b93ad', '#7a9a4a', '#c65f3c'][e], 1.7) + pen('M-9 -3q3 -5 7 -4M-8 6q3 3 7 1', 1.1))).join('') : '') + pen(['', 'M46 62q5 -6 10 0t10 0', 'M46 62q5 -6 10 0t10 0t10 0', 'M44 58q7 9 14 0t14 0M44 65q7 -9 14 0t14 0'][e], 2, '#7a5a86');
+    },
+    meselson(f, g, c) {
+      const o = c.o, b = (y, p, q) => p > 1 ? raw(`M57 ${y}q33 5 66 0v${R(3 + p / 8)}q-33 5 -66 0z`, q) + pen(`M57 ${y}q33 5 66 0M57 ${R(y + 3 + p / 8)}q33 5 66 0`, 1.1) : '';
+      const dna = (x, y, a, z) => pen(`M${x} ${y}q5 -8 10 0t10 0`, 2.6, a) + pen(`M${x} ${y}q5 8 10 0t10 0`, 2.6, z), H = '#33496b', Lt = '#dca53e';
+      return raw('M56 66H124V164Q122 206 90 206T56 164z', '#dfeae4') + (o ? b(94, o.light, '#e8b848') + b(124, o.hyb, '#8f8a5c') + b(154, o.heavy, '#3f587e') : '') + pen('M55 48V164Q57 208 90 208T125 164V48', 2.4) + pen(elp(90, 48, 37, 5), 1.8) + pen('M63 60V150', 2.2, '#fffdf6') + pen('M57 68Q90 74 123 68', 1.2) + dna(24, 102, Lt, Lt) + dna(24, 134, H, Lt) + dna(24, 166, H, H) + rep(c.i.gen + 1, k => box(140, 60 + k * 30, 22, 14, 6, '#a9c08a') + pen(`M145 ${67 + k * 30}q3 -4 6 0t6 0`, 1.2));
+    },
+    antibio(f, g, c) {
+      const d = c.i.drug, r = Math.round(1 + f * 5), p = Math.round(g * 9);
+      const pill = q => at2(34, 62, 1.15, `<g transform="rotate(-28)">${box(-18, -8, 36, 16, 8, '#fffaf0')}${raw('M0 -7H10Q17 -7 17 0T10 7H0z', q)}${pen('M0 -8V8', 1.4)}</g>`);
+      return (d ? pill(d === 1 ? '#c65f3c' : '#5b93ad') : '') + clock(148, 62, 15, [0, 2, 4, 8][c.i.t]) + inked('M30 92H146C170 92 172 116 170 146C170 182 166 200 142 200H36C12 200 10 176 10 146C10 112 10 92 30 92z', '#dbe3b4', 2.3) + pen('M32 97H144C164 97 166 118 165 146C165 178 161 195 141 195H37C17 195 15 174 15 146C15 116 16 97 32 97z', 1) + pen('M26 116q8 -9 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0', 2.4, '#33496b') + pen('M26 116q8 9 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0', 2.4, '#33496b') + (d === 1 ? pen('M84 106l12 20M96 106l-12 20', 3, '#c4392b') : '') + rep(r, k => { const x = 24 + (k % 3) * 47, y = 142 + Math.floor(k / 3) * 28; return pen(`M${x} ${y}q5 -5 10 0t10 0t10 0t8 0`, 2.2, '#c65f3c') + oval(x + 18, y - 4, 5.5, 4, '#a98a62') + oval(x + 18, y + 3, 4.1, 3, '#a98a62') + (d === 2 ? pen(`M${x + 12} ${y - 7}l12 13M${x + 24} ${y - 7}l-12 13`, 2.4, '#c4392b') : ''); }) + rep(p, k => oval(30 + (k % 9) * 14.5, 158 + (k % 2) * 27, 3.4, 3.4, '#7a9a4a'));
+    },
+    polysome(f, g, c) {
+      const n = [1, 3, 5, 8][c.i.ribo], m = c.i.copy + 1, hh = 160 / m, out = c.o ? 2 + f * 22 : 0;
+      return rep(m, q => { const y = 44 + hh * (q + .62), dn = Math.min(1, 1.25 / m + .2); return pen(`M14 ${R(y)}q13 -7 26 0t26 0t26 0t26 0t26 0t22 -2`, 3, '#c65f3c') + rep(n, k => { const x = 24 + (k + .5) * 136 / n, L = Math.round((1 + k * 5 / n) * (m > 2 ? .6 : 1)); return chain(Array.from({ length: L + 1 }, (_, j) => [x + (j % 2 ? 4 : 0), y - 9 * dn - j * 6 * dn]), j => ['#7a9a4a', '#dca53e', '#5b93ad'][j % 3], 2.7) + inked(elp(x, y - 5 * dn, 9.5 * dn, 6.5 * dn), '#a98a62', 1.4) + inked(elp(x, y + 5 * dn, 7.5 * dn, 4.5 * dn), '#c4a77a', 1.3); }); }) + rep(out, k => mv('m-float', k * 2, oval(16 + (k * 37) % 150, 200 + (k * 7) % 12, 2.6, 2.6, ['#7a9a4a', '#dca53e', '#5b93ad'][k % 3])));
+    },
+    tissue(f, g, c) {
+      const s = c.o ? Math.min(9, Math.round(c.o.shoot)) : 0, r = c.o ? Math.min(9, Math.round(c.o.root)) : 0;
+      return desk(202) + raw('M44 148H136V192Q135 199 128 199H52Q45 199 44 192z', '#e9dcae') + rep(r, k => pen(`M${90 + (k - (r - 1) / 2) * 7} 152q${(k - (r - 1) / 2) * 3} 16 ${R((k - (r - 1) / 2) * 5)} ${30 + (k % 2) * 8}`, 2.2, '#fffaf0') + pen(`M${90 + (k - (r - 1) / 2) * 7 + .9} 152q${(k - (r - 1) / 2) * 3} 16 ${R((k - (r - 1) / 2) * 5)} ${30 + (k % 2) * 8}`, .8)) + rep(s, k => { const a = (k - (s - 1) / 2) * (s > 5 ? 10 : 14), h = 1 + (k % 3) * .16; return `<g transform="translate(${R(90 + a * .55)} 142) rotate(${R(a)}) scale(${h})">${inked('M-3 0C-10 -16 -9 -34 1 -50C9 -34 8 -16 3 0z', k % 2 ? '#7fa653' : '#94b862', 1.5)}${pen('M0 -2V-42M0 -14l-5 -4M0 -14l5 -4M0 -26l-5 -4M0 -26l5 -4', .9)}</g>`; }) + inked('M68 148C62 138 74 134 80 138C84 130 98 130 102 138C110 134 118 142 112 149C100 155 78 155 68 148z', '#d9cf9a', 1.7) + pen('M42 72V192Q43 202 53 202H127Q137 202 138 192V72', 2.4) + inked('M38 58H142V74H38z', '#5b93ad', 1.8) + pen('M52 59V73M66 59V73M80 59V73M94 59V73M108 59V73M122 59V73', 1) + pen('M49 86V136', 2.2, '#fffdf6') + rep(c.i.aux + 1, k => drop(18, 96 + k * 18, '#c98a5c')) + rep(c.i.cyt + 1, k => drop(158, 96 + k * 18, '#7a9a4a'));
+    },
+    insulin(f, g, c) {
+      const b = c.i.bac, n = Math.round(f * 12), cells = 3 + c.i.hr * 2;
+      const bug = (x, y, a, s) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${box(-17, -8, 34, 16, 8, '#a9c08a')}${pen('M-10 1q4 -6 7 0t7 -1', 1.3)}${b ? `<circle cx="9" cy="0" r="3.8" fill="none" stroke="#c65f3c" stroke-width="2.2"/>` : ''}</g>`;
+      return desk(206) + raw('M30 114H116V194Q115 200 108 200H38Q31 200 30 194z', '#ecdca6') + rep(cells, k => bug(46 + (k * 29) % 58, 126 + (k * 17) % 64, (k * 47) % 180, .62)) + rep(n, k => mv('m-float', k, oval(38 + (k * 31) % 72, 122 + (k * 23) % 72, 2.6, 2.6, '#7a5a86'))) + pen('M28 82V194Q29 204 38 204H108Q117 204 118 194V82', 2.4) + inked('M22 74H124V84H22z', '#8c9a98', 1.7) + pen('M73 74V56M66 56h14M73 84V188M58 188H88M58 152H88', 2) + pen('M30 114Q73 120 116 114', 1.2) + bug(148, 62, -14, 1.05) + inked('M134 150V136H160V150Q166 152 166 160V204H128V160Q128 152 134 150z', '#e9f0ea', 1.8, .1) + raw(`M129 ${R(203 - 40 * (c.o ? f : 0))}H165V203H129z`, '#c9a9d0') + inked('M132 126H162V137H132z', '#7a5a86', 1.5);
+    },
+    resist(f, g, c) {
+      const bad = c.o ? Math.round(c.o.res / 10) : 0, d = c.i.dose;
+      return desk(188, '#b9a46c') + rep(7, k => rice(18 + k * 24, 206 - (k % 2) * 5, 70 + (k * 13) % 22, 0)) + rep(d * 9, k => oval(64 + (k * 23) % 100, 50 + (k * 17) % 44, 1.6, 1.6, '#8c9a98')) + (d ? inked('M14 58Q14 52 20 52H34Q40 52 40 58V88H14z', '#5b93ad', 1.7) + inked('M20 52V44H34V52z', '#3f4a58', 1.4) + pen('M34 47H50L56 54', 3) : '') + rep(10, k => { const x = 26 + (k % 5) * 32 + (k > 4 ? 6 : 0), y = k > 4 ? 184 : 134 + (k % 2) * 14; return hopper(x, y, .82, (k * 7 + 2) % 10 < bad ? '#c65f3c' : '#8db556'); });
+    },
+    hens(f, g, c) {
+      const n = c.o ? Math.round((c.o.egg - 100) / 14) : 3;
+      return desk(184, '#d3bd86') + pen('M8 118H172M8 150H172M28 104V186M60 104V186M156 104V186M124 104V120', 3, '#b08a5c') + hen(86, 128, 1.45) + pen('M22 176l12 6M30 190l14 -4M140 178l14 4', 1.3, '#a98a4a') + inked('M28 188Q90 200 156 186Q152 214 92 214T28 188z', '#c99f5a', 1.7) + pen('M36 198q12 -5 22 2M66 206q14 -6 28 0M104 205q14 -8 30 -4M40 206l16 2M120 198l18 -2', 1.2) + rep(n, k => { const r = k < 8 ? 0 : 1, x = r ? 50 + (k - 8) * 13.5 : 40 + k * 14; return egg(x, 197 - r * 11, 17, k % 3 ? '#f0d6b4' : '#fbeedd'); });
+    },
+    speciate(f, g, c) {
+      const b = c.i.bar, A = '#c98a5c', B = mix('#c98a5c', '#4f7fa0', c.o ? Math.min(1, f * 1.6) : 0), y = c.i.yr;
+      let s = raw('M8 34H172V120H8z', '#e2ebe2') + box(8, 118, 164, 98, 0, '#b8c98a');
+      if (b === 1) s += raw('M78 118C70 142 100 156 84 180C78 194 82 206 80 216H112C114 196 108 186 116 168C122 148 96 138 104 118z', '#8fc0cc') + pen('M78 118C70 142 100 156 84 180C78 194 82 206 80 216M112 216C114 196 108 186 116 168C122 148 96 138 104 118', 1.7) + pen('M88 134q5 -3 9 0M96 158q5 -3 9 0M92 188q5 -3 9 0', 1.3);
+      if (b === 2) s += [[98, 122], [88, 150], [101, 180], [90, 212]].map(([x, y]) => inked(`M${x - 29} ${y}L${x - 13} ${y - 24}L${x - 8} ${y - 21}L${x + 3} ${y - 46}L${x + 15} ${y - 22}L${x + 19} ${y - 25}L${x + 29} ${y}z`, '#a99a82', 1.7) + inked(`M${x + 3} ${y - 46}l-7 15l5 -2l4 4l5 -5z`, '#fffdf6', 1.2) + pen(`M${x - 13} ${y - 24}l4 10M${x + 15} ${y - 22}l-3 9`, 1.1)).join('');
+      s += tree(24, 124, 40, '#6a9250') + tree(156, 124, 44, '#5f8d50') + rat(32, 148, .48, A) + rat(34, 190, .48, A) + rat(148, 150, .48, B) + rat(146, 192, .48, B);
+      return s + sand(16, 42, y + 1) + (b ? '' : rat(88, 170, .48, A));
+    },
+    molclock(f, g, c) {
+      const n = c.o ? Math.min(14, Math.round(f * 13) + (c.o.d > 0 ? 1 : 0)) : 0, h = 10 + c.i.my * 9, cols = ['#5b93ad', '#dca53e', '#7a9a4a', '#c9b18a'], P = q => Array.from({ length: 14 }, (_, k) => [18 + k * 11, q + (k % 2 ? 4 : -4)]);
+      const top = 116 - h - 8;
+      return pen(`M90 ${top - 12}V${top}M46 116V${top + 8}Q46 ${top} 56 ${top}H124Q134 ${top} 134 ${top + 8}V116`, 5.4) + pen(`M90 ${top - 12}V${top}M46 116V${top + 8}Q46 ${top} 56 ${top}H124Q134 ${top} 134 ${top + 8}V116`, 2.8, '#a98a62') + oval(90, top - 13, 5, 5, '#c98a5c') + inked('M36 126a10 10 0 1 1 20 0q0 8 -10 8t-10 -8z', '#c98f63', 1.5) + eye(43, 125, 1.2) + eye(50, 125, 1.2) + [ape('#6b4a35', '#a98062', 4), ape('#b98d5a', '#e8c9a4', 5), rat(134, 127, .48), hen(134, 122, .5), hopper(134, 126, .95, '#8db556')][c.i.my] + chain(P(158), k => cols[k % 4]) + rep(14, k => (k * 5 + 2) % 14 < n ? '' : pen(`M${18 + k * 11} ${k % 2 ? 168 : 160}v${k % 2 ? 22 : 22}`, .9, '#a99c88')) + chain(P(192), k => (k * 5 + 2) % 14 < n ? '#c4392b' : cols[k % 4]);
+    },
+    c14(f, g, c) {
+      const n = c.o ? Math.round(c.o.pct / 100 * 24) : 24, q = c.i.mass ? 1.12 : .72, bone = 'M-52 -4C-66 -20 -46 -30 -38 -18C-34 -9 30 -9 36 -18C44 -30 64 -20 52 -4C64 10 46 24 36 12C28 5 -32 5 -38 12C-48 24 -66 12 -52 -4z';
+      return box(8, 128, 164, 88, 0, '#cdb083') + pen('M8 148Q60 142 100 150T172 146M20 206h22M124 208h28', 1.1, '#a98a62') + at2(88, 178, q, inked(bone, '#f3e8cd', 2 / q)) + rep(24, k => { const x = 88 + q * (-34 + (k % 8) * 9.6), y = 175 + q * (-5 + Math.floor(k / 8) * 4.6); return k * 7 % 24 < n ? oval(x, y, 2.3 * q + .3, 2.1 * q + .3, '#c65f3c') : `<circle cx="${R(x, 1)}" cy="${R(y, 1)}" r="1" fill="#b8a888"/>`; }) + inked('M92 48H162V98H92z', '#8c9a98', 1.8) + inked('M99 55H155V80H99z', '#fffaf0', 1.4, .1) + pen('M106 76A24 24 0 0 1 148 76', 1.3) + pen(`M127 79L${R(127 - 19 * Math.cos(.35 + 2.4 * (c.o ? g : 0)), 1)} ${R(79 - 19 * Math.sin(.35 + 2.4 * (c.o ? g : 0)), 1)}`, 2.2, '#c4392b') + oval(110, 89, 4, 4, '#c65f3c') + oval(144, 89, 4, 4, '#3f4a58') + pen('M92 78C68 78 74 104 66 116', 2.6) + `<g transform="rotate(24 62 126)">${box(56, 112, 13, 32, 4, '#5a524b')}</g>` + sand(20, 60, c.i.yr + 1);
+    },
+    fossilize(f, g, c) {
+      const e = c.i.env, v = c.o ? f : .5, m = Math.round(2 + v * 7), depth = c.i.bury;
+      const lay = [['#a9cfd0', '#8f7f62', '#75664f', '#5d503f'], ['#f0dfb4', '#e3c98f', '#d3b276', '#bf9b62'], ['#dfe8d6', '#8a6a48', '#735539', '#5c432d']][e];
+      let s = box(8, 34, 164, 180, 0, lay[0]) + (e === 0 ? pen('M20 62q6 -5 12 0t12 0M110 76q6 -5 12 0t12 0M60 92q6 -5 12 0t12 0', 1.4, '#5b8f9a') : e === 1 ? sunny(142, 62, 11) + pen('M20 104q14 -12 28 0', 1.4) : rep(5, k => tuftA(24 + k * 32, 114, 18 + (k % 2) * 6, '#6a9250')) + rep(4, k => drop(34 + k * 34, 52 + (k % 2) * 12)));
+      s += box(8, 112, 164, 102, 0, lay[1]) + box(8, 146, 164, 68, 0, lay[2]) + box(8, 182, 164, 32, 0, lay[3]);
+      const bones = c.o ? m : 6, by = [164, 136, 108][depth];
+      s += at2(88, by, 1.1, pen(`M-34 0H${R(-34 + bones * 7.6)}`, 5) + pen(`M-34 0H${R(-34 + bones * 7.6)}`, 2.8, '#fbf3df') + rep(bones, k => { const x = -26 + k * 7, l = 13 - Math.abs(k - 2) * 1.5, d = `M${x} 0q3 ${-l * .6} 5 ${-l}M${x} 0q3 ${l * .6} 5 ${l}`; return pen(d, 3.6) + pen(d, 1.8, '#fbf3df'); }) + (bones > 3 ? inked('M-34 -9C-48 -10 -56 -2 -58 3C-50 10 -42 11 -34 9z', '#fbf3df', 1.6) + eye(-46, -1, 2) : '') + (bones > 7 ? inked('M34 0L48 -12L44 0L48 12z', '#fbf3df', 1.5) : ''));
+      return s + rep(9 - Math.min(9, bones), k => pen(`M${26 + (k * 41) % 126} ${by + 18 + (k * 13) % 16}l7 ${k % 2 ? 4 : -4}`, 3.4) + pen(`M${26 + (k * 41) % 126} ${by + 18 + (k * 13) % 16}l7 ${k % 2 ? 4 : -4}`, 1.7, '#fbf3df'));
+    },
+    rats(f, g, c) {
+      const n = c.o ? Math.max(1, Math.min(10, Math.round(1 + f * 9))) : 2, r = c.i.food;
+      return desk(150, '#b39a68') + (r ? rep(8, k => rice(16 + k * 21, 160 + (k % 2) * 5, r === 2 ? 74 : 62, r === 2 ? 2 : 0)) : rep(16, k => pen(`M${14 + (k % 8) * 21} ${158 + Math.floor(k / 8) * 12}v-11M${17 + (k % 8) * 21} ${158 + Math.floor(k / 8) * 12}v-9`, 2.2, '#c2a85a'))) + sunny(146, 56, 10) + rep(n, k => rat(30 + (k % 4) * 37 + (Math.floor(k / 4) % 2) * 10, 172 + Math.floor(k / 4) * 15, .52, ['#a68a6d', '#8f7458', '#b89a7a'][k % 3]));
+    },
+    markrecap(f, g, c) {
+      const m = c.o ? Math.min(10, Math.max(0, Math.round(f * 8) + (c.o.r > 0 ? 1 : 0))) : 0, n = [12, 17, 23][c.i.n], net = 10;
+      const one = (x, y, k, tag) => fishAt(x, y, .78, k % 2 ? '#8fa9a0' : '#7f9ab0', tag || k % 3 > 0) + (tag ? `<path d="M${x + 1} ${y - 5}l3 -7l5 3z" fill="#d9432f" stroke="${INK}" stroke-width="1"/>` : '');
+      return box(8, 62, 164, 152, 0, '#a9cfd0') + reeds(6, 66, '#7a9a4a') + rep(n, k => one(24 + (k % 6) * 24 + (Math.floor(k / 6) % 2) * 11, 80 + Math.floor(k / 6) * 15 + (k * 5 % 3) * 2, k, k * 5 % 12 < [1, 2, 4][c.i.m])) + raw('M36 142H144L128 200Q90 214 52 200z', '#f4ecda', .55) + rep(net, k => one(56 + (k % 4) * 22 + (Math.floor(k / 4) % 2) * 8, 156 + Math.floor(k / 4) * 16, k, (k * 3) % 10 < m)) + pen('M36 142H144L128 200Q90 214 52 200zM54 142L64 204M72 142L78 206M90 142V208M108 142L102 206M126 142L116 204M41 158H139M46 176H134M50 192H130', 1, '#6f6252') + pen('M34 142H146', 4) + pen('M146 142L170 118', 4.6) + pen('M146 142L170 118', 2.4, '#b08a5c');
+    },
+    gause(f, g, c) {
+      const o = c.o, a = o ? Math.round(1 + f * 9) : 3, b = o ? Math.round((o.ca > 0 ? 1 : 0) + g * 6) : 2, two = !c.i.cul;
+      const put = (n, x0, w, s, q, k0) => rep(n, k => mv('m-swim', k * 3 + k0, paramecium(x0 + (k * 31 + k0) % w, 96 + (k * 23 + k0 * 3) % 96, s, q, (k * 53) % 180 - 60)));
+      const jar = (x, w) => raw(`M${x} 80H${x + w}V198Q${x + w} 206 ${x + w - 8} 206H${x + 8}Q${x} 206 ${x} 198z`, '#e2e8c4') + pen(`M${x} 52V198Q${x} 207 ${x + 8} 207H${x + w - 8}Q${x + w} 207 ${x + w} 198V52`, 2.3) + pen(elp(x + w / 2, 52, w / 2 + 3, 4), 1.6) + pen(`M${x} 80Q${x + w / 2} 85 ${x + w} 80`, 1.2) + pen(`M${x + 6} 62V130`, 2, '#fffdf6');
+      return desk(202) + (two ? jar(16, 66) + jar(98, 66) + put(a, 32, 34, .55, '#8fb4bd', 1) + put(b, 118, 28, .86, '#d9b56a', 2) : jar(24, 132) + put(a, 42, 96, .55, '#8fb4bd', 1) + put(b, 50, 80, .86, '#d9b56a', 2));
+    },
+    ticks(f, g, c) {
+      const n = c.i.tick * 6, w = c.o ? .88 + .3 * f : 1;
+      return desk(186, c.i.feed ? '#a9bf72' : '#d3bd86') + sunny(146, 54, 10) + (c.i.feed ? rep(9, k => tuftA(14 + k * 19, 206 - (k % 2) * 6, 22 + (k % 3) * 5, '#6a9250')) : rep(4, k => tuftA(20 + k * 44, 206, 12, '#b8a040'))) + `<g transform="translate(102 146) scale(1.12 ${R(1.12 * w, 2)})">${cow(0, 0, 1)}</g>` + rep(n, k => { const x = 70 + (k * 29) % 74, y = 126 + (k * 13) % 30; return pen(`M${x - 4} ${y}h8M${x - 3} ${y - 3}l6 6M${x + 3} ${y - 3}l-6 6`, .8) + `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="2.2" fill="#6b2c22"/>`; });
+    },
+    pyramid(f, g, c) {
+      const l = c.i.lvl, e = c.i.eco, W = [148, 104, 62, 26], bg = [['#a9cfd0', '#8f9a6a'], ['#e6ebcc', '#a9bf72'], ['#f3e2b8', '#dcbf86']][e];
+      let s = raw('M8 34H172V214H8z', bg[0]) + box(8, 194, 164, 20, 0, bg[1]);
+      for (let k = 0; k < 4; k++) { const y = 194 - (k + 1) * 34; s += inked(`M${90 - W[k] / 2} ${y + 34}L${90 - W[k] / 2 + 5} ${y + 2}H${90 + W[k] / 2 - 5}L${90 + W[k] / 2} ${y + 34}z`, k === l ? '#eab03a' : '#fbf3df', k === l ? 2.4 : 1.5); }
+      const plant = x => e === 0 ? pen(`M${x} 190q-7 -10 0 -18t0 -8`, 3.2, '#5f8440') : e === 1 ? tuftA(x, 190, 18, '#5f8440', 2.2) : inked(`M${x - 4} 190V170q4 -7 8 0V190z`, '#7a9a4a', 1.3) + pen(`M${x - 4} 182h-5v-6M${x + 4} 179h5v-6`, 2.4, '#5f8440');
+      s += [30, 54, 78, 102, 126, 150].map(plant).join('');
+      s += e === 0 ? [62, 90, 118].map(x => fish(x, 143, .7, '#c98a5c')).join('') + [76, 104].map(x => fish(x, 109, .95, '#7f9ab0')).join('') : [60, 90, 120].map(x => hopper(x, 144, .72, e === 1 ? '#8db556' : '#c9a25c')).join('') + [74, 106].map(x => e === 1 ? at2(x, 110, .8, inked('M-13 8C-14 -2 -6 -7 0 -7C2 -13 11 -13 13 -6C15 2 10 8 4 8z', '#7a9a4a', 1.6) + eye(7, -7, 1.7) + pen('M-10 8q-4 -8 5 -7M4 8q-2 -5 3 -6', 1.3)) : pen(`M${x - 13} 112C${x - 6} 102 ${x - 2} 116 ${x + 4} 107L${x + 13} 108`, 5) + pen(`M${x - 13} 112C${x - 6} 102 ${x - 2} 116 ${x + 4} 107L${x + 13} 108`, 2.6, '#a98a62')).join('');
+      return s + at2(90, 74, .85, e === 0 ? pen('M-2 14V24M3 14V24', 1.6) + inked('M-14 8C-10 -2 0 -2 4 -4C2 -14 2 -20 8 -21C15 -21 15 -14 10 -11C12 0 14 12 2 15C-4 15 -10 13 -14 8z', '#fffdf6', 1.6) + inked('M14 -18L25 -15L14 -14z', '#e0a13c', 1.1) + eye(10, -17, 1.3) : inked('M-24 -6C-14 -14 -6 -10 0 -3C6 -10 14 -14 24 -6C14 -6 8 2 4 8L0 16L-4 8C-8 2 -14 -6 -24 -6z', '#8f6a48', 1.6) + inked(elp(0, -6, 5, 5), '#fbeedd', 1.3) + eye(2, -7, 1.1));
+    },
+    litter(f, g, c) {
+      const left = Math.round(22 * (1 - (c.o ? f : .2) * .8)), w = c.i.wet;
+      return raw('M8 34H172V130H8z', '#e4ebd6') + tree(28, 134, 74, '#6a9250') + tree(152, 134, 66, '#5f8d50') + box(8, 146, 164, 70, 0, ['#b8956a', '#7f5d40', '#5f4835'][w]) + (w === 2 ? box(8, 138, 164, 22, 0, '#8fbfcb', 'opacity=".7"') : '') + rep(left, k => leafy(16 + (k * 37) % 138, 148 - (k * 5) % 13, (k * 67) % 60 - 30, .72, ['#c98a3c', '#b8622f', '#a8842f', '#8f9a44'][k % 4])) + rep(w === 2 ? 1 : (c.o ? 1 + f * 4 : 2), k => { const x = 36 + k * 30, y = 176 + (k % 2) * 16; return pen(`M${x} ${y}q5 -8 10 0t10 0t8 -3`, 6) + pen(`M${x} ${y}q5 -8 10 0t10 0t8 -3`, 3.6, '#d59a86'); }) + rep(c.o ? f * 24 : 5, k => oval(16 + (k * 31) % 148, 162 + (k * 19) % 46, 1.8, 1.8, '#efd58c')) + (w === 1 ? [[84, 142], [100, 145]].map(([x, y]) => inked(`M${x - 2.5} ${y}v-13h5v13z`, '#fbf3df', 1.2) + inked(`M${x - 10} ${y - 12}q10 -15 20 0z`, '#c65f3c', 1.5)).join('') : '') + thermo(90, 50, 52, (c.i.temp + .7) / 3);
+    },
+    nodule(f, g, c) {
+      const corn = c.i.crop === 1, n = c.o ? Math.min(26, Math.round(c.o.nod / 3)) : 0, root = 'M90 146C88 164 92 184 90 208M90 154C76 160 62 164 46 184M90 154C104 160 118 166 134 184M90 168C78 176 70 186 64 204M90 168C102 176 112 188 116 204';
+      const pts = [[78, 160], [68, 166], [58, 173], [50, 181], [103, 160], [113, 166], [123, 174], [131, 182], [84, 172], [76, 180], [70, 190], [66, 200], [97, 173], [105, 181], [111, 190], [115, 200], [90, 178], [90, 190], [91, 202], [73, 164], [108, 164], [63, 170], [118, 171], [80, 176], [101, 177], [90, 164]];
+      return box(8, 146, 164, 68, 0, '#a37c55') + pen('M20 172h9M146 164h10M150 204h9M24 206h10', 1.3, '#7f5d40') + pen(root, 5) + pen(root, 2.8, '#f3e6c8') + pts.slice(0, n).map(([x, y], k) => oval(x + (k % 2 ? 4 : -4), y, 3.8, 3.6, '#d99a8a')).join('') + mv('m-sway', 1, corn ? pen('M90 146V52', 6.4) + pen('M90 146V52', 4, '#8fae5a') + ['M90 132C72 122 58 96 40 104C56 104 68 124 90 138z', 'M90 114C108 104 122 78 140 88C124 88 112 108 90 120z', 'M90 96C74 86 64 66 48 74C62 76 72 92 90 102z'].map(d => inked(d, '#7a9a4a', 1.5)).join('') + inked('M94 98C104 86 110 74 106 66C98 70 92 84 94 98z', '#eab93e', 1.5) + pen('M90 52L82 40M90 52V36M90 52L98 40', 1.8, '#c9a25c') : pen('M90 146C88 120 92 96 90 70', 3.4, '#5f8440') + [[90, 128, -150], [90, 128, -30], [90, 104, -160], [90, 104, -18], [90, 80, -140], [90, 80, -40]].map(([x, y, a], k) => leafy(x, y, a, 1.25, k % 2 ? '#7a9a4a' : '#8db556')).join('') + inked('M94 114q12 6 10 20q-10 -4 -10 -20z', '#a9bf72', 1.4)) + rep(c.i.fert, k => inked(`M${20 + k * 18} 46h15l2 26h-19z`, '#fffaf0', 1.5) + pen(`M${22 + k * 18} 52h12M${24 + k * 18} 61h8`, 1.3)) + rep(corn || !c.o ? 0 : 1 + g * 7, k => mv('m-float', k * 2, oval(124 + (k % 3) * 15, 50 + Math.floor(k / 3) * 15, 4, 4, '#5b93ad') + oval(130 + (k % 3) * 15, 50 + Math.floor(k / 3) * 15, 4, 4, '#5b93ad')));
+    },
+    forestc(f, g, c) {
+      const h = [30, 62, 88][c.i.age], n = [3, 6, 11][c.i.ha], q = c.o ? Math.round(2 + f * 9) : 3;
+      return raw('M8 34H172V170H8z', '#dfe9dc') + box(8, 164, 164, 50, 0, '#b8c07a') + rep(n, k => tree(n < 4 ? 38 + k * 52 : 20 + (k * 57) % 142, 176 + Math.floor(k * 30 / n), h * (.86 + (k % 3) * .1), ['#5f8d50', '#7a9f56', '#4f7d48'][k % 3])) + rep(q, k => { const x = 24 + (k * 43) % 134, y = 48 + (k * 13) % 26; return mv('m-float', k * 2, oval(x - 5.5, y, 3, 3, '#c65f3c') + oval(x + 5.5, y, 3, 3, '#c65f3c') + oval(x, y, 4, 4, '#4a433d') + pen(`M${x} ${y + 7}v9m-3 -3l3 3l3 -3`, 1.4)); });
+    }
+  });
+  /* ---- ពិសោធន៍មូលដ្ឋាន ៣ (360×202 ពេញផ្ទៃ) ---- */
+  const wide = (t, bg, x, y0) => `<svg viewBox="0 ${y0 || 0} 360 202" class="simsvg" role="img" aria-label="${esc(t.name)}"><path d="M0 0H360V212H0z" fill="${bg}"/>${x}</svg>`;
+  const floor = (y, c) => raw(`M0 ${y}C70 ${y - 3} 150 ${y + 2} 230 ${y - 1}S330 ${y - 2} 360 ${y}V214H0z`, c) + pen(`M0 ${y}C70 ${y - 3} 150 ${y + 2} 230 ${y - 1}S330 ${y - 2} 360 ${y}`, 1.8);
+  const big = (d, c, w) => inked(d, c, w || 2.3, 1.8) + pen(d, .9);
+  SIMS.photo.svg = function (i, o) {
+    const L = i.light / 100, n = o ? Math.min(14, Math.ceil(o.bubbles / 3)) : 0, sun = mix('#e6dcc4', '#f8d667', L);
+    let s = floor(187, '#d9c6a0') + (L ? raw('M112 62L196 58V176L88 112z', '#f6d060', (L * .75).toFixed(2)) : '');
+    s += big('M24 187C25 178 34 175 48 175S72 178 73 187z', '#c65f3c') + pen('M48 175L38 124L66 72', 5) + pen('M48 175L38 124L66 72', 2, '#c98f73') + inked(elp(38, 124, 5, 5), '#efe3c8', 1.7);
+    s += big('M58 74C56 56 68 45 82 46L116 66C112 84 104 101 92 112z', '#c65f3c') + inked('M116 66C121 72 105 110 92 112C95 98 105 76 116 66z', sun, 1.8) + pen('M67 70C68 62 74 57 81 57', 1.6, '#e9a488');
+    s += raw('M190 82C215 88 292 88 318 81L315 184C312 194 199 195 194 184z', mix('#bcdcd9', '#cfe0c8', (i.temp - 10) / 30)) + raw('M286 88L315 84L313 186C306 191 296 192 286 192z', '#9cc4c2', .7);
+    s += pen('M252 187C247 172 257 156 250 141S255 130 253 124', 3.4, '#4c7a3a');
+    [[252, 182], [249, 168], [253, 154], [250, 141], [253, 129]].forEach(([x, y], k) => {
+      const l = 27 - k * 3;
+      [[-1, -.55, 1], [1, -.5, 1], [-1, .12, .86], [1, .18, .9], [-.45, -1, .8], [.5, -1, .78]].forEach(([a, b, m], j) => {
+        const ex = x + a * l * m + (k % 2 ? 1.5 : -1), ey = y + b * l * .62 * m, nx = -(ey - y) * .2, ny = (ex - x) * .2, mx = (x + ex) / 2, my = (y + ey) / 2;
+        s += `<path d="M${x} ${y}Q${R(mx + nx, 1)} ${R(my + ny, 1)} ${R(ex, 1)} ${R(ey, 1)}Q${R(mx - nx, 1)} ${R(my - ny, 1)} ${x} ${y}z" fill="${(j + k) % 3 ? '#6f9f45' : '#8db556'}" stroke="${INK}" stroke-width="1.1"/>`;
+      });
+    });
+    for (let k = 0; k < n; k++) s += `<circle class="bub" cx="${247 + (k * 5) % 13}" cy="${121 + (k % 3) * 4}" r="${R(1.8 + (k % 4) * .5, 1)}" style="--rise:-36px;stroke:${INK};stroke-width:.9;animation-delay:${(-k * 2.4 / n).toFixed(2)}s"/>`;
+    s += pen('M190 82C200 77 228 75 254 75S309 77 318 81C306 87 280 88 254 88S203 87 190 82z', 1.5) + thermo(296, 50, 96, (i.temp - 5) / 40);
+    s += pen('M181 44C186 51 188 60 189 82L193 181C195 191 210 193 254 193S312 191 315 181L319 81L321 46', 2.6) + pen('M181 44C190 38 222 36 252 36S314 39 321 46C312 53 285 54 252 54S195 52 181 44z', 2) + pen('M205 104H217M206 124H214M207 144H219M208 164H216', 1.4);
+    return wide(this, '#f3ecd9', s);
+  };
+  SIMS.enzyme.svg = function (i, o, run) {
+    const T = i.temp, blue = '#3b4180', ok = o && o.time !== null, end = ok ? '#dca13e' : blue, dur = ok ? Math.min(1.7, .3 + o.time / 12) : 0;
+    let s = floor(190, '#d9c6a0') + raw('M91 98C120 103 210 103 235 97L232 182C228 193 98 194 94 183z', mix('#c6dfe6', '#eccdb0', T / 80)) + raw('M208 101L235 98L232 183C225 190 216 191 208 191z', mix('#a4cad4', '#deb08e', T / 80), .8);
+    if (T <= 10) s += rep(T ? 2 : 4, k => `<g transform="rotate(${k * 17 - 12} ${108 + k * 9} 104)">${rect0([104, 186, 118, 178][k], 97 + (k % 2) * 4, 14, 12, 2, '#eef7fa', `stroke="${INK}" stroke-width="1.2"`)}</g>`);
+    s += raw('M145 40H177V158C176 174 146 174 145 158z', '#fbf6e8') + `<path id="tubeLiq" d="M147 84Q161 88 175 84L174 158C173 172 149 172 148 158z" fill="${run ? blue : end}" data-end="${end}" style="transition:fill ${dur}s linear"/>`;
+    s += pen('M147 84Q161 88 175 84', 1.2) + pen('M145 40C146 34 176 34 177 40C176 45 146 45 145 40z', 1.8) + pen('M147 42L147 156C147 174 175 175 175 157L176 42', 2.4) + pen('M153 54L153 146', 2, '#fffdf6') + thermo(210, 30, 122, .06 + T / 88);
+    s += pen('M82 60C87 67 90 78 91 98L94 180C96 191 112 194 163 194S229 192 232 181L235 97L237 61', 2.6) + pen('M91 98C105 94 134 93 147 93M176 93C200 93 225 94 235 97', 1.4) + pen('M82 60C92 55 118 53 145 52M177 52C208 53 232 56 237 61', 2) + pen('M105 118H116M106 138H113M107 158H118', 1.4);
+    if (T >= 45) s += [[108, 46], [130, 32], [228, 40]].slice(0, T >= 80 ? 3 : T >= 60 ? 2 : 1).map(([x, y], k) => mv('m-smoke', k * 2, pen(`M${x} ${y}c-5 -6 5 -9 0 -16`, 1.6, '#a99c88'))).join('');
+    s += big('M272 134C273 126 279 123 283 121V110H305V121C311 123 316 127 316 135L315 184C314 191 274 191 273 184z', '#a5612f') + inked('M280 110L282 98H306L307 110z', '#3f4a58', 2) + inked('M289 98C288 84 285 78 289 70C292 65 298 65 300 70C303 79 299 86 299 98z', '#c65f3c', 2) + raw('M274 146L315 144L315 172L274 173z', '#f7efdc') + pen('M274 146L315 144M274 173L315 172M283 156C288 153 292 159 297 155S304 157 307 155M285 164H299', 1.3);
+    s += `<g transform="rotate(-6 48 90)">${box(36, 66, 24, 46, 2, '#fffaf0')}${rect0(40, 88, 18, 20, 1, phc(i.ph))}${pen('M42 74H54M42 80H50', 1.2)}</g>`;
+    s += big('M22 160C22 142 34 132 48 132S73 143 73 160S61 186 47 186S22 177 22 160z', '#c65f3c') + inked('M30 160C30 148 38 140 48 140S66 149 66 160S58 178 48 178S30 171 30 160z', '#fbf6ea', 1.7, .1) + pen('M48 142V144M48 174V176M33 160H35M61 160H63', 1.4) + pen('M31 183L27 190M64 183L69 190', 2.6) + pen('M48 160L57 165', 2.2);
+    s += `<path d="M48 160V147" stroke="${INK}" stroke-width="2" stroke-linecap="round"${run ? ' class="spin" style="transform-origin:48px 160px"' : ''}/>`;
+    return wide(this, '#f1ebdd', s);
+  };
+  /* ត្នោត */
+  const palm = (x, y, h, k) => {
+    let p = inked(`M${R(x - 4 * k, 1)} ${y}q${2 * k} ${R(-h * .5)} ${2 * k} ${-h}h${R(4 * k, 1)}q0 ${R(h * .5)} ${3 * k} ${h}z`, '#a98a62', 1.5);
+    [-170, -140, -108, -74, -42, -12, 18, -198].forEach((a, j) => {
+      const r = (24 + (j % 3) * 3) * k, t = a * Math.PI / 180; let d = `M${R(x, 1)} ${R(y - h, 1)}`;
+      for (let q = 0; q <= 6; q++) { const u = t + (q - 3) * .3, z = r * (q % 2 ? .62 : 1); d += `L${R(x + Math.cos(u) * z, 1)} ${R(y - h + Math.sin(u) * z, 1)}`; }
+      p += `<path d="${d}z" fill="${j % 2 ? '#7c9a48' : '#5f8440'}" stroke="${INK}" stroke-width="1.1"/>`;
+    });
+    return p;
+  };
+  SIMS.heat.svg = function (i, o, run) {
+    const b = o ? o.body : 37, hot = Math.max(0, Math.min(1, (b - 37.5) / 2.5)), skin = mix('#c98f63', '#d96f4e', hot * .55), navy = '#33496b', drink = i.water === 'yes', sw = o ? Math.min(6, 1 + Math.round((o.loss + (drink ? 1 : 0)) * 2)) : 2;
+    let s = `<g transform="translate(307 40) scale(${R(.72 + (i.air - 20) / 45, 2)})">${big('M-21 -5C-20 -17 -10 -22 1 -21S22 -11 21 1S11 22 -1 21S-22 8 -21 -5z', '#f0b43c', 2)}${pen('M-32 -1L-40 -2M-23 -22L-29 -28M0 -30L1 -36M24 -20L30 -26M30 3L38 5M21 21L27 27', 2)}</g>`;
+    s += raw('M0 160C40 148 90 154 130 152S230 142 280 150S340 152 360 148V190H0z', '#c9d39a') + palm(96, 160, 84, .95) + palm(136, 156, 52, .66) + pen('M0 160C40 148 90 154 130 152S230 142 280 150S340 152 360 148', 1.3);
+    s += floor(183, '#d7b98c') + pen('M30 200H62M110 206H128M250 200H290M318 206H336', 1.4, '#a98a62') + rep(Math.round(i.hum / 20) * 3, k => `<g opacity=".8">${drop(70 + (k * 53) % 270, 22 + (k * 37) % 104)}</g>`);
+    s += raw('M150 204C170 199 226 199 240 204C226 209 166 209 150 204z', '#b7976b') + `<g class="fig${run ? ' run' : ''}">`;
+    s += inked('M190 78C178 84 166 92 160 100C158 105 163 108 167 105C176 99 186 94 194 91z', skin, 2.1) + inked('M160 99C155 91 152 84 154 78C158 74 163 77 163 81C163 87 165 93 168 98z', skin, 2.1) + inked('M186 132C180 146 172 154 160 158C150 160 142 158 136 153C133 158 133 162 138 166C150 172 166 170 176 163C188 155 196 146 199 136z', skin, 2.1) + inked('M139 152C134 150 130 144 127 146C123 150 125 163 130 168C134 170 139 168 141 164z', '#c65f3c', 2);
+    s += inked('M200 134C210 142 221 148 228 153C228 164 224 176 221 188L232 190C236 176 240 162 239 149C234 140 220 131 211 126z', skin, 2.1) + inked('M220 187C219 193 219 198 222 199L246 199C248 194 240 191 233 188z', '#c65f3c', 2) + inked('M181 116C179 127 180 136 183 143L200 146C202 141 204 138 207 137L217 141C222 134 222 126 217 117z', navy, 2.2);
+    s += big('M190 73C184 86 181 102 180 119C192 124 208 124 219 119C219 104 218 88 213 75C206 70 196 70 190 73z', '#fbf6ea') + pen('M186 100L217 101', 3.2, '#c65f3c') + inked('M197 72L197 62H209L209 73C206 77 200 77 197 72z', skin, 2) + big('M187 44C188 31 198 25 208 26C220 27 226 36 225 47C225 59 217 67 207 67C195 67 186 57 187 44z', skin);
+    s += `<path d="M186 50C180 34 190 20 206 19C218 17 229 24 228 35C220 38 212 36 206 33C205 40 200 42 197 43C197 47 195 52 191 54z" fill="#2b2523" stroke="${INK}" stroke-width="1.6"/>` + inked('M192 47C188 45 186 50 188 54C190 57 194 56 194 53z', skin, 1.5, .1) + `<ellipse cx="211" cy="45" rx="1.8" ry="2.6" fill="${INK}"/><ellipse cx="221" cy="45" rx="1.6" ry="2.5" fill="${INK}"/>` + pen('M217 47C220 50 219 52 216 52', 1.2) + raw(elp(207, 51, 4, 2.6), '#d9583e', R(.4 + hot * .5, 2));
+    s += hot > .7 ? pen('M206 40.5C209 38.5 212 38 214 37.5M219 37.5C221 38 223 39 225 41', 1.5) + inked(elp(216, 58, 3, 3.6), '#7a2c24', 1.2, .1) : pen('M207 39.5C209 38 212 38 214 39M219 39C221 38 223 38 224 39', 1.4) + `<path d="M210 56C214 58 218 57 220 55C220 61 212 62 210 56z" fill="#fff" stroke="${INK}" stroke-width="1.3"/>`;
+    s += inked('M203 79C200 88 204 98 212 103C220 105 230 101 238 95C240 91 237 87 233 89C227 92 221 94 217 93C214 88 214 83 212 79z', skin, 2.1) + (drink ? inked('M236 70C240 68 246 69 248 72L252 98C249 103 241 103 238 100z', '#8fbfc9', 2) + inked('M238 70L237 63L245 62L246 69z', navy, 1.8) + pen('M239 82L249 81', 1.3) : '') + inked('M232 90C234 85 241 84 245 87C247 91 244 96 238 97C234 97 231 94 232 90z', skin, 1.8, .1);
+    s += [[176, 30], [168, 48], [232, 52], [174, 66], [236, 32], [160, 62]].slice(0, sw).map(([x, y]) => drop(x, y, '#8fcbe0')).join('') + '</g>' + thermo(40, 52, 98, (b - 36) / 5);
+    return wide(this, mix('#e4ecdf', '#f6e0be', (i.air - 20) / 20), s, 8);
+  };
   const SCENES = Object.keys(SCENE_INFO);
   const CUSTOM = {};
   const numOr = (x, d) => { const n = Number(x); return isFinite(n) ? n : d; };
@@ -696,9 +857,9 @@ const registerSpec = (function () {
     const size = inputs.reduce((n, i) => n * i.values.length, 1);
     const data = x.data && outputs.every(o => Array.isArray(x.data[o.key]) && x.data[o.key].length === size) ? x.data : null;
     if (x.data && !data) throw new Error('simSpec data size');
-    return { name: strCut(x.name, 60) || 'ការពិសោធ', desc: strCut(x.desc, 200), scene: SCENES.indexOf(x.scene) >= 0 ? x.scene : 'beaker', inputs, outputs, base, effects, data };
+    return { name: strCut(x.name, 60) || 'ការពិសោធ', desc: strCut(x.desc, 200), scene: SCENES.indexOf(x.scene) >= 0 ? x.scene : 'eco', inputs, outputs, base, effects, data };
   }
-  function makeSim(spec) {
+  function makeSim(spec, key) {
     const fmtIn = i => v => (typeof v === 'number' ? kn(v) : esc(v)) + (i.unit ? (i.unit === '%' || i.unit === '°C' ? '' : ' ') + i.unit : '');
     const at = (i, inp) => Math.max(0, i.values.findIndex(z => String(z) === String(inp[i.key])));
     const run = inp => {
@@ -720,34 +881,11 @@ const registerSpec = (function () {
     const frac = (o, v) => { const [a, b] = range[o.key]; return b > a ? (v - a) / (b - a) : 0.5; };
     const defaults = {};
     spec.inputs.forEach(i => { defaults[i.key] = i.values[Math.floor((i.values.length - 1) / 2)]; });
-    const ink = '#2f3a46', green = '#2e7d4f';
+    const ink = '#2f3a46';
     function scene(f, g, running, inp, out) {
       const t = running ? ' class="pulse"' : '';
-      const bg = `<rect x="8" y="34" width="164" height="180" rx="10" fill="${(SCENE_INFO[spec.scene] || SCENE_INFO.beaker)[0]}"/>`;
-      if (SCENE_ART[spec.scene]) return bg + `<svg x="8" y="34" width="164" height="180" viewBox="8 34 164 180"><g${t}>${SCENE_ART[spec.scene](f, g, { i: spec.inputs.reduce((m, i) => { m[i.key] = at(i, inp); return m; }, {}), o: out })}</g></svg>`;
-      return bg + oldScene(f, running);
-    }
-    function oldScene(f, running) {
-      const t = running ? ' class="pulse"' : '';
-      if (spec.scene === 'plant') {
-        const h = 40 + 70 * f, lv = Math.max(1, Math.round(1 + 4 * f));
-        let leaves = ''; for (let k = 0; k < lv; k++) { const y = 186 - (k + 1) * h / (lv + 1), d = k % 2 ? 1 : -1; leaves += `<ellipse cx="${88 + d * 14}" cy="${y.toFixed(0)}" rx="14" ry="6" fill="${mix('#c8b35a', '#3c9a45', f)}" transform="rotate(${d * 25} ${88 + d * 14} ${y.toFixed(0)})"/>`; }
-        return `<g${t}><path d="M60 186 h56 l-6 26 h-44z" fill="#b07a4f"/><g class="mv m-sway"><path d="M88 186 V${(186 - h).toFixed(0)}" stroke="${green}" stroke-width="4"/>${leaves}</g></g>`;
-      }
-      if (spec.scene === 'petri') {
-        let dots = ''; const n = Math.round(4 + 46 * f);
-        for (let k = 0; k < n; k++) { const a = k * 2.399, r = 8 + 52 * Math.sqrt(((k * 37) % 100) / 100); dots += `<circle cx="${(88 + r * Math.cos(a)).toFixed(1)}" cy="${(130 + r * Math.sin(a) * 0.55).toFixed(1)}" r="${2 + (k % 3)}" fill="#c2884a" opacity=".85"/>`; }
-        return `<g${t}><ellipse cx="88" cy="134" rx="70" ry="42" fill="#e9eef2" stroke="#9aa7b3" stroke-width="2"/><ellipse cx="88" cy="130" rx="66" ry="38" fill="#f6efd9"/>${dots}</g>`;
-      }
-      if (spec.scene === 'tubes') {
-        return `<g${t}>${[0, 1, 2].map(k => { const ff = Math.max(0.05, Math.min(1, f * (1 - k * 0.12) + 0.05)); const top = 196 - 110 * ff; return `<rect x="${40 + k * 34}" y="70" width="22" height="128" rx="11" fill="#fff" stroke="#9aa7b3" stroke-width="2"/><rect x="${42 + k * 34}" y="${top.toFixed(0)}" width="18" height="${(196 - top).toFixed(0)}" rx="9" fill="${mix('#cfe8ff', '#e0a94a', f)}"/>`; }).join('')}<rect x="30" y="196" width="116" height="10" rx="3" fill="#8a6a4f"/></g>`;
-      }
-      if (spec.scene === 'body') {
-        return `<g${t}><circle cx="78" cy="70" r="16" fill="#e9c9a8"/><path d="M78 88 v58 M78 100 l-24 26 M78 100 l24 26 M78 146 l-18 50 M78 146 l18 50" stroke="#e9c9a8" stroke-width="10" stroke-linecap="round" fill="none"/>
-          <rect x="124" y="70" width="12" height="120" rx="6" fill="#fff" stroke="#9aa7b3" stroke-width="2"/><rect x="127" y="${(186 - 100 * f).toFixed(0)}" width="6" height="${(100 * f + 4).toFixed(0)}" rx="3" fill="#d24a3c"/><circle cx="130" cy="192" r="9" fill="#d24a3c"/></g>`;
-      }
-      const sz = 16 + 30 * f;
-      return `<g${t}><path d="M40 76 h96 v112 a10 10 0 0 1 -10 10 h-76 a10 10 0 0 1 -10 -10z" fill="#fff" stroke="#9aa7b3" stroke-width="2"/><rect x="42" y="110" width="92" height="86" rx="6" fill="#d6ecff" opacity=".9"/><rect x="${(88 - sz / 2).toFixed(1)}" y="${(186 - sz).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="5" fill="${mix('#e8d9a8', '#c99a4a', f)}" stroke="#a07a3a"/></g>`;
+      const art = SCENE_ART[key] || SCENE_ART[spec.scene];
+      return `<rect x="8" y="34" width="164" height="180" fill="${mix((SCENE_INFO[spec.scene] || ['#f3ecd9'])[0], PAPER, .55)}"/><svg x="8" y="34" width="164" height="180" viewBox="8 34 164 180"><g${t}>${art(f, g, { i: spec.inputs.reduce((m, i) => { m[i.key] = at(i, inp); return m; }, {}), o: out })}</g></svg>`;
     }
     return {
       name: spec.name, desc: spec.desc, custom: true,
@@ -756,7 +894,7 @@ const registerSpec = (function () {
       defaults, run,
       svg(inp, out, running) {
         const o0 = spec.outputs[0], o1 = spec.outputs[1] || o0, f = out ? frac(o0, out[o0.key]) : 0.35, g = out ? frac(o1, out[o1.key]) : 0.35;
-        const accent = (SCENE_INFO[spec.scene] || SCENE_INFO.beaker)[1];
+        const accent = (SCENE_INFO[spec.scene] || ['', '#2e7d4f'])[1];
         const rows = spec.inputs.map((i, k) => `<text x="176" y="${44 + k * 20}" class="svt">${esc(i.label)}៖ <tspan font-weight="600">${fmtIn(i)(inp[i.key])}</tspan></text>`).join('');
         const res = out ? spec.outputs.map((o, k) => { const ff = frac(o, out[o.key]), y = 64 + k * 54;
           return `<text x="176" y="${y}" class="svt">${esc(o.label)}</text><rect x="176" y="${y + 8}" width="54" height="12" rx="6" fill="#e6e9ec"/><rect x="176" y="${y + 8}" width="${(8 + 46 * ff).toFixed(0)}" height="12" rx="6" fill="${accent}"/><text x="236" y="${y + 19}" class="svt b">${kn(out[o.key])}${o.unit ? ' ' + esc(o.unit) : ''}</text>`; }).join('')
@@ -767,7 +905,7 @@ const registerSpec = (function () {
   }
   function registerSpec(key, spec) {
     if (!/^x_[a-z0-9]{4,16}$/.test(key) || SIMS[key]) return;
-    try { const c = cleanSpec(spec); CUSTOM[key] = c; Object.defineProperty(SIMS, key, { value: makeSim(c), enumerable: false, configurable: true }); } catch (e) {}
+    try { const c = cleanSpec(spec); CUSTOM[key] = c; Object.defineProperty(SIMS, key, { value: makeSim(c, key.replace(/^x_(g12)?/, '')), enumerable: false, configurable: true }); } catch (e) {}
   }
   return registerSpec;
 })();
@@ -1035,12 +1173,11 @@ function page(name) {
 function art(t, i, o, running) {
   let g = SIMS[t.sim].svg(i, o, running);
   if (t.spec) g = (g.split('<text x="176"')[0] + '</svg>').replace('viewBox="0 0 360 220"', 'viewBox="9 35 162 178"');
-  else g = g.replace(/<text[\s\S]*?<\/text>/g, '');
   return g;
 }
 function thumb(t) {
-  const s = SIMS[t.sim], g = art(t, s.defaults, s.run(s.defaults), false);
-  return `<span class="pic${t.spec ? ' sq' : ''}" style="background:#e3f0de">${g.replace(t.spec ? '<svg ' : ' ', t.spec ? '<svg preserveAspectRatio="xMidYMax slice" ' : ' ').replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace('class="simsvg"', '')}</span>`;
+  const s = SIMS[t.sim], g = art(t, s.defaults, s.run(s.defaults), false), bg = (g.match(/^<svg[^>]*><path[^>]*fill="(#\w+)/) || [])[1] || '#f3ecd9';
+  return `<span class="pic${t.spec ? ' sq' : ''}" style="background:${bg}">${g.replace('<svg ', `<svg preserveAspectRatio="xMidYMax ${t.spec ? 'slice' : 'meet'}" `).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"').replace('class="simsvg"', '')}</span>`;
 }
 /** ចំនួនចម្លើយ និងពិសោធន៍ដែលអ្នកគ្រប់គ្រងបានបិទ */
 function refresh() {
