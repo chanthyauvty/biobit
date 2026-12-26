@@ -285,6 +285,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;color:inherit}dialog::b
 dialog[open]{animation:fadein .2s ease-out}
 .pill,.solid,.btn,.run,.limeb,.cta2,.seg{transition:transform .12s,background-color .15s,color .15s}:is(.pill,.solid,.btn,.run,.limeb,.cta2,.seg):active:not(:disabled){transform:scale(.97)}
 @media (max-width:860px){.sheet .side{animation:sheet .26s ease-out}@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}}
+.rst{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px}.rst select{flex:0 1 320px;min-width:0;height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:16px;background:#fff;color:var(--ink)}
+@media (max-width:860px){.rst select{order:-1;flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -1301,10 +1303,10 @@ async function wipeWork(id) {
 }
 
 /* ---- ផ្ទាំងលទ្ធផលរួមរបស់ថ្នាក់ ---- */
-const RS = { w: '', k: '', d: null, j: '', timer: 0, n: 0, i: 0, key: false };
+const RS = { w: '', k: '', d: null, j: '', timer: 0, n: 0, i: 0, key: false, one: false, st: '' };
 function results(id) {
   cur = null; page('is-page'); if (!isT() && !isA()) return teacher();
-  if (RS.w !== id) Object.assign(RS, { w: id, k: '', d: null, j: '', key: false });
+  if (RS.w !== id) Object.assign(RS, { w: id, k: '', d: null, j: '', key: false, one: false, st: '' });
   RS.n = 0; if (RS.d) drawResults(); else wait('កំពុងផ្ទុកលទ្ធផល…');
   loadResults();
   clearInterval(RS.timer);
@@ -1329,23 +1331,36 @@ function pool(t, posts) {
 }
 const who = (p, i) => mem.hide ? 'សិស្សទី ' + kn(i + 1) : p.name || 'អនាមិក';
 function drawResults() {
-  const D = RS.d, t = bankOf(D.key) || BOOT.bank.find(x => x.key === D.key), s = SIMS[t.sim], P = D.thread.posts, pl = pool(t, P), rep = P.reduce((n, p) => n + p.replies.length, 0), tr = P.reduce((n, p) => n + p.trials, 0);
+  const D = RS.d, t = bankOf(D.key) || BOOT.bank.find(x => x.key === D.key), P = D.thread.posts, rep = P.reduce((n, p) => n + p.replies.length, 0), tr = P.reduce((n, p) => n + p.trials, 0);
   const act = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.a : '', y = scrollY, keep = !!$('#rs');
-  const f = (x, v) => s.custom ? x.fmt(v) : esc(x.fmt(v));
   app.innerHTML = `<div class="in pg" id="rs"><p class="crumb"><button data-a="go" data-k="p=${isA() ? 'admin' : 'teacher'}">${isA() ? 'អ្នកគ្រប់គ្រង' : 'កិច្ចការរបស់ខ្ញុំ'}</button> / លទ្ធផលថ្នាក់</p>
     <div class="tophd"><h1>${esc(D.title)}</h1><div class="acts2"><button data-a="wcopy" data-k="${RS.w}">ចម្លងតំណ</button><button data-a="rload">ផ្ទុកថ្មី</button></div></div>
     ${D.tests.length > 1 ? `<div class="seg3 rtabs" role="group" aria-label="ពិសោធន៍">${D.tests.map(k => `<button data-a="rtest" data-k="${k}" aria-pressed="${k === D.key}">${esc((bankOf(k) || { title: k }).title)}</button>`).join('')}</div>` : ''}
     <section class="me rq"><div><p>${esc(t.title)}</p><h2>${esc(t.q)}</h2><div class="nums"><span><b>${kn(P.length)}</b> ចម្លើយ</span><span><b>${kn(tr)}</b> ដងពិសោធ</span><span><b>${kn(rep)}</b> ការឆ្លើយតប</span></div>
       ${RS.key ? `<p class="rkey"><b>ចំណុចគន្លឹះ៖</b> ${esc(D.guide)}</p>` : ''}<button class="pill dim" data-a="rkey" aria-expanded="${RS.key}">${RS.key ? 'លាក់ចំណុចគន្លឹះ' : 'បង្ហាញចំណុចគន្លឹះ'}</button></div></section>
-    <section class="box" aria-label="ទិន្នន័យរួម"><h2>ទិន្នន័យរួមរបស់ថ្នាក់</h2>${pl.length ? `<div class="rdata"><div id="rchart"></div><div class="tw" tabindex="0" role="region" aria-label="តារាងទិន្នន័យរួម"><table><thead><tr>${s.inputs.concat(s.outputs).map(x => `<th scope="col">${esc(x.label)}</th>`).join('')}<th scope="col">សិស្ស</th></tr></thead><tbody>${pl.map(o => { const r = s.run(o.w); return `<tr>${s.inputs.map(x => `<td>${f(x, o.w[x.key])}</td>`).join('')}${s.outputs.map(x => `<td><b>${esc(x.fmt(r[x.key]))}</b></td>`).join('')}<td>${kn(o.n)}</td></tr>`; }).join('')}</tbody></table></div></div>` : '<p class="empty">ទិន្នន័យនឹងបង្ហាញ ពេលសិស្សផ្ញើចម្លើយ។</p>'}</section>
+    <section class="box" id="rd" aria-label="ទិន្នន័យពិសោធន៍"></section>
     <section aria-label="ចម្លើយសិស្ស"><div class="tophd"><h2 class="sech">ចម្លើយសិស្ស (${kn(P.length)})</h2><div class="acts2"><button data-a="rhide" aria-pressed="${!!mem.hide}">${mem.hide ? 'បង្ហាញឈ្មោះ' : 'លាក់ឈ្មោះ'}</button>${P.length ? '<button data-a="big" data-i="0">បង្ហាញម្តងមួយ</button><button data-a="rtsv">ចម្លងទៅ Excel</button>' : ''}</div></div>
     ${P.length ? `<div class="ansg">${P.map((p, i) => `<article class="box an"><div class="who">${esc(who(p, i))}<small>${when(p.at)}${p.trials ? ' · ពិសោធ ' + kn(p.trials) + ' ដង' : ''}</small></div>${p.text ? `<div class="body">${esc(p.text)}</div>` : ''}${phBtn(p, RS.w)}
       ${p.replies.length ? `<details class="help"><summary>ការឆ្លើយតប (${kn(p.replies.length)})</summary>${p.replies.map(r => `<div class="rep"><div class="who">${mem.hide ? 'សិស្ស' : esc(r.name || 'អនាមិក')}</div><div class="body">${esc(r.text)}</div>${phBtn(r, RS.w)}<button class="link bad" data-a="rdel" data-p="${r.id}">${RS.del === r.id ? 'ចុចម្តងទៀតដើម្បីលុប' : 'លុប'}</button></div>`).join('')}</details>` : ''}
       <div class="wkb"><button class="link" data-a="big" data-i="${i}">បង្ហាញធំ</button><button class="link bad" data-a="rdel" data-p="${p.id}">${RS.del === p.id ? 'ចុចម្តងទៀតដើម្បីលុប' : 'លុប'}</button></div></article>`).join('')}</div>` : '<p class="empty">មិនទាន់មានចម្លើយទេ។ ផ្ញើតំណកិច្ចការទៅសិស្ស ទំព័រនេះនឹងផ្ទុកថ្មីដោយខ្លួនឯង។</p>'}</section></div>`;
-  if (pl.length) chart($('#rchart'), s, pl.map(o => o.w));
+  drawData();
   scrollTo({ top: keep ? y : 0, behavior: 'instant' });
   if (keep && act) { const b = document.querySelector(`#rs [data-a="${act}"]`); if (b) b.focus({ preventScroll: true }); }
 }
+/** ប្រអប់ទិន្នន័យ៖ រួមទាំងថ្នាក់ ឬតាមសិស្សម្នាក់ៗ។ គូរតែប្រអប់នេះ ដើម្បីឱ្យប្តូរសិស្សបានលឿន */
+function drawData() {
+  const box = $('#rd'), D = RS.d; if (!box) return;
+  const t = bankOf(D.key) || BOOT.bank.find(x => x.key === D.key), s = SIMS[t.sim], P = D.thread.posts, one = RS.one && P.length > 0;
+  const i = Math.max(0, P.findIndex(p => p.id === RS.st)), p = P[i]; if (one) RS.st = p.id;
+  const pl = pool(t, one ? [p] : P), f = (x, v) => s.custom ? x.fmt(v) : esc(x.fmt(v));
+  box.innerHTML = `<div class="tophd"><h2>${one ? 'ទិន្នន័យតាមសិស្ស' : 'ទិន្នន័យរួមរបស់ថ្នាក់'}</h2>${P.length ? `<div class="seg3" role="group" aria-label="របៀបបង្ហាញទិន្នន័យ"><button data-a="rmode" data-k="" aria-pressed="${!one}">រួមទាំងថ្នាក់</button><button data-a="rmode" data-k="1" aria-pressed="${one}">តាមសិស្ស</button></div>` : ''}</div>
+    ${one ? `<div class="rst"><button class="btn" data-a="rstep" data-k="-1">មុន</button><select id="rsel" aria-label="ជ្រើសសិស្ស">${P.map((x, k) => `<option value="${x.id}"${k === i ? ' selected' : ''}>${kn(k + 1)}. ${esc(who(x, k))}</option>`).join('')}</select><button class="btn" data-a="rstep" data-k="1">បន្ទាប់</button><button class="link" data-a="big" data-i="${i}">មើលចម្លើយ</button></div>` : ''}
+    ${pl.length ? `<div class="rdata"><div id="rchart"></div><div class="tw" tabindex="0" role="region" aria-label="តារាងទិន្នន័យ"><table><thead><tr>${s.inputs.concat(s.outputs).map(x => `<th scope="col">${esc(x.label)}</th>`).join('')}${one ? '' : '<th scope="col">សិស្ស</th>'}</tr></thead><tbody>${pl.map(o => { const r = s.run(o.w); return `<tr>${s.inputs.map(x => `<td>${f(x, o.w[x.key])}</td>`).join('')}${s.outputs.map(x => `<td><b>${esc(x.fmt(r[x.key]))}</b></td>`).join('')}${one ? '' : `<td>${kn(o.n)}</td>`}</tr>`; }).join('')}</tbody></table></div></div>` : `<p class="empty">${one ? 'សិស្សនេះមិនមានទិន្នន័យពិសោធន៍ទេ។' : 'ទិន្នន័យនឹងបង្ហាញ ពេលសិស្សផ្ញើចម្លើយ។'}</p>`}`;
+  if (pl.length) chart($('#rchart'), s, pl.map(o => o.w));
+  if (one) $('#rsel').onchange = e => { RS.st = e.target.value; drawData(); $('#rsel').focus({ preventScroll: true }); };
+}
+let rw = innerWidth, rz;
+addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if ($('#rchart')) drawData(); else if (cur && $('#chart') && !$('#chart').hidden) setView('chart'); }, 200); });
 function resultsTsv() {
   const c = v => { v = String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' '); return /^[=+\-@]/.test(v) ? "'" + v : v; };   // ការពារកុំឱ្យ Excel យល់ថាជារូបមន្ត
   copy([['ឈ្មោះ', 'ចម្លើយ', 'រូបថត', 'ចំនួនពិសោធ', 'ការឆ្លើយតប']].concat(RS.d.thread.posts.map((p, i) => [who(p, i), p.text, p.ph ? 'មាន' : '', p.trials, p.replies.map(r => (mem.hide ? '' : (r.name || 'អនាមិក') + '៖ ') + r.text).join(' | ')])).map(r => r.map(c).join('\t')).join('\n'), 'បានចម្លងចម្លើយ។ បើក Excel ហើយបិទភ្ជាប់');
@@ -1691,6 +1706,8 @@ document.addEventListener('click', e => {
   else if (a === 'results') go('p=results&w=' + el.dataset.k);
   else if (a === 'rload') { RS.j = ''; RS.n = 0; el.disabled = true; loadResults(); }
   else if (a === 'rtest') { ax = {}; RS.key = false; RS.del = ''; document.querySelectorAll('.rtabs button').forEach(b => b.setAttribute('aria-pressed', b === el)); loadResults(el.dataset.k); }
+  else if (a === 'rmode') { RS.one = !!el.dataset.k; drawData(); $('#rd [aria-pressed=true]').focus({ preventScroll: true }); }
+  else if (a === 'rstep') { const P = RS.d.thread.posts, n = P.length, k = P.findIndex(p => p.id === RS.st); RS.st = P[(k + +el.dataset.k + n) % n].id; drawData(); $(`#rd [data-a=rstep][data-k="${el.dataset.k}"]`).focus({ preventScroll: true }); }
   else if (a === 'rkey') { RS.key = !RS.key; drawResults(); }
   else if (a === 'rhide') { mem.hide = !mem.hide; save(); drawResults(); }
   else if (a === 'rtsv') resultsTsv();
