@@ -201,6 +201,9 @@ textarea{resize:vertical;line-height:1.9}
 .faq{display:flex;flex-wrap:wrap;gap:20px 56px;padding-bottom:96px}.faq .sech{flex:1 1 280px}.faq>div{flex:2 1 520px;min-width:0}
 summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bottom:1px solid #c4d7be}.faq summary{padding:14px 0;font-size:18px;font-weight:600}.faq p{padding-bottom:18px;color:#3b5247;max-width:80ch}
 /* បាតទំព័រ */
+/* សាកល្បងភ្លាម */.try{padding-top:56px;scroll-margin-top:8px}.try>p{color:#3b5247;font-size:17px;margin:4px 0 22px}.tryg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tryg button{display:flex;flex-direction:column;border:0;padding:0;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}.tryg .pic{aspect-ratio:16/9}.tryg .b{display:flex;flex-direction:column;flex:1;gap:4px;padding:20px 24px 24px;color:#3b5247}.tryg strong{font-size:19px;font-weight:600;line-height:1.6;color:var(--ink)}.tryg em{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:auto;border-radius:16px;background:var(--green);color:#fff;font-style:normal;font-weight:700}.tryg .b>span{padding-bottom:12px}.tryg button:hover em{background:var(--green-h)}
+@media(max-width:860px){#feat:has(button){display:none}.try{padding-top:20px}.try .sech{font-size:22px}.try>p{font-size:15px;margin:0 0 12px}.tryg{grid-template-columns:1fr;gap:12px}.tryg button{flex-direction:row;border-radius:20px}.tryg .pic{flex:0 0 36%;width:36%;aspect-ratio:auto;min-height:124px}.tryg .b{padding:12px 16px 14px;font-size:14px;line-height:1.65;gap:2px}.tryg strong{font-size:16px}.tryg .b>span{padding-bottom:8px}.tryg em{min-height:44px;align-self:flex-start;padding:0 20px;border-radius:14px;font-size:15px}}
+/* គែមរូបត្រូវពណ៌មេឃ និងដីក្នុងរូប */.tryg [data-k=heat] .pic{background:#e7eeef!important}@media(min-width:861px){.tryg [data-k=heat] .pic{background:linear-gradient(#e7eeef 89%,#a3a3a3 89%)!important}}
 /* ទំព័រខ្លី៖ footer នៅបាតអេក្រង់ជានិច្ច */body{min-height:100vh;min-height:100dvh}.foot{position:sticky;top:100vh;background:var(--deep);color:#d9ebdc}.foot .in{padding-top:44px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 56px;color:inherit;font-size:15px}.foot p{border:0;padding:0;max-width:460px}.foot nav{display:flex;flex-wrap:wrap;gap:4px 28px}.foot button{min-height:44px;padding:0;border:0;background:none;color:#fff}.foot button:hover{text-decoration:underline}body:not([class]) .foot nav{display:none}
 /* ទំព័រពិសោធន៍ */
 .crumb button{min-height:44px;padding:0;border:0;background:none;color:var(--green);font-weight:600}.crumb button:hover{text-decoration:underline}
@@ -1081,6 +1084,7 @@ function draw(back) {
   else if (p === 'results' && u.get('w')) results(u.get('w'));
   else {
     loc = ''; home();
+    if (p === 'try' && $('#try')) $('#try').scrollIntoView({ behavior: 'instant' });
     if (x) toast('ពិសោធន៍ក្នុងតំណនេះបិទ ឬរកមិនឃើញ'); else if (u.get('set')) toast('តំណកិច្ចការចាស់លែងប្រើហើយ។ សូមសុំតំណថ្មីពីគ្រូ');
     if (back) scrollTo({ top: F.y, behavior: 'instant' });
   }
@@ -1114,6 +1118,13 @@ function contBox(title) {
   return `<div class="box cont"><h2>${t ? title : 'សាកពិសោធន៍នេះ'}</h2><div class="r2">${mini(next)}<div><strong>${esc(next.title)}</strong><span class="hint">${n ? `ពិសោធបាន ${kn(trials(t))} ដង មិនទាន់ផ្ញើចម្លើយ` : gradeName(next.grade) + ' · ' + esc(next.lesson)}</span></div></div>
     ${n ? '<div class="bar3" role="img" aria-label="ជំហានទី ២ ក្នុងចំណោម ៣"><i class="a"></i><i class="b"></i><i></i></div>' : ''}<button class="solid" data-a="open" data-k="${next.key}">${n ? 'សរសេរចម្លើយបន្ត' : 'ចាប់ផ្តើម'}</button></div>`;
 }
+/** ផ្នែកសម្រាប់ភ្ញៀវ៖ ពិសោធន៍មូលដ្ឋានដែលធ្វើបានភ្លាម មិនបាច់មានតំណ ឬគណនី (តំណផ្ទាល់៖ ?p=try) */
+const TRY = { photo: 'ប្តូរពន្លឺ រួចរាប់ពពុះអុកស៊ីសែន។', enzyme: 'រកសីតុណ្ហភាពដែលអង់ស៊ីមរំលាយម្សៅលឿនបំផុត។', heat: 'រត់ក្នុងខ្យល់សើម រួចមើលកម្តៅរាងកាយ។' };
+function tryBox() {
+  const a = BANK.filter(free).slice(0, 3);
+  return a.length ? `<section class="in try" id="try" aria-labelledby="tryh"><h2 class="sech" id="tryh">សាកល្បងភ្លាម</h2><p>ភ្ញៀវធ្វើបាន ${kn(a.length)} ពិសោធន៍នេះដោយសេរី មិនបាច់ចុះឈ្មោះ។</p>
+    <div class="tryg">${a.map(t => `<button data-a="open" data-k="${t.key}">${thumb(t)}<span class="b"><strong>${esc(t.title)}</strong><span>${TRY[t.key] || esc(t.lesson)}</span><em>${done(t) ? 'មើលចម្លើយរបស់ខ្ញុំ' : trials(t) ? 'បន្តពិសោធ' : 'សាកល្បង'}</em></span></button>`).join('')}</div></section>` : '';
+}
 function demo() {
   const s = SIMS.photo, L = +$('#lt').value, i = { light: L, co2: 'mid', temp: 30 }, o = s.run(i);
   $('#dv').innerHTML = s.svg(i, o, false); $('#db').textContent = kn(o.bubbles); $('#dl').textContent = kn(L) + '%';
@@ -1125,15 +1136,16 @@ function home() {
     ['តើត្រូវចុះឈ្មោះទេ?', 'សិស្ស និងអ្នកទូទៅមិនបាច់ទេ។ ពិសោធន៍មូលដ្ឋានធ្វើបានភ្លាម។ ពិសោធន៍តាមមេរៀនធ្វើបានតាមតំណដែលគ្រូផ្ញើ។ មានតែគ្រូទេដែលចុះឈ្មោះដោយ email។'],
     ['តើលទ្ធផលពិសោធជាទិន្នន័យពិតឬ?', 'ទេ។ វាជាគំរូក្លែងធ្វើសម្រាប់ហាត់រៀន មិនមែនទិន្នន័យវាស់ពិតទេ។'],
     ['តើតារាងទិន្នន័យរបស់ខ្ញុំរក្សាទុកនៅឯណា?', 'នៅក្នុងឧបករណ៍ដែលអ្នកកំពុងប្រើ។ បើប្តូរទូរស័ព្ទ ឬកុំព្យូទ័រ តារាងនោះមិនទៅតាមទេ។'],
-    ['តើនរណាអាចមើលឃើញចម្លើយរបស់ខ្ញុំ?', 'ក្នុងកិច្ចការ៖ មិត្តរួមថ្នាក់ដែលបានឆ្លើយដែរ គ្រូ និងអ្នកគ្រប់គ្រង BioBit។ ក្នុងពិសោធន៍មូលដ្ឋាន៖ អ្នកណាដែលបានឆ្លើយដែរ។ កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។']];
+    ['តើនរណាអាចមើលឃើញចម្លើយរបស់ខ្ញុំ?', 'ក្នុងកិច្ចការ៖ មិត្តរួមថ្នាក់ដែលបានឆ្លើយដែរ គ្រូ និងអ្នកគ្រប់គ្រង BioBit។ ក្នុងពិសោធន៍មូលដ្ឋាន៖ អ្នកណាដែលបានឆ្លើយដែរ ក្រោយ Admin ពិនិត្យរួច។ កុំសរសេរលេខទូរស័ព្ទ ឬព័ត៌មានផ្ទាល់ខ្លួន។']];
   app.innerHTML = `<section class="hero2 dk"><div class="in"><div class="say2"><h1>រៀនជីវវិទ្យា<br>ដោយ<span>ពិសោធខ្លួនឯង</span></h1>
     <p class="big">សាកល្បងពិសោធន៍លើអេក្រង់ ប្រមូលទិន្នន័យ បកស្រាយលទ្ធផល ហើយពិភាក្សាជាមួយមិត្តភក្តិ។ សម្រាប់សិស្សថ្នាក់ទី៧ និងថ្នាក់ទី១២។</p>
-    <div class="two2"><button class="pill" data-a="labs">ជ្រើសពិសោធន៍</button><button class="pill dim" data-a="go" data-k="p=teacher">ខ្ញុំជាគ្រូ</button></div>
+    <div class="two2"><button class="pill" data-a="try">សាកល្បងភ្លាម</button><button class="pill dim" data-a="labs">ពិសោធន៍ទាំងអស់</button><button class="pill dim" data-a="go" data-k="p=teacher">ខ្ញុំជាគ្រូ</button></div>
     <p>${kn(BANK.length)} ពិសោធន៍ ក្នុង ${kn(groups(BANK).length)} ជំពូក · ឥតគិតថ្លៃ<br>ពិសោធន៍មូលដ្ឋាន ${kn(BANK.filter(free).length)} ធ្វើបានភ្លាម មិនបាច់ចុះឈ្មោះ</p></div>
     <div class="demo"><div class="scene"><div id="dv"></div><div class="out" aria-live="polite"><b id="db"></b> ពពុះ/នាទី</div></div><div class="low"><label><span><b>អូសដើម្បីប្តូរពន្លឺ</b><b id="dl"></b></span><input id="lt" type="range" min="0" max="100" step="5" value="60"></label>
     <div class="two2"><span id="dn"></span>${bankOf('photo') ? '<button class="link" data-a="open" data-k="photo">ពិសោធពេញលេញ</button>' : ''}</div></div></div></div></section>
     <div class="in hin pb"><section class="hero"><div class="say"><h1>ពិសោធ ពន្យល់ <span>ពិភាក្សា</span></h1></div><div class="feat" id="feat"></div></section></div>
-    <section class="in today dk" aria-label="ថ្ងៃនេះ"><div class="duo">${contBox('បន្តពីលើកមុន')}<div class="quiz" id="quiz"></div></div></section>
+    ${tryBox()}
+    <section class="in today dk" aria-label="ថ្ងៃនេះ"><div class="duo">${doing() ? contBox('បន្តពីលើកមុន') : ''}<div class="quiz" id="quiz"></div></div></section>
     <section class="in" id="labs" aria-label="ពិសោធន៍"><div class="labh"><h2 class="sech dk">ពិសោធន៍តាមមេរៀន</h2><div><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="fq" value="${esc(F.q)}" type="search" placeholder="ស្វែងរកពិសោធន៍ ឬមេរៀន" aria-label="ស្វែងរកពិសោធន៍"></label><button class="rand dk" data-a="rand">ជ្រើសចៃដន្យ</button></div></div>
     <div class="shelf"><nav class="nav dk" id="nav" aria-label="ជំពូក"></nav><section><nav class="chips ph" id="chips" aria-label="កម្រិតថ្នាក់"></nav>
       <div class="bar4 dk"><div class="seg3" role="group" aria-label="ស្ថានភាព" id="stat"></div><span id="cnt" aria-live="polite"></span></div><div id="list"></div></section></div></section>
@@ -1712,6 +1724,7 @@ document.addEventListener('click', e => {
   }
   else if (a === 'back') go(W ? 'c=' + W.id : '', true);
   else if (a === 'start') { const t = doing() || bankOf('photo') || BANK[0]; if (t) go(path(t)); }
+  else if (a === 'try') $('#try') && $('#try').scrollIntoView();
   else if (a === 'labs' || a === 'find2') { if (loc) go(''); $('#labs').scrollIntoView(); }
   else if (a === 'quiz') { const z = daily(); mem.quiz = { d: z.day, k: z.t.key, i: +el.dataset.k }; save(); quiz(); }
   else if (a === 'stat') { F.f = el.dataset.k; F.n = 12; F.rand = ''; cards(); $('#stat [aria-pressed=true]').focus(); }
