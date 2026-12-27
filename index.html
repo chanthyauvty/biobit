@@ -194,18 +194,35 @@ textarea{resize:vertical;line-height:1.9}
 summary{cursor:pointer}summary::marker{color:var(--green)}.faq details{border-bottom:1px solid #c4d7be}.faq summary{padding:14px 0;font-size:18px;font-weight:600}.faq p{padding-bottom:18px;color:#3b5247;max-width:80ch}
 /* ប៊ូតុងសំខាន់ៗ និងថតតាមថ្នាក់ */
 .is-home{background:#fff}.is-home .foot{margin-top:0}
-.gcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.gc{display:flex;align-items:center;gap:20px;min-width:0;min-height:128px;padding:18px 22px;border:0;border-radius:14px;background:var(--c);box-shadow:inset 0 -5px 0 var(--d);color:#fff;text-align:left;transition:background .15s}.gc:hover{background:var(--d)}.gc.soon,.gc.soon:active{background:#f5f7f4;box-shadow:inset 0 0 0 1px #d5dfd1;color:#4a5a50;transform:none}.soon .gn{border:1px solid #d5dfd1}.soon .gt strong{color:var(--c)}
-.gn{flex:none;display:grid;place-items:center;width:80px;height:80px;border-radius:12px;background:#fff;color:var(--c);font-size:38px;font-weight:700;line-height:1}.gt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.65}.gt strong{font-size:24px;font-weight:700;line-height:1.55}.gp{height:6px;margin:6px 0 2px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}.gp i{display:block;height:100%;background:#ffd35c}.ga{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.55)}.gc:hover .ga{background:#fff;color:var(--c)}
+.gcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gc{position:relative;display:flex;flex-direction:column;gap:16px;min-width:0;padding:22px 22px 18px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:linear-gradient(155deg,var(--c) 0%,var(--d) 100%);color:#fff;text-align:left;overflow:hidden;box-shadow:0 6px 0 var(--l),0 14px 26px -10px rgba(0,0,0,.38),inset 0 1.5px 0 rgba(255,255,255,.34);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.gc::before{content:'';position:absolute;top:-34px;right:-28px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 72%);pointer-events:none}
+.gc::after{display:none}
+.gart{position:absolute;right:-6px;bottom:-6px;width:128px;height:128px;color:#fff;opacity:.14;pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+.gc:hover .gart{transform:scale(1.06) rotate(-3deg);opacity:.2}
+.gc:hover{transform:translateY(-3px);filter:brightness(1.04);box-shadow:0 9px 0 var(--l),0 20px 32px -12px rgba(0,0,0,.44),inset 0 1.5px 0 rgba(255,255,255,.42)}
+.gc:active{transform:translateY(4px);box-shadow:0 2px 0 var(--l),0 6px 12px -6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.gc.soon,.gc.soon:active{background:#f5f7f4;color:#4a5a50;box-shadow:0 4px 0 #d5dfd1,inset 0 0 0 1px #d5dfd1;border-color:#d5dfd1;transform:none;filter:none}.gc.soon::before,.gc.soon::after{display:none}
+.gtop{position:relative;z-index:1;display:flex;align-items:center;gap:16px;min-width:0}
+.gn{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:16px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:30px;font-weight:700;line-height:1;backdrop-filter:blur(4px);box-shadow:0 4px 0 rgba(0,0,0,.18),inset 0 1.5px 0 rgba(255,255,255,.45)}
+.gt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.5}
+.gt strong{font-size:22px;font-weight:700;line-height:1.45;color:#fff;letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.gt .gm{font-size:14px;color:rgba(255,255,255,.86)}
+.ga{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.35);transition:background .18s,color .18s,transform .18s}
+.gc:hover .ga{background:#fff;color:var(--d);transform:translateX(2px)}
+.gfoot{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);margin-top:auto;font-size:13px;font-weight:600;color:rgba(255,255,255,.92)}
+.gfoot .gp{flex:1;height:6px;margin:0;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}.gfoot .gp i{display:block;height:100%;border-radius:999px;background:#fde047}
+.gfoot .gcnt{flex:none;color:#fde047;font-variant-numeric:tabular-nums}.gfoot .gcnt.zero{color:rgba(255,255,255,.72);font-weight:500}
 .crumb2{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;font-size:15px;color:var(--muted)}.crumb2 button{min-height:44px;padding:0;border:0;background:none;color:var(--green);font-weight:500}.crumb2 button:hover{text-decoration:underline}.in-f .sech{margin-bottom:16px}
 .in-f .shelf{padding:28px 0 72px}.nav h2{font-size:15px;font-weight:600;color:var(--muted);padding:6px 16px}.nav button+h2{margin-top:20px}.in-f .nav button{border-radius:8px}.in-f .nav button[aria-pressed=true]{background:#e6f1e1;color:var(--deep);box-shadow:inset 4px 0 0 var(--green)}
 .ch{content-visibility:auto;contain-intrinsic-size:auto 700px}/* ត្រឡប់ក្រោយ៖ គូរទាំងអស់ ដើម្បីរំកិលចំកន្លែងដើម */.full .ch{content-visibility:visible}.ch+.ch{margin-top:44px}.ch h2{font-size:21px;line-height:1.6;color:var(--deep);padding-bottom:8px;margin-bottom:16px;border-bottom:1px solid var(--line)}.ch h2 small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
 /* ទំព័រដើមបែបអប់រំ៖ ជ្រុងតូច ស៊ុមស្តើង */
 .is-home :is(.card,.tryg button,.three>div,.box){border:1px solid var(--line);border-radius:12px}.is-home .card:hover{transform:none;border-color:var(--green)}.is-home :is(.quiz,.tcard,.demo,.tcard .ex){border-radius:12px}.is-home :is(.pill,.tryg em,.solid,.rand,.more2,.quiz .opts button){border-radius:8px}.is-home .labh .find{border:1px solid var(--edge);border-radius:8px}.is-home .seg3{border-radius:8px;background:#eef4eb}.is-home .seg3 button{border-radius:6px}
-@media (max-width:1100px) and (min-width:861px){.menu{gap:6px!important}.menu button{padding:0 11px;font-size:15px}.menu svg{display:none}.gn{width:62px;height:62px;font-size:30px}.gc{gap:14px;padding:14px 16px}.gt strong{font-size:20px}.gt{font-size:14px}.ga{display:none}}
+@media (max-width:1100px) and (min-width:861px){.menu{gap:6px!important}.menu button{padding:0 11px;font-size:15px}.menu svg{display:none}.gn{width:50px;height:50px;font-size:24px;border-radius:14px}.gc{gap:12px;padding:16px}.gt strong{font-size:18px}.gt .gm{font-size:13px}.ga{display:none}}
 @media (max-width:860px){
-.gcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gc{min-height:84px;gap:10px;padding:10px 10px 14px}.gn{width:48px;height:48px;border-radius:10px;font-size:23px}.gt{font-size:13.5px;line-height:1.55}.gt strong{font-size:17px}.ga{display:none}.gt .cp{display:none}
+.gcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gc{gap:10px;padding:14px 12px 12px;border-radius:14px}.gtop{gap:10px}.gn{width:42px;height:42px;border-radius:12px;font-size:20px}.gt strong{font-size:16px}.gt .gm{font-size:12.5px}.ga{display:none}.gt .cp{display:none}.gfoot{padding-top:8px;font-size:11.5px;gap:8px}
 .in-f .shelf{padding:8px 0 28px}.in-f .sech{font-size:22px;margin-bottom:10px}.in-f .seg3 button{padding:0 14px}#labs .sech{font-size:22px;margin-bottom:10px}.is-home .hero{border-radius:0}#labs{scroll-margin-top:0}.is-home .try{padding-bottom:28px}.ch+.ch{margin-top:16px}.ch h2{font-size:18px;margin-bottom:12px}}
-@media (max-width:359px){.gc{padding:8px 8px 12px;gap:8px}.gn{width:38px;height:38px;font-size:19px}.gt strong{font-size:15px}.gt{font-size:12.5px}}
+@media (max-width:359px){.gc{padding:12px 10px;gap:8px}.gn{width:36px;height:36px;font-size:18px;border-radius:10px}.gt strong{font-size:14.5px}.gt .gm{font-size:11.5px}}
 .key p,.rkey{white-space:pre-line}
 /* ទស្សន៍ទាយ កម្រិត Bloom និងសំណួរពិភាក្សា */
 .pred{background:#fff8e3;border:1px solid #ecd9a0;border-radius:14px;padding:14px 16px}.pred h2{font-size:16px;line-height:1.6;color:#6b4a00}.pred div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pred button{flex:1 1 auto;min-height:46px;padding:6px 14px;border:1px solid #cdb46a;border-radius:10px;background:#fff;font-weight:600;line-height:1.5}.pred button:hover{background:#fffdf5}.pred [aria-pressed=true]{background:#6b4a00;border-color:#6b4a00;color:#fff}
@@ -2822,13 +2839,28 @@ const folder = n => { const a = n && groups(BOOT.bank)[+n - 1]; return a && grou
 const fpath = c => 'f=' + (groups(BOOT.bank).findIndex(x => ck(x) === ck(c)) + 1);
 const fname = c => { const a = c.topic.split(/\s*៖\s*/); return a.length > 1 ? a : ['', c.topic]; };
 /** ថ្នាក់ទាំងអស់លើទំព័រដើម [ពណ៌, ពណ៌ចាស់]។ ថ្នាក់ដែលគ្មានពិសោធន៍ក្នុង BANK បង្ហាញ «កំពុងរៀបចំ» ហើយបើកដោយខ្លួនឯងពេលមាន */
-const GR = { '៧': ['#0f6b35', '#07402c'], '៨': ['#0b6470', '#07434c'], '៩': ['#7a4a12', '#56330b'], '១០': ['#8a3355', '#61223b'], '១១': ['#573d92', '#3c2a68'], '១២': ['#1d4e89', '#12355f'] };
+const GR = {
+  '៧': ['#15803d', '#07402c', '#04271b'],
+  '៨': ['#0e7490', '#064e5e', '#03303b'],
+  '៩': ['#b45309', '#6e3206', '#461e03'],
+  '១០': ['#be185d', '#70103a', '#480824'],
+  '១១': ['#6d28d9', '#3b1678', '#230b4d'],
+  '១២': ['#1d4ed8', '#122f7a', '#0a1c4d']
+};
+const GART = {
+  '៧': '<svg class="gart" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 102C28 60 56 28 102 18C96 66 66 94 24 102Z"/><path d="M24 102C48 78 72 52 102 18"/><path d="M48 78L46 56M64 62L62 42M78 46L92 48M60 66L78 68"/></svg>',
+  '៨': '<svg class="gart" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M62 14C44 40 28 58 28 76a34 34 0 0 0 68 0C96 58 80 40 62 14Z"/><path d="M44 74a18 18 0 0 0 14 16"/><circle cx="94" cy="28" r="7"/><circle cx="24" cy="36" r="5"/></svg>',
+  '៩': '<svg class="gart" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="66" cy="64" r="40"/><circle cx="66" cy="64" r="26" stroke-dasharray="6 6"/><circle cx="60" cy="58" r="10"/><circle cx="84" cy="72" r="5"/><circle cx="48" cy="80" r="4"/></svg>',
+  '១០': '<svg class="gart" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 66H34L44 40L58 92L70 28L82 76L90 66H112"/><circle cx="70" cy="28" r="4" fill="currentColor" stroke="none"/></svg>',
+  '១១': '<svg class="gart" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="60,18 92,36 92,72 60,90 28,72 28,36"/><polygon points="60,31 81,43 81,65 60,77 39,65 39,43"/><line x1="92" y1="36" x2="112" y2="24"/><line x1="92" y1="72" x2="112" y2="84"/><line x1="60" y1="90" x2="60" y2="110"/><circle cx="112" cy="24" r="4" fill="currentColor" stroke="none"/><circle cx="112" cy="84" r="4" fill="currentColor" stroke="none"/></svg>',
+  '១២': '<svg class="gart" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" aria-hidden="true"><path d="M22 100C40 70 80 50 98 20"/><path d="M22 68C48 78 72 42 98 52"/><path d="M36 94C48 64 72 56 84 26"/><line x1="34" y1="79" x2="46" y2="71"/><line x1="48" y1="68" x2="66" y2="54"/><line x1="64" y1="54" x2="78" y2="44"/><line x1="78" y1="40" x2="88" y2="33"/></svg>'
+};
 /** ប៊ូតុងថ្នាក់លើទំព័រដើម។ ជំពូក និងមេរៀនបង្ហាញតែក្នុងទំព័រថ្នាក់ */
 function gradeCard(g, cs) {
-  const a = [].concat(...cs.map(flat)), n = a.filter(done).length;
-  const col = `style="--c:${GR[g][0]};--d:${GR[g][1]}"`, num = `<span class="gn" aria-hidden="true">${esc(g)}</span>`;
-  if (!a.length) return `<div class="gc soon" ${col}>${num}<span class="gt"><strong>${gradeName(g)}</strong><span>កំពុងរៀបចំ</span></span></div>`;
-  return `<button class="gc" ${col} data-a="go" data-k="${gpath(g)}"><span class="gn" aria-hidden="true">${esc(g)}</span><span class="gt"><strong>${gradeName(g)}</strong><span><span class="cp">${kn(cs.length)} ជំពូក · </span>${kn(a.length)} ពិសោធន៍</span>${n ? `<span class="gp" aria-hidden="true"><i style="width:${Math.max(3, Math.round(n / a.length * 100))}%"></i></span><span>ឆ្លើយបាន ${kn(n)}</span>` : ''}</span><span class="ga">${CHEV}</span></button>`;
+  const a = [].concat(...cs.map(flat)), n = a.filter(done).length, pct = a.length ? Math.round(n / a.length * 100) : 0;
+  const col = `style="--c:${GR[g][0]};--d:${GR[g][1]};--l:${GR[g][2]}"`, num = `<span class="gn" aria-hidden="true">${esc(g)}</span>`;
+  if (!a.length) return `<div class="gc soon" ${col}><div class="gtop">${num}<span class="gt"><strong>${gradeName(g)}</strong><span class="gm">កំពុងរៀបចំ</span></span></div></div>`;
+  return `<button class="gc" ${col} data-a="go" data-k="${gpath(g)}">${GART[g] || ''}<div class="gtop">${num}<span class="gt"><strong>${gradeName(g)}</strong><span class="gm"><span class="cp">${kn(cs.length)} ជំពូក · </span>${kn(a.length)} ពិសោធន៍</span></span><span class="ga">${CHEV}</span></div><div class="gfoot"><span class="gp" aria-hidden="true"><i style="width:${n ? Math.max(4, pct) : 0}%"></i></span><span class="gcnt${n ? '' : ' zero'}">${n ? `ឆ្លើយបាន ${kn(n)}/${kn(a.length)}` : 'មិនទាន់ធ្វើ'}</span></div></button>`;
 }
 const CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function unfind() { F.q = F.rand = ''; if ($('#fq')) $('#fq').value = ''; document.body.classList.remove('finding'); $('#fb').setAttribute('aria-expanded', 'false'); cards(); }
